@@ -314,6 +314,10 @@ def run_app(smoke=False):
     from tkinter import messagebox, ttk
 
     BG, PANEL, FG, DIM, ACC = "#16161a", "#202026", "#e8e6e3", "#9a978f", "#e0a458"
+    try:  # same identity as the Start menu shortcut, so a taskbar pin keeps this app's icon and command
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("ashtonwallen.FM1Flasher")
+    except Exception:
+        pass
     root = tk.Tk()
     root.title("FM-1 Flasher")
     try:
