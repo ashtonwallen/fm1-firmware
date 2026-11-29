@@ -1,73 +1,78 @@
-# fm1-firmware
+# FM-1 firmware
 
-Custom firmware for the M-VAVE FM-1 pocket synth, plus a Windows flasher. Every firmware plays by itself from
-power-on. Music generators write endless songs in one genre. Worlds run a small scene that plays itself and changes
-over hours. Each has its own presets and a screen that moves with the music.
+Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a scene, install its package, and it starts playing at power-on. Each firmware has its own presets and a display that follows what you hear.
+
+[Download firmware packages](https://github.com/ashtonwallen/fm1-firmware/releases)
 
 ## Music generators
 
-- [Felt Piano](felt-piano): solo piano. Satie-like waltzes, chorales, stride, slow and minor blues.
-- [Juke Joint](juke-joint): blues trio in a back room, harmonica sitting in.
-- [Organ Trio](organ-trio): soul-jazz Hammond, guitar and drums, with a rotating speaker.
-- [Jazz Trio](jazz-trio): piano, walking bass, brushes, bebop lines.
-- [Bossa Lounge](bossa-lounge): nylon guitar, brushes, upright bass, flute or vibes.
-- [City Pop](city-pop): 1980s Japanese city pop.
-- [Lofi Radio](lofi-radio): lo-fi hip-hop radio with dusty keys and swung drums.
-- [Dub Desk](dub-desk): roots dub with an engineer riding the delays.
-- [Deep House Decks](deep-house): two-deck deep house set, long blends.
-- [Night Drive](night-drive): synthwave down a neon grid road.
-- [Minimal Machine](minimal-machine): minimal techno from phasing loops.
-- [Chip Tracker](chip-tracker): 8-bit game music, written live in a tracker.
-- [FM Chip](fm-chip): 16-bit FM game music. Six channels, register view.
-- [Gamelan](gamelan): pelog and slendro, gong to gong.
-- [Patch Bay](patch-bay): modular synth that re-patches itself, always in key.
+| Firmware | What it plays |
+| --- | --- |
+| [Felt Piano](felt-piano) | Solo piano waltzes, chorales, stride, and blues. |
+| [Juke Joint](juke-joint) | Blues trio with a harmonica taking turns on lead. |
+| [Organ Trio](organ-trio) | Soul jazz with Hammond organ, guitar, drums, and a rotating speaker. |
+| [Jazz Trio](jazz-trio) | Piano, walking bass, brushed drums, and bebop lines. |
+| [Bossa Lounge](bossa-lounge) | Bossa nova with nylon guitar, upright bass, brushes, and flute or vibes. |
+| [City Pop](city-pop) | Japanese city pop in the style of the 1980s. |
+| [Lofi Radio](lofi-radio) | Lo-fi hip-hop with worn keys and swung drums. |
+| [Dub Desk](dub-desk) | Roots dub with delay and mix moves that change as it plays. |
+| [Deep House Decks](deep-house) | A two-deck deep house set with long transitions. |
+| [Night Drive](night-drive) | Synthwave with a road scrolling across the screen. |
+| [Minimal Machine](minimal-machine) | Minimal techno built from loops that drift in and out of phase. |
+| [Chip Tracker](chip-tracker) | 8-bit game music composed as the tracker runs. |
+| [FM Chip](fm-chip) | 16-bit FM music with six channels and a register display. |
+| [Gamelan](gamelan) | Gong cycles in pelog and slendro. |
+| [Patch Bay](patch-bay) | A modular synth that changes its own patch while staying in key. |
 
-## Worlds
+## Scenes
 
-- [Cave](cave): drips ring tuned stalagmites that grow and retune over hours.
-- [Rigging](rigging): tall ship whose ropes the wind plays. Course moves the harmony.
-- [Kite Hill](kite-hill): kite lines hum chord tones through a windy day.
-- [Tide Clock](tide-clock): small coast that follows the time of day.
-- [Night Train](night-train): endless journey, landscapes and stations.
-- [Tavern](tavern): folk session where regulars come in, trade tunes and go home.
-- [Monastery](monastery): monks sing the hours over a drone.
-- [Pond](pond): fish carry notes. Fish that meet play a chord.
-- [Garden](garden): keys plant melodies that grow, flower and seed.
+| Firmware | What you hear |
+| --- | --- |
+| [Cave](cave) | Drips ring tuned stone formations that grow and change pitch over hours. |
+| [Rigging](rigging) | Wind plays the ropes on a ship. Changing course changes the harmony. |
+| [Kite Hill](kite-hill) | Kite lines hum chord tones as the wind changes. |
+| [Tide Clock](tide-clock) | A coast that changes with the time of day. |
+| [Night Train](night-train) | A train journey through changing landscapes and stations. |
+| [Tavern](tavern) | Folk musicians come in, trade tunes, and head home. |
+| [Monastery](monastery) | Monks sing the hours over a drone. |
+| [Pond](pond) | Fish carry notes and play a chord when they meet. |
+| [Garden](garden) | Play a key to plant a melody that grows, flowers, and seeds. |
 
 ## Ambient
 
-- [AMB-1 Drift](amb1-drift): AMB-1 wandering between 24 pieces, with new sounds.
-- [Shortwave](shortwave): ambient stations on a scanning dial.
-- [Decay Loops](decay-loops): tape loops that fall apart as they play.
+- [AMB-1 Drift](amb1-drift) moves between 24 AMB-1 pieces with a new set of sounds.
+- [Shortwave](shortwave) scans a dial of ambient stations.
+- [Decay Loops](decay-loops) plays tape loops that wear out as they repeat.
 
-Packages are on the [releases page](https://github.com/ashtonwallen/fm1-firmware/releases).
+## Flash a package
 
-## Status
+The [Windows flasher](flasher) wraps [M-Flasher](https://github.com/jvitkauskas/m-flasher). It checks the flash chip and package SHA-256, backs up the device, writes and verifies the package, then restarts it. It also routes audio from the synth to the PC while keeping the PC's own output selected.
 
-All pass their tests in the host simulator. Most have also run on a real FM-1. The newest haven't been tried on
-hardware yet. Puya and UC25HQ80 flash chips both work.
+The firmware passes host simulator tests. Most packages have run on physical FM-1 hardware, including units with Puya and UC25HQ80 flash. The newest packages have only been tested in the simulator.
 
-## Flasher
+## Build from source
 
-[flasher](flasher) is a Windows app built around [M-Flasher](https://github.com/jvitkauskas/m-flasher). It checks the
-chip and SHA-256, backs up the whole flash, writes and verifies the firmware, and restarts the device. It also sets up
-USB audio so the FM-1 plays into the PC without becoming its output.
+Clone with submodules. Each firmware has its own copy of `base/` as a Git submodule.
 
-## Build
-
-Builds run in WSL Ubuntu with JieLi's toolchain. Run `.wsl-setup.sh` once, then in a firmware's folder:
-
-```
-./build.sh --release 1.0     # package in app/build/
-./build.sh --host            # simulator
-sh tests/run_tests.sh        # tests
+```sh
+git clone --recursive https://github.com/ashtonwallen/fm1-firmware
+cd fm1-firmware/felt-piano
 ```
 
-Clone with `--recursive`: `base/` in each firmware is a git submodule.
+Build in WSL Ubuntu from the firmware folder. Run the setup script once to install the JieLi toolchain, SDK files, and Python environment. Then use that Python environment for the builds and tests.
 
-## Credits and licence
+```sh
+bash .wsl-setup.sh
+export PYTHON=~/.venvs/fm1/bin/python
+sh build.sh --release 1.0    # package in app/build/
+sh build.sh --host           # host simulator
+sh tests/run_tests.sh        # simulator tests
+```
 
-Built on [fm1-base](https://github.com/charlesvestal/fm1-base) and [AMB-1](https://github.com/charlesvestal/fm1-amb)
-by Charles Vestal, and [felucca-bsp](https://github.com/hugelton/felucca-bsp). MPL-2.0. Fonts under SIL OFL 1.1.
-See each folder's `LICENSING.md`. M-VAVE and FM-1 are trademarks of their owners. This project isn't affiliated
-with them.
+If `~/fw-AC79_AIoT_SDK` exists without the SDK files the script expects, setup replaces it. Check that directory before running setup if you already use the SDK.
+
+## Credits and license
+
+The firmware builds on Charles Vestal's [fm1-base](https://github.com/charlesvestal/fm1-base) and [AMB-1](https://github.com/charlesvestal/fm1-amb), and [felucca-bsp](https://github.com/hugelton/felucca-bsp). Code is under [MPL-2.0](LICENSE). Fonts are under SIL OFL 1.1. See the `LICENSING.md` file in each firmware folder.
+
+M-VAVE and FM-1 are trademarks of their owners. This is an independent project.
