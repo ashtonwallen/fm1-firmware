@@ -1,0 +1,120 @@
+# every style makes sound: PRESETS steps through all thirteen; each starts a new piece within seconds
+master 4096
+wait 300
+expect style 0
+peakreset
+wait 12000
+expect peak_db_min -40
+expect peak_db_max -1
+shot ninth-floor.png
+turn PRESET 1
+wait 12000
+expect style 1
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot phone-off-hook.png
+turn PRESET 1
+wait 12000
+expect style 2
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot lipstick-napkin.png
+turn PRESET 1
+wait 12000
+expect style 3
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot unmade-bed.png
+turn PRESET 1
+wait 12000
+expect style 4
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot shell-game.png
+turn PRESET 1
+wait 12000
+expect style 5
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot corduroy-sofa.png
+turn PRESET 1
+wait 12000
+expect style 6
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot eleventh-hour.png
+turn PRESET 1
+wait 12000
+expect style 7
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot two-sugars.png
+turn PRESET 1
+wait 12000
+expect style 8
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot ushers-glove.png
+turn PRESET 1
+wait 12000
+expect style 9
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot sweet-potato-pie.png
+turn PRESET 1
+wait 12000
+expect style 10
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot collection-plate.png
+turn PRESET 1
+wait 12000
+expect style 11
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot brownstone-stoop.png
+turn PRESET 1
+wait 12000
+expect style 12
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot steam-pipes.png
+# and round again to the first; each style keeps its own settings
+turn PRESET 1
+wait 3000
+expect style 0
+turn K1 -5
+wait 200
+expect par0 53
+turn PRESET 1
+wait 3000
+expect style 1
+expect par0 68
+turn PRESET -1
+wait 3000
+expect style 0
+expect par0 53

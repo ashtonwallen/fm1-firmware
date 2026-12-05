@@ -79,3 +79,21 @@
 [submodule "organ-trio/base"]
 	path = organ-trio/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "tine-room/base"]
+	path = tine-room/base
+	url = https://github.com/charlesvestal/fm1-base
+[submodule "parlour-duo/base"]
+	path = parlour-duo/base
+	url = https://github.com/charlesvestal/fm1-base
+[submodule "pump-organ/base"]
+	path = pump-organ/base
+	url = https://github.com/charlesvestal/fm1-base
+[submodule "kankyo/base"]
+	path = kankyo/base
+	url = https://github.com/charlesvestal/fm1-base
+[submodule "loop-guitar/base"]
+	path = loop-guitar/base
+	url = https://github.com/charlesvestal/fm1-base
+[submodule "glass-harp/base"]
+	path = glass-harp/base
+	url = https://github.com/charlesvestal/fm1-base
