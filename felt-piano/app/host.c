@@ -7,7 +7,7 @@
  * Checks: playing view style dirty track tracks notes phase idiom repeat bpm key mode pedal voices oct leds trackms
  * tracklen vu parN slotNpM savedtrack (fm1-base's own: store_writes peak_db_max peak_db_min ...). Commands: battery N
  * (plat_battery as N, "battery off" the simulator's own); storeamb (an AMB-1 Drift project in the store);
- * storejunk (this firmware's magic, a wrong format); storev1, storev2 (a project 1.0, 1.1 saved). */
+ * storejunk (this firmware's magic, a wrong format); storev1, storev2, storev3 (a project 1.0, 1.1, 1.2 saved). */
 
 int app_expect(const char *what, int *got)
 {
@@ -121,6 +121,26 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
         o.leds = 0;
         o.oct = 1;
         o.track_no = 70u;
+        o.seed = 0x46454C54u;
+        plat_store_save(OBJ_PROJ, &o, sizeof o);
+        return 1;
+    }
+    if (!strcmp(cmd, "storev3")) {                /* 1.2's project (format 3, thirty-three styles): style 32, its
+                                                  * slot's third knob 47, Length 4, octave 0, lights 1, piece 9 */
+        static project_v3_t o;
+        int i;
+        memset(&o, 0, sizeof o);
+        o.magic = PROJ_MAGIC;
+        o.format = 3u;
+        for (i = 0; i < EN_NSTYLES_V3; i++)
+            en_style_recipe(i, o.slot[i]);
+        o.slot[32][2] = 47;
+        memcpy(o.par, o.slot[32], sizeof o.slot[32]);
+        o.par[P_LENGTH] = 4;
+        o.style = 32;
+        o.leds = 1;
+        o.oct = 0;
+        o.track_no = 9u;
         o.seed = 0x46454C54u;
         plat_store_save(OBJ_PROJ, &o, sizeof o);
         return 1;

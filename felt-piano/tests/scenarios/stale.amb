@@ -1,5 +1,5 @@
 # another firmware's save (AMB-1 Drift's project), or this one's of an unknown format: the defaults, playing; 1.0's save
-# (fourteen styles) and 1.1's (thirty) carry over into 1.2's thirty-three
+# (fourteen styles), 1.1's (thirty) and 1.2's (thirty-three) carry over into 1.3's thirty-six
 storeamb
 reboot
 wait 500
@@ -50,3 +50,19 @@ turn PRESET 2
 wait 3000
 expect style 31
 expect par0 44
+storev3
+reboot
+wait 500
+expect style 32
+expect par2 47
+expect slot32p2 47
+expect par10 4
+expect oct 0
+expect leds 1
+expect track >9
+expect playing 1
+expect slot34p0 50
+turn PRESET 2
+wait 3000
+expect style 34
+expect par0 50

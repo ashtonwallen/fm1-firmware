@@ -2,9 +2,9 @@
  * Copyright (C) 2026 Charles Vestal
  * FELT PIANO: ashtonwallen, 2026 */
 /* FELT PIANO's project: one flash object (OBJ_PROJ): each style's settings as it was left, Length, the lights, and
- * where the player is (the last piece and the seed of those to come). 1.0's and 1.1's projects (formats 1 and 2,
- * fourteen and thirty styles) are read into this one, the new styles at their recipes; another format or another firmware, or none, gives the
- * defaults. Part of the unity build, after app.h. */
+ * where the player is (the last piece and the seed of those to come). 1.0's, 1.1's and 1.2's projects (formats 1
+ * to 3: fourteen, thirty and thirty-three styles) are read into this one, the new styles at their recipes; another
+ * format or another firmware, or none, gives the defaults. Part of the unity build, after app.h. */
 project_t proj;
 
 static void take(int i)                          /* a style's settings into play (Length is the player's) */
@@ -86,6 +86,8 @@ int project_load(void)
         PROJECT_FROM_OLD(project_v1_t, EN_NSTYLES_V1);
     else if (n == (int)sizeof(project_v2_t) && proj.magic == PROJ_MAGIC && proj.format == 2u)
         PROJECT_FROM_OLD(project_v2_t, EN_NSTYLES_V2);
+    else if (n == (int)sizeof(project_v3_t) && proj.magic == PROJ_MAGIC && proj.format == 3u)
+        PROJECT_FROM_OLD(project_v3_t, EN_NSTYLES_V3);
     else if (n != (int)sizeof proj)
         proj.magic = 0;
     if (project_valid())

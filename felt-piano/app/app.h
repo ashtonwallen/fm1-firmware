@@ -20,8 +20,8 @@
 enum { OBJ_PROJ, OBJ_PANEL, OBJ_NOBJ };
 #define APP_STORE_MAP {0xFC000u, 0xDC000u}
 #define PROJ_MAGIC 0x31544C46u           /* "FLT1": another firmware's project (AMB-1's "ENO1") gives the defaults */
-#define PROJ_FORMAT 3u                   /* 3: thirty-three styles (1.2); 2 (1.1's thirty) and 1 (1.0's fourteen)
-                                         * still read */
+#define PROJ_FORMAT 4u                   /* 4: thirty-six styles (1.3); 3 (1.2's thirty-three), 2 (1.1's thirty)
+                                         * and 1 (1.0's fourteen) still read */
 #define NSTYLES EN_NSTYLES
 
 typedef struct {
@@ -47,6 +47,7 @@ typedef struct {
     } NAME
 PROJ_OLD(project_v1_t, EN_NSTYLES_V1);   /* format 1 (1.0): the same, with fourteen slots */
 PROJ_OLD(project_v2_t, EN_NSTYLES_V2);   /* format 2 (1.1): thirty */
+PROJ_OLD(project_v3_t, EN_NSTYLES_V3);   /* format 3 (1.2): thirty-three */
 typedef char project_fits_its_store[sizeof(project_t) <= 3840 ? 1 : -1];   /* (a saved object: 3840 bytes at most) */
 
 extern project_t proj;

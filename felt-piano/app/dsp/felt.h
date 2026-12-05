@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal
  * FELT PIANO: ashtonwallen, 2026 */
-/* The instrument: endless generated solo piano. Each "piece" comes from a seed and is played in one of twelve idioms,
+/* The instrument: endless generated solo piano. Each "piece" comes from a seed and is played in one of thirteen idioms,
  * chosen by the style (preset):
  *
  *   GYMNOPEDIE  slow 3/4: a low bass note, a chord on beat two, two chords rocking; a modal melody above
@@ -18,6 +18,8 @@
  *   BLUES       slow 12/8 blues: twelve-bar choruses, licks in call and response, a turnaround, a bII9 ending
  *   MINOR BLUES slow 12/8 minor blues: i, iv, bVI7 to V7; a rolling, sparse or stabbing left hand, minor
  *               blues-scale calls and answers, the minor line cliche turning round, a bVI7-V7b9 to i6/9 close
+ *   SOFT PEDAL  ambient: a few slow chords (major sevenths, add nines, Lydian elevenths) gently rolled and left to
+ *               ring, a single high note or two between them, the una corda down, a long hall and a soft echo
  *
  * A piece ends on its tonic, slowing, the pedal held while it rings away; a few seconds of quiet; the next.
  *
@@ -25,7 +27,8 @@
  *           apart, as the unison strings beat), a felt hammer's soft attack, decay by register, dampers (none above
  *           the top dampers), the sustain pedal
  *   BODY    the hammer's thump, the key and damper noise, the pedal's; sympathetic strings tuned to the harmony
- *   ROOM    a small four-line room, its size and send by Room; an old upright's wobble and hiss with Age
+ *   ROOM    a small four-line room, its size and send by Room; an old upright's wobble and hiss with Age. Soft
+ *           Pedal's pieces have their own: a ping-pong echo into a long, slowly moving hall
  *
  * Threads: en_render() runs in the audio interrupt. Everything else posts commands, which the render drains at
  * the start of a block; the state below marked (UI) is written by the render and only read elsewhere. Float only,
@@ -34,9 +37,10 @@
 #include <stdint.h>
 
 #define EN_SR 44100.0f
-#define EN_NSTYLES 33
+#define EN_NSTYLES 36
 #define EN_NSTYLES_V1 14                       /* 1.0's (a project saved by 1.0 holds these) */
 #define EN_NSTYLES_V2 30                       /* 1.1's */
+#define EN_NSTYLES_V3 33                       /* 1.2's */
 
 /* parameters: ranges in en_param_info(). The first ten are a style's own (each style keeps them as left);
  * Length is the player's */
@@ -74,6 +78,7 @@ void en_render(int32_t *out_lr, uint32_t n, uint32_t gain_q12);
 /* state for the screen (UI) */
 enum { PH_INTRO, PH_BODY, PH_END, PH_GAP };    /* a piece: its opening, its body, its close, the quiet after */
 enum { ID_GYM, ID_AIR, ID_OST, ID_NOCT, ID_MODAL, ID_ARP, ID_HYMN, ID_STRIDE, ID_PLANE, ID_LULL, ID_BLUES, ID_MBLUES,
+       ID_SOFT,
        ID_N };
 extern volatile uint8_t en_playing, en_phase, en_repeat_on;
 extern volatile uint32_t en_track_no;          /* the piece playing (1, 2, ...) */

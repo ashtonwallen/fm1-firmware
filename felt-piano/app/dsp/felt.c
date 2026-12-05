@@ -65,7 +65,7 @@ const char *en_mode_name(int m) { return MODE_NAME[(unsigned)m < M_NM ? m : 0]; 
 static const int8_t MODE_CHAR[M_NM] = {-1, 9, 6, -1, 10, -1};
 static const char *const IDIOM_NAME[ID_N] = {"Gymnopedie", "Airport", "Ostinato", "Nocturne", "Modal",
                                              "Minimalist", "Chorale", "Stride", "Planing", "Lullaby", "Blues",
-                                             "Minor Blues"};
+                                             "Minor Blues", "Soft Pedal"};
 const char *en_idiom_name(int id) { return IDIOM_NAME[(unsigned)id < ID_N ? id : 0]; }
 
 /* chord types: semitones above the root */
@@ -132,6 +132,11 @@ static const style_t STYLES[EN_NSTYLES] = {
     {"Pawn Ticket",    {50, 45, 50, 45, 40, 55, 45, 45, 20, 55}, ID_MBLUES, 0, 0, MB(M_AEO)},
     {"Wilted Corsage", {44, 30, 55, 50, 50, 60, 50, 40, 30, 50}, ID_MBLUES, 1, 0, MB(M_AEO)},
     {"Spare Key",      {54, 50, 40, 40, 30, 50, 35, 50, 10, 60}, ID_MBLUES, 2, 0, MB(M_AEO)},
+    /* 1.3 (Soft Pedal: var 0 the bass moving with the chords, 1 the chords floating over the tonic; the var picks
+     * the echo's time too) */
+    {"Swan Boat",      {58, 40, 55, 80, 45, 30, 90, 15, 0, 70}, ID_SOFT, 0, 0, MB(M_ION) | MB(M_LYD)},
+    {"Plaster Saint",  {50, 35, 65, 88, 50, 30, 95, 10, 5, 65}, ID_SOFT, 2, 2, MB(M_AEO) | MB(M_DOR)},
+    {"Bone China",     {64, 40, 50, 75, 40, 25, 90, 10, 0, 75}, ID_SOFT, 1, 1, MB(M_LYD) | MB(M_ION) | MB(M_AEO)},
 };
 static const style_t *sty(int i) { return &STYLES[(i % EN_NSTYLES + EN_NSTYLES) % EN_NSTYLES]; }
 const char *en_style_name(int i) { return sty(i)->name; }
@@ -484,6 +489,64 @@ static const lick_t MLICK[] = {
 };
 static const uint8_t MLICK_CALL[] = {0, 1, 3, 4, 7, 8, 5}, MLICK_HOME[] = {2, 6, 0};
 
+/* ---------------------------------------------- curated material (1.3) --- */
+/* Soft Pedal: the upper hand's voicings (semitones over the chord's root, low to high), open and soft */
+enum { V_MAJ9, V_MAJ7, V_LYD, V_ADD9, V_69, V_M9, V_M11, V_M7, V_N };
+static const int8_t SV[V_N][4] = {
+    {4, 11, 14, 19},                             /* maj9: 3 7 9 5 */
+    {7, 11, 16, 19},                             /* maj7: 5 7 3 5 */
+    {4, 11, 14, 18},                             /* maj7#11: 3 7 9 #11 */
+    {7, 14, 16, 19},                             /* add9: 5 9 3 5 */
+    {4, 9, 14, 19},                              /* 6/9: 3 6 9 5 */
+    {3, 10, 14, 19},                             /* m9: b3 b7 9 5 */
+    {3, 10, 14, 17},                             /* m11: b3 b7 9 11 */
+    {7, 10, 15, 19},                             /* m7: 5 b7 b3 5 */
+};
+/* progressions: chords (root over the tonic, voicing, bars), the mode they live in; drone ones over the tonic */
+typedef struct {
+    int8_t root;
+    uint8_t v, bars;
+} sch_t;
+typedef struct {
+    uint8_t mode, drone, n;
+    sch_t c[4];
+} sprog_t;
+static const sprog_t SPROG[] = {
+    {M_ION, 0, 4, {{0, V_MAJ9, 2}, {5, V_LYD, 2}, {4, V_M7, 2}, {9, V_M9, 2}}},      /* I IV iii vi */
+    {M_ION, 0, 4, {{0, V_MAJ7, 2}, {8, V_MAJ7, 2}, {5, V_69, 2}, {5, V_M9, 2}}},     /* I bVI IV iv */
+    {M_ION, 0, 4, {{5, V_MAJ9, 2}, {4, V_M7, 2}, {2, V_M9, 2}, {0, V_MAJ9, 2}}},     /* IV iii ii I */
+    {M_ION, 0, 4, {{0, V_MAJ7, 2}, {3, V_MAJ7, 2}, {8, V_LYD, 2}, {5, V_MAJ7, 2}}},  /* I bIII bVI IV */
+    {M_ION, 0, 4, {{0, V_69, 1}, {9, V_M9, 1}, {5, V_MAJ9, 2}, {7, V_ADD9, 2}}},     /* I vi IV V */
+    {M_LYD, 0, 4, {{0, V_MAJ9, 2}, {2, V_ADD9, 2}, {4, V_M7, 2}, {2, V_ADD9, 2}}},   /* I II iii II */
+    {M_LYD, 0, 4, {{0, V_LYD, 2}, {9, V_M9, 2}, {2, V_ADD9, 2}, {0, V_MAJ9, 2}}},    /* I vi II I */
+    {M_AEO, 0, 4, {{0, V_M9, 2}, {8, V_MAJ7, 2}, {3, V_MAJ9, 2}, {10, V_ADD9, 2}}},  /* i bVI bIII bVII */
+    {M_AEO, 0, 4, {{0, V_M9, 2}, {8, V_LYD, 2}, {5, V_M9, 2}, {8, V_MAJ7, 2}}},      /* i bVI iv bVI */
+    {M_AEO, 0, 4, {{8, V_MAJ9, 2}, {10, V_ADD9, 2}, {0, V_M9, 2}, {0, V_M11, 2}}},   /* bVI bVII i */
+    {M_AEO, 0, 4, {{0, V_M9, 2}, {7, V_M7, 2}, {8, V_MAJ9, 2}, {3, V_MAJ7, 2}}},     /* i v bVI bIII */
+    {M_DOR, 0, 4, {{0, V_M11, 2}, {5, V_ADD9, 2}, {3, V_MAJ7, 2}, {5, V_ADD9, 2}}},  /* i IV bIII IV */
+    {M_DOR, 0, 4, {{0, V_M11, 2}, {2, V_M7, 2}, {3, V_MAJ7, 2}, {5, V_ADD9, 2}}},    /* i ii bIII IV */
+    {M_LYD, 1, 4, {{0, V_MAJ9, 2}, {2, V_ADD9, 2}, {9, V_M9, 2}, {2, V_ADD9, 2}}},   /* over the tonic: I II vi II */
+    {M_ION, 1, 4, {{0, V_MAJ9, 2}, {5, V_LYD, 2}, {9, V_M7, 2}, {5, V_MAJ9, 2}}},    /* I IV vi IV */
+    {M_AEO, 1, 4, {{0, V_M9, 2}, {8, V_LYD, 2}, {10, V_ADD9, 2}, {5, V_M9, 2}}},     /* i bVI bVII iv */
+    {M_DOR, 1, 4, {{0, V_M11, 2}, {5, V_ADD9, 2}, {0, V_M9, 2}, {10, V_ADD9, 2}}},   /* i IV i bVII */
+};
+#define NSPROG NA(SPROG)
+/* the high notes between the chords: their places in a two-bar span (ticks), and the motifs (steps through the
+ * chord's notes up there) */
+typedef struct {
+    uint8_t n, at[3];
+} srhy_t;
+static const srhy_t SRHY[] = {
+    {0, {0}}, {1, {40}}, {1, {60}}, {2, {36, 60}}, {2, {48, 54}}, {2, {30, 72}}, {3, {36, 48, 66}}, {3, {30, 54, 60}},
+};
+typedef struct {
+    uint8_t n;
+    int8_t s[3];
+} smot_t;
+static const smot_t SMOT[] = {
+    {1, {0}}, {2, {0, -1}}, {2, {0, 1}}, {2, {0, -2}}, {3, {0, -1, -2}}, {3, {0, 1, -1}}, {3, {0, -1, 1}},
+};
+
 /* -------------------------------------------------------------- titles --- */
 static const char *const T_ADJ[] = {
     "quiet", "slow", "small", "pale", "distant", "rented", "soft", "grey", "blue", "still", "winter", "paper", "early",
@@ -596,6 +659,16 @@ void en_title(uint32_t seed, int idiom, char *b)
         else
             put_s(put_s(put_s(put_s(b, a), " "), n), ", minor");
         break;
+    case ID_SOFT:
+        if (f == 0)
+            put_s(put_s(put_s(put_s(b, a), " "), n), ", held");
+        else if (f == 1)
+            put_s(put_s(b, n), " under glass");
+        else if (f == 2)
+            put_s(put_s(put_s(put_s(b, "the "), a), " "), n);
+        else
+            put_s(put_s(b, n), ", slowly");
+        break;
     default:
         if (f == 0)
             put_s(put_s(put_s(b, n), " at "), (h >> 24) & 1 ? "3am" : "the bakery");
@@ -703,6 +776,7 @@ typedef struct {
 static pv_t pv[NV];
 static uint32_t pv_clock;
 static int ped;                                  /* the sustain pedal down */
+static int una_corda;                            /* the soft pedal down (Soft Pedal's pieces) */
 static float vb[BLK];
 
 static void log_off(pv_t *v)
@@ -770,6 +844,11 @@ static void key_on(int note, float vel, int32_t gate, int player)
     b = fm_clampf(2.5e-4f * fm_exp2f(((float)note - 60.0f) * (1.0f / 14.0f)), 6e-5f, 5e-3f);
     t1 = fm_clampf(15.0f * fm_exp2f(-((float)note - 33.0f) * (1.0f / 17.0f)), 0.9f, 16.0f) * (1.0f - 0.2f * felt);
     fc = (850.0f + 3400.0f * (1.0f - felt)) * (0.4f + 0.6f * vel);
+    if (una_corda) {                             /* Soft Pedal: the una corda, the hammer on fewer strings, which ring
+                                                  * on longer, undisturbed */
+        fc *= 0.8f;
+        t1 *= 1.3f;
+    }
     fc = fm_maxf(fc, f0 * 2.3f);
     a = 0.03f + 0.97f * fm_powf(vel, 1.7f);
     nm = note < 60 ? 8 : note < 76 ? 7 : note < 88 ? 5 : 3;
@@ -920,6 +999,46 @@ static float rv_lp[4];
 static float wb_l[WB_N] EN_POOL, wb_r[WB_N] EN_POOL;
 static int wb_w;
 static float wow_ph, flut_ph;
+/* Soft Pedal's space (1.3): a ping-pong echo (16-bit lines, darkening as it repeats) into a long hall: four lines,
+ * two of them slowly moving, damped, after a pre-delay and three diffusers. Only its pieces use it; the others the
+ * room above, exactly as before */
+#define EC_N 28000                               /* up to 0.63 s */
+static int16_t ec_l[EC_N] EN_POOL, ec_r[EC_N] EN_POOL;
+static int ec_w;
+static float ec_lp, ec_hp, ec_fl, ec_fr;
+#define HL0 2311
+#define HL1 2903
+#define HL2 3517
+#define HL3 4139
+#define HMOD 24                                  /* the moving lines' swing room */
+#define HA0 389
+#define HA1 613
+#define HA2 829
+#define HPRE 1543
+static float hl_buf[HL0 + HL1 + HL2 + HL3 + 4 * HMOD + HA0 + HA1 + HA2 + HPRE] EN_POOL;
+static float *hl_d[4], *ha_d[3], *hp_d;
+static const int HL_N[4] = {HL0, HL1, HL2, HL3}, HA_N[3] = {HA0, HA1, HA2};
+static int hl_p[4], ha_p[3], hp_p;
+static float hl_lp[4], hl_ph[2];
+static int fx_soft;                              /* the space in use: Soft Pedal's (1) or the room (0) */
+static void fx_clear(int soft)                   /* the space about to be used, emptied (no old tail returning) */
+{
+    int i;
+    if (soft) {
+        for (i = 0; i < EC_N; i++)
+            ec_l[i] = ec_r[i] = 0;
+        for (i = 0; i < (int)(sizeof hl_buf / sizeof hl_buf[0]); i++)
+            hl_buf[i] = 0.0f;
+        for (i = 0; i < 4; i++)
+            hl_lp[i] = 0.0f;
+        ec_lp = ec_hp = ec_fl = ec_fr = 0.0f;
+    } else {
+        for (i = 0; i < (int)(sizeof rv_buf / sizeof rv_buf[0]); i++)
+            rv_buf[i] = 0.0f;
+        for (i = 0; i < 4; i++)
+            rv_lp[i] = 0.0f;
+    }
+}
 
 /* -------------------------------------------------------- the sequence --- */
 #define NEV 96
@@ -999,6 +1118,12 @@ static struct {
     int pl_an, pl_aat[6], pl_adu[6], pl_anote[6];
     const nphr_t *lb;                            /* Lullaby: its middle phrase */
     int bl_form, bl_T, bl_nch, bl_la, bl_lb, bl_up, bl_prev, bl_st;   /* Blues: (the next call, chosen early; a stab) */
+    /* 1.3: Soft Pedal: its progressions (A, B), motifs, the plan (a chord's bar, which), the top voice, the high
+     * notes' anchor, the harmony held under the pedal */
+    int sp_a, sp_b, sp_ma, sp_mb, sp_n, sp_top, sp_anc, sp_first;
+    int16_t sp_at[100];
+    uint8_t sp_ci[100];                          /* chord | 8 the B progression */
+    uint16_t sp_held;
 } pc;
 
 static int scale_has(int n) { return (pc.scale >> ((n % 12 + 12) % 12)) & 1; }
@@ -2775,6 +2900,165 @@ static void mblues_bar(int b)
     }
 }
 
+/* ------------------------------------------------- the idiom of 1.3 --- */
+/* Soft Pedal: a chord every bar or two, rolled softly from the bass up and held, the pedal changed only where what
+ * still rings would rub against the new chord; between the chords a high note or two from the chord's own notes,
+ * the piece's motif turned through them. A: one progression, B: another (the high notes higher, a few more), A
+ * again; the tonic to close, rolled slower, a last high note over it */
+static int sp_clash(uint16_t a, uint16_t b)      /* a's notes ringing on under b would rub: a semitone from b's */
+{
+    int p;
+    for (p = 0; p < 12; p++)
+        if ((a >> p & 1u) && !(b >> p & 1u) && ((b >> ((p + 1) % 12) & 1u) || (b >> ((p + 11) % 12) & 1u)))
+            return 1;
+    return 0;
+}
+static int sp_blo(void) { return pc.reg == 1 ? 41 : pc.reg == 2 ? 33 : 36; }   /* the bass's octave */
+
+/* the chord at t0 (ticks from the bar), held len ticks; roll 0 rolled up, 1 together, 2 the bass first, the hands
+ * late. Returns its notes (pitch classes) */
+static uint16_t sp_chord(float t0, const sch_t *c, int drone, float x, float spread, int len, int roll, int force)
+{
+    int rpc = (en_key + c->root) % 12, blo = sp_blo(), ulo = blo + 15, uhi = blo + 43, bass, base, o, best = 0, i;
+    int up[4], bd = 1 << 30;
+    uint16_t m;
+    float v = loud(x), at;
+    bass = in_rng(drone ? en_key : rpc, blo);
+    base = in_rng(rpc, ulo - 3);
+    for (o = -12; o <= 12; o += 12) {            /* the hands where the top voice moves least */
+        int lo = base + o + SV[c->v][0], top = base + o + SV[c->v][3], d = iabs(top - pc.sp_top);
+        if (lo < bass + 7 || lo < ulo - 5)
+            d += 40 + (ulo - lo);
+        if (top > uhi)
+            d += 40 + top - uhi;
+        if (d < bd)
+            bd = d, best = o;
+    }
+    m = (uint16_t)(1u << (bass % 12) | 1u << rpc);
+    for (i = 0; i < 4; i++) {
+        up[i] = base + best + SV[c->v][i];
+        m |= (uint16_t)(1u << (up[i] % 12));
+    }
+    pc.sp_top = up[3];
+    if (force || pc.sp_first || par[P_PEDAL] < 60 || sp_clash(pc.sp_held, m)) {
+        ped_change(t0, 1);                       /* a clean change; else the last chord rings on into this one */
+        pc.sp_held = m;
+    } else {
+        pc.sp_held |= m;
+    }
+    pc.sp_first = 0;
+    chord_set_at(t0, m, rpc);
+    note_at(t0, bass, v * (drone ? 0.55f : 0.66f), (float)len, R_BASS, hum(6.0f));
+    if (bass + 7 < up[0] - 2)
+        note_at(t0 + 0.8f * spread, bass + 7, v * 0.42f, (float)len - 1.0f, R_BASS, hum(6.0f));
+    for (i = 0; i < 4; i++) {
+        at = t0 + (roll == 0 ? (1.6f + 0.8f * (float)i) * spread : roll == 1 ? 0.15f * (float)i : 7.0f + 0.6f * (float)i);
+        note_at(at, up[i], v * (i == 3 ? 0.52f : 0.42f), (float)len - (at - t0), R_CHORD, hum(5.0f));
+    }
+    return m;
+}
+
+/* the high notes over the chord m (its root rpc) in a span of len ticks from t0: about want of them (or the
+ * rhythm given), the motif from the anchor, lifted by lift semitones */
+static void sp_high(float t0, int len, uint16_t m, float x, int mot, int lift, float want, const srhy_t *force)
+{
+    int lad[24], k = 0, n, lo = pc.sp_top + 3, hi, i, idx = 0, bd = 99, mirror = trand() < 0.25f, prev = -1;
+    float target, w[NA(SRHY)], tot = 0.0f, r;
+    const srhy_t *rh = force;
+    const smot_t *mo = &SMOT[mot];
+    hi = lo + 16 + lift;
+    if (hi > 96)
+        hi = 96;
+    for (n = lo; n <= hi && k < 24; n++)
+        if (m >> (n % 12) & 1u)
+            lad[k++] = n;
+    if (!k)
+        return;
+    if (!rh) {                                   /* a rhythm with about want notes (or none) */
+        for (i = 0; i < NA(SRHY); i++) {
+            float d = (float)SRHY[i].n - want;
+            w[i] = fm_expf(-d * d * 0.7f);
+            tot += w[i];
+        }
+        r = trand() * tot;
+        rh = &SRHY[0];
+        for (i = 0; i < NA(SRHY); i++) {
+            r -= w[i];
+            if (r <= 0.0f) {
+                rh = &SRHY[i];
+                break;
+            }
+        }
+    }
+    target = 0.6f * (float)pc.sp_anc + 0.4f * (float)(lo + 7 + lift);
+    for (i = 0; i < k; i++)                      /* the anchor: the chord's note nearest where the line was */
+        if (fm_fabsf((float)lad[i] - target) < (float)bd)
+            bd = (int)fm_fabsf((float)lad[i] - target), idx = i;
+    for (i = 0; i < rh->n; i++) {
+        int s = i < mo->n ? mo->s[i] : mo->s[mo->n - 1] - (i - mo->n + 1), j = clampi(idx + (mirror ? -s : s), 0, k - 1);
+        float at = (float)rh->at[i] * (float)len * (1.0f / 96.0f), v = loud(x) * (i ? 0.56f : 0.62f);
+        if (lad[j] == prev && k > 1)             /* (the motif squeezed at an edge: the next note instead) */
+            j = j + 1 < k ? j + 1 : j - 1;
+        note_at(t0 + at, lad[j], v, (float)len - at + 24.0f, R_MEL, hum(10.0f));
+        if (i == 0 && lad[j] - 12 > pc.sp_top && trand() < 0.15f)   /* now and then the octave under it, softly */
+            note_at(t0 + at + 0.2f, lad[j] - 12, v * 0.5f, (float)len - at + 12.0f, R_MEL, hum(6.0f));
+        prev = lad[j];
+    }
+    if (prev >= 0)
+        pc.sp_anc = prev;
+}
+
+static int sp_home_voicing(void)                 /* the closing tonic: by the progression's mode */
+{
+    int md = SPROG[pc.sp_a].mode;
+    return md == M_LYD ? V_LYD : md == M_ION ? V_MAJ9 : V_M9;
+}
+
+static void soft_bar(int b)
+{
+    int g, drone = SPROG[pc.sp_a].drone;
+    float rit, x, arc = body_arc(b), spread = 0.5f + 0.9f * pf(P_RUBATO);
+    pc.at2 = -1;
+    bar_spt = pc.spt / bar_tempo(b & 3, 4, &rit);
+    bar_rit = b == pc.coda ? 0.25f + 0.25f * pf(P_RUBATO) : b < pc.coda && (b & 3) == 3 ? rit * 0.5f : 0.0f;
+    if (b < pc.intro) {                          /* the opening: one high note alone, the pedal down */
+        const sch_t *c = &SPROG[pc.sp_a].c[0];
+        int n = in_rng((en_key + c->root + SV[c->v][2]) % 12, pc.sp_top + 4);
+        if (par[P_PEDAL] >= 15)
+            sched(E_PEDDN, 400, 0, 0.0f, 0, 0, 0);
+        note_at(12.0f, n, loud(0.25f) * 0.56f, (float)pc.tbar * 1.5f, R_MEL, hum(10.0f));
+        pc.sp_anc = n;
+        return;
+    }
+    if (b >= pc.coda) {                          /* the close: the tonic, slower, two high notes over it */
+        if (b == pc.coda) {
+            static const srhy_t LAST = {2, {36, 72}};
+            sch_t c;
+            uint16_t m;
+            c.root = 0, c.v = (uint8_t)sp_home_voicing(), c.bars = 3;
+            m = sp_chord(0.0f, &c, drone, 0.24f, spread * 1.8f, pc.tbar * 3, 0, 1);
+            sp_high(0.0f, 96, m, 0.22f, pc.sp_ma, 0, 2.0f, &LAST);
+        }
+        return;
+    }
+    for (g = 0; g < pc.sp_n; g++)
+        if (pc.sp_at[g] == b) {
+            int isb = pc.sp_ci[g] & 8;
+            const sprog_t *p = &SPROG[isb ? pc.sp_b : pc.sp_a];
+            const sch_t *c = &p->c[pc.sp_ci[g] & 7];
+            int len = c->bars * pc.tbar, roll;
+            float want, r = trand();
+            uint16_t m;
+            roll = r < 0.55f ? 0 : r < 0.8f ? 1 : 2;
+            x = 0.3f + 0.16f * arc + (isb ? 0.04f : 0.0f);
+            m = sp_chord(0.0f, c, drone, x, spread, len, roll, 0);
+            want = (0.35f + 1.8f * pf(P_DENSITY)) * (0.55f + 0.7f * arc) * (float)c->bars * 0.5f * (isb ? 1.3f : 1.0f);
+            if (g == 0)
+                want *= 0.4f;
+            sp_high(0.0f, len, m, x, isb ? pc.sp_mb : pc.sp_ma, isb ? 5 : 0, want, 0);
+        }
+}
+
 /* ----------------------------------------------------------- planning --- */
 static void plan(void)
 {
@@ -2856,6 +3140,30 @@ static void plan(void)
         pc.coda = pc.intro + 12 * pc.bl_nch - 2;
         pc.nbars = pc.coda + 2;
         break;
+    case ID_SOFT: {                              /* A (cycles of its progression), B (one of another), A; the tonic */
+        const sprog_t *pa = &SPROG[pc.sp_a], *pb = &SPROG[pc.sp_b];
+        int la = 0, k, s, ca, cb, bar;
+        for (k = 0; k < pa->n; k++)
+            la += pa->c[k].bars;
+        cyc = clampi((body - 4) / la, 2, 14);
+        cb = cyc >= 3;
+        ca = (cyc - cb + 1) / 2;
+        pc.intro = 1;
+        bar = pc.intro;
+        pc.sp_n = 0;
+        for (s = 0; s < cyc; s++) {
+            int isb = cb && s == ca;
+            const sprog_t *p = isb ? pb : pa;
+            for (k = 0; k < p->n && pc.sp_n < 100; k++) {
+                pc.sp_at[pc.sp_n] = (int16_t)bar;
+                pc.sp_ci[pc.sp_n++] = (uint8_t)(k | (isb ? 8 : 0));
+                bar += p->c[k].bars;
+            }
+        }
+        pc.coda = bar;
+        pc.nbars = pc.coda + 3;
+        break;
+    }
     default:                                     /* Airport: loops until about then */
         pc.intro = 0;
         pc.nbars = body < 12 ? 12 : body;
@@ -2975,6 +3283,22 @@ static void new_piece(void)
         pc.meter = 4;
         pc.bl_form = pc.var == 1 ? 1 : tirand(2) ? 2 : 0;
         break;
+    case ID_SOFT: {                              /* a progression in one of the style's modes; another for the B */
+        int k, n = 0, ok[NSPROG], drone = pc.var == 1;
+        for (k = 0; k < NSPROG; k++)
+            if ((s->modes >> SPROG[k].mode & 1u) && SPROG[k].drone == drone)
+                ok[n++] = k;
+        pc.sp_a = n ? ok[tirand(n)] : 0;
+        for (k = 0, n = 0; k < NSPROG; k++)
+            if (k != pc.sp_a && SPROG[k].mode == SPROG[pc.sp_a].mode && SPROG[k].drone == drone)
+                ok[n++] = k;
+        pc.sp_b = n ? ok[tirand(n)] : pc.sp_a;
+        pc.sp_ma = tirand(NA(SMOT));
+        pc.sp_mb = (pc.sp_ma + 1 + tirand(NA(SMOT) - 1)) % NA(SMOT);
+        pc.mode = SPROG[pc.sp_a].mode;
+        pc.meter = 4;
+        break;
+    }
     default: {
         int k, n = 0, pick;
         for (k = 0; k < M_NM; k++)
@@ -3037,6 +3361,16 @@ static void new_piece(void)
         pc.pl_main = pc.var == 1 ? SH_FIFTH : pc.var == 2 ? SH_SEV : SH_PENT;
         pc.pl_alt = ALT[pc.mode][tirand(2)];
     }
+    if (pc.idiom == ID_SOFT) {                   /* the hands' top voice to begin from, the high notes' */
+        pc.sp_top = sp_blo() + 34;
+        pc.sp_anc = pc.sp_top + 10;
+        pc.sp_first = 1;
+    }
+    if ((pc.idiom == ID_SOFT) != fx_soft) {      /* Soft Pedal's space, or the room: the one coming in emptied */
+        fx_soft = pc.idiom == ID_SOFT;
+        fx_clear(fx_soft);
+    }
+    una_corda = pc.idiom == ID_SOFT;
     if (pc.idiom == ID_BLUES || pc.idiom == ID_MBLUES)   /* the right hand's tonic: D4 .. C#5 */
         pc.bl_T = in_rng(en_key, 62);
     if (pc.idiom == ID_AIR) {                    /* the loops: three to five, lengths that never line up */
@@ -3105,6 +3439,7 @@ static void compose(void)
     case ID_LULL: lull_bar(b); break;
     case ID_BLUES: blues_bar(b); break;
     case ID_MBLUES: mblues_bar(b); break;
+    case ID_SOFT: soft_bar(b); break;
     default: air_bar(b); break;
     }
     bar_left += (float)at_tick((float)pc.tbar);
@@ -3213,6 +3548,21 @@ void en_init(void)
         rv_buf[i] = 0.0f;
     for (i = 0; i < WB_N; i++)
         wb_l[i] = wb_r[i] = 0.0f;
+    p = hl_buf;                                  /* Soft Pedal's hall: its lines (the first and third moving) */
+    for (i = 0; i < 4; i++) {
+        hl_d[i] = p;
+        p += HL_N[i] + HMOD;
+        hl_p[i] = 0;
+    }
+    for (i = 0; i < 3; i++) {
+        ha_d[i] = p;
+        p += HA_N[i];
+        ha_p[i] = 0;
+    }
+    hp_d = p;
+    hp_p = ec_w = 0;
+    fx_soft = 0;
+    fx_clear(1);
     for (i = 0; i < NS; i++)
         ss[i].y1 = ss[i].y2 = ss[i].x1 = ss[i].x2 = 0.0f;
     ped = 0;
@@ -3376,6 +3726,87 @@ static void render_room(uint32_t n)
     }
 }
 
+/* Soft Pedal's space: the echo (its time by the style's variant), then the hall, the echoes drowned in it too */
+static void render_hall(uint32_t n)
+{
+    static const float EC_S[3] = {0.46f, 0.62f, 0.55f};
+    uint32_t j;
+    float room = pf(P_ROOM), t60 = 5.0f + 10.0f * room, g[4], damp = 0.05f + 0.2f * pf(P_FELT);
+    float send = 0.25f + 0.5f * room, dry = 1.0f - 0.35f * room, wet = 0.45f + 0.55f * room;
+    float efb = 0.36f + 0.16f * room, emix = 0.2f + 0.2f * room, ehp = onepole(280.0f), elp = onepole(3600.0f);
+    float mr0 = 0.31f / EN_SR, mr1 = 0.23f / EN_SR;
+    int ed = (int)(EC_S[(unsigned)pc.var % 3u] * EN_SR), i;
+    if (ed > EC_N - 1)
+        ed = EC_N - 1;
+    for (i = 0; i < 4; i++)
+        g[i] = fm_exp2f(-9.966f * (float)HL_N[i] / (t60 * EN_SR));   /* -60 dB in t60: 2^(-log2(1000) L / T) */
+    for (j = 0; j < n; j++) {
+        float in = (bufl[j] + bufr[j]) * 0.5f, x[4], sum, yl, yr, dl, dr, e;
+        int r = ec_w - ed;
+        if (r < 0)
+            r += EC_N;
+        /* the echo: high-passed, darkened, ping-pong; each pass through the filter again */
+        ec_hp += (in - ec_hp) * ehp;
+        dl = (float)ec_l[r] * (1.0f / 8192.0f);
+        dr = (float)ec_r[r] * (1.0f / 8192.0f);
+        ec_fr += (dr - ec_fr) * elp;
+        ec_fl += (dl - ec_fl) * elp;
+        e = (in - ec_hp) + ec_fr * efb;
+        ec_l[ec_w] = (int16_t)fm_clampf(e * 8192.0f, -32767.0f, 32767.0f);
+        ec_r[ec_w] = (int16_t)fm_clampf(ec_fl * 8192.0f, -32767.0f, 32767.0f);
+        if (++ec_w >= EC_N)
+            ec_w = 0;
+        bufl[j] += dl * emix;
+        bufr[j] += dr * emix;
+        /* the hall: pre-delay, diffusers, four lines (two swinging slowly), damped */
+        in = (bufl[j] + bufr[j]) * 0.5f * send;
+        {
+            float pd = hp_d[hp_p];
+            hp_d[hp_p] = in;
+            if (++hp_p >= HPRE)
+                hp_p = 0;
+            in = pd;
+        }
+        for (i = 0; i < 3; i++) {
+            float *d = ha_d[i], v = d[ha_p[i]], w = in + 0.6f * v;
+            d[ha_p[i]] = w;
+            in = v - 0.6f * w;
+            if (++ha_p[i] >= HA_N[i])
+                ha_p[i] = 0;
+        }
+        hl_ph[0] = wrap1(hl_ph[0] + mr0);
+        hl_ph[1] = wrap1(hl_ph[1] + mr1);
+        for (i = 0; i < 4; i++) {
+            int len = HL_N[i] + HMOD;
+            if (i == 0 || i == 2) {              /* a moving tap: a few samples either way */
+                float dly = (float)HL_N[i] + 0.5f * (float)HMOD * (1.0f + 0.9f * sn(hl_ph[i >> 1])), rd, fr;
+                int ri;
+                rd = (float)hl_p[i] - dly;
+                if (rd < 0.0f)
+                    rd += (float)len;
+                ri = (int)rd;
+                fr = rd - (float)ri;
+                x[i] = hl_d[i][ri] + (hl_d[i][ri + 1 < len ? ri + 1 : 0] - hl_d[i][ri]) * fr;
+            } else {
+                int rr = hl_p[i] - HL_N[i];
+                x[i] = hl_d[i][rr < 0 ? rr + len : rr];
+            }
+        }
+        sum = (x[0] + x[1] + x[2] + x[3]) * 0.5f;
+        for (i = 0; i < 4; i++) {
+            float y = (x[i] - sum) * g[i];
+            hl_lp[i] += (y - hl_lp[i]) * (1.0f - damp);
+            hl_d[i][hl_p[i]] = hl_lp[i] + in * (i & 1 ? 0.5f : -0.5f);
+            if (++hl_p[i] >= HL_N[i] + HMOD)
+                hl_p[i] = 0;
+        }
+        yl = x[0] + x[2] * 0.6f + x[3] * 0.2f;
+        yr = x[1] + x[3] * 0.6f + x[2] * 0.2f;
+        bufl[j] = bufl[j] * dry + yl * wet;
+        bufr[j] = bufr[j] * dry + yr * wet;
+    }
+}
+
 static void render_bus(int32_t *out, uint32_t n, float gain)
 {
     uint32_t j;
@@ -3450,7 +3881,7 @@ static void clock_ms(uint32_t k)
 void en_render(int32_t *out, uint32_t n, uint32_t gain_q12)
 {
     /* MASTER; sparse idioms a little up (a few notes at a time read quieter) */
-    static const float IG[ID_N] = {1.0f, 1.7f, 1.0f, 1.0f, 1.2f, 1.1f, 1.3f, 1.1f, 1.9f, 1.1f, 1.25f, 1.25f};
+    static const float IG[ID_N] = {1.0f, 1.7f, 1.0f, 1.0f, 1.2f, 1.1f, 1.3f, 1.1f, 1.9f, 1.1f, 1.25f, 1.25f, 1.45f};
     const float gain = (float)gain_q12 * (1.0f / 4096.0f) * 2.0f * IG[(unsigned)pc.idiom < ID_N ? pc.idiom : 0];
     drain();
     while (n) {
@@ -3524,7 +3955,10 @@ void en_render(int32_t *out, uint32_t n, uint32_t gain_q12)
             bufl[j] = bufr[j] = 0.0f;
         render_piano(k);
         render_body(k);
-        render_room(k);
+        if (fx_soft)
+            render_hall(k);
+        else
+            render_room(k);
         render_bus(out, k, gain);
         if (++vu_n >= 16u) {
             float l = fm_sqrtf(vu_acc_l / (float)(k * 16u)), r = fm_sqrtf(vu_acc_r / (float)(k * 16u));
