@@ -1,0 +1,26 @@
+# PUMP ORGAN's words for the screen reader (fm1-reader): the screen's text <TAB> what to say. "#" a number, "*" a
+# word left out. tools/gen_words.py makes web/words/<id>.json and the link the FM-1 sends. Change a line and a
+# new file is made: keep the old ones (devices in the wild point at them).
+# url: https://ashtonwallen.github.io/fm1-pump-organ/words/
+# "A" is the note: not the article (the reader says a capital A before a word as "a")
+A	A
+Eb	E flat
+Ab	A flat
+Bb	B flat
+C#	C sharp
+Db	D flat
+G#	G sharp
+F#	F sharp
+BPM	B P M
+dB	D B
+-12 dB	minus 12 D B
+Dul+Mel	Dulciana and Melodia
+Dia+Dul	Diapason and Dulciana
+Dia+Mel	Diapason and Melodia
+L.M.	long metre
+C.M.	common metre
+S.M.	short metre
+5 S	5 seconds
+NOT SAVED FLASH ERROR	not saved: flash error
+KEYS OCTAVE LOWEST	not changed: the keys are at their lowest octave
+KEYS OCTAVE HIGHEST	not changed: the keys are at their highest octave

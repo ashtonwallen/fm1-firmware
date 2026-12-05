@@ -1,0 +1,111 @@
+# the controls: the knobs, the pages, the Mix page on FX, PLAY, EDIT (next piece), REC (repeat), the keys, the octave,
+# ALGORITHM (the stops), SAVE held
+master 4096
+wait 2000
+expect track 1
+# the piece page's knobs: tempo, stops, bellows, room
+spin K1 10
+spin K2 -2
+spin K3 4
+spin K4 30
+wait 300
+expect par0 90
+expect par1 3
+expect par2 54
+expect par3 90
+expect dirty 1
+shot knobs.png
+# the wind page
+tap ENV
+wait 100
+expect view 1
+spin K1 20
+spin K3 1
+wait 200
+expect par4 20
+expect par6 1
+# the Mix page on FX: the tune off, then back; HOME goes back
+tap FX
+wait 100
+expect view 3
+spin K1 -80
+wait 200
+expect par11 0
+shot mix.png
+spin K1 80
+spin K4 -20
+wait 200
+expect par11 80
+expect par14 60
+tap HOME
+wait 100
+expect view 0
+# PLAY: resting, the reeds stop, the room dies away; again: it plays on
+tap PLAY
+wait 6000
+expect playing 0
+peakreset
+wait 1500
+expect peak_db_max -70
+shot paused.png
+tap PLAY
+wait 3000
+expect playing 1
+# EDIT: the next piece within a few seconds
+tap EDIT
+wait 5000
+expect track 2
+expect trackms <3000
+expect bpm >60
+# the keys play along, even resting
+tap PLAY
+wait 3000
+peakreset
+key 10 down
+wait 500
+key 10 up
+expect peak_db_min -50
+tap OCT+
+wait 50
+expect oct 3
+tap OCT-
+tap OCT-
+tap OCT-
+tap OCT-
+wait 50
+expect oct 0
+tap OCT-
+wait 50
+expect oct 0
+tap PLAY
+wait 500
+# REC: repeat; the piece plays on past its end
+tap REC
+wait 100
+expect repeat 1
+tap GLO
+spin K3 -5
+wait 200
+expect par10 0
+wait 200000
+expect track 2
+shot repeat.png
+tap REC
+wait 100
+expect repeat 0
+# ALGORITHM: the stops, from any page
+tap HOME
+spin ALGO -2
+wait 200
+expect par1 1
+spin ALGO 9
+wait 200
+expect par1 6
+# SAVE held: the style back to its recipe (the mix stays: it is the player's)
+press SAVE
+wait 1800
+release SAVE
+wait 100
+expect par0 80
+expect par1 5
+expect par14 60

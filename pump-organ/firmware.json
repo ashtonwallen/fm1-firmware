@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "pumporgan",
+  "name": "PUMP ORGAN",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A reed organ in an empty country church, playing hymns, shape-note tunes, gospel, voluntaries and amens.",
+  "description": "PUMP ORGAN turns the M-VAVE FM-1 into a reed organ in an empty country church. Every few minutes a new piece in one of five idioms: a four-part hymn with its alto and tenor written as it plays, a shape-note tune in open fifths, a gospel hymn with passing chords and a walking bass, a voluntary over pedal points, or slow amens. A free-reed voice with Diapason, Melodia, Dulciana, Vox Humana, Sub-bass and an octave coupler, bellows that swell with the music, wind and key noise, in a long plain room; the stops and the bellows move on the screen. Thirteen presets, from Hymn Board to Harmonium Shed.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/pump-organ",
+  "screenshot": "docs/img/screen-organ.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
