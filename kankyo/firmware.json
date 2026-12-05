@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "kankyo",
+  "name": "KANKYO",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Endless environmental music in the style of 1980s Japan. Soft bells, vibes, marimba and a garden outside.",
+  "description": "KANKYO turns the M-VAVE FM-1 into an endless player of environmental music in the manner of 1980s Japanese kankyo ongaku. Each piece is written as it plays in one of four forms: a postcard motif over two rocking chords, marimba patterns phasing against each other, unpulsed floating figures, or a small flute song. An FM electric piano, marimba, vibraphone, soft bells, glass and flute sit over warm pads, with water, birds, frogs or crickets on their own level. The screen draws a raked garden. Thirteen presets, from Shoji Light to Hydrangea.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/kankyo",
+  "screenshot": "docs/img/screen-garden.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
