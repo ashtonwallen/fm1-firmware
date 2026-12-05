@@ -1,0 +1,78 @@
+# the mix page on FX (HOME back): each part from off to +6 dB; off silences it and what it sends; global and saved
+master 4096
+wait 40000
+tap FX
+wait 100
+expect view 3
+expect par11 70
+expect par12 70
+expect par13 70
+expect par14 70
+# everything off: silence (once the room's tail has died away)
+spin K1 -70
+spin K2 -70
+spin K3 -70
+spin K4 -70
+wait 300
+expect par11 0
+expect par14 0
+wait 1000
+peakreset
+wait 500
+expect peak_db_max -30
+wait 5000
+peakreset
+wait 3000
+expect peak_db_max -70
+shot mix-off.png
+# the loop alone: it still circles (the guitar's send is the loop's)
+spin K2 70
+wait 1000
+peakreset
+wait 6000
+expect peak_db_min -55
+# the guitar alone, dry
+spin K2 -70
+spin K1 70
+peakreset
+wait 15000
+expect peak_db_min -55
+spin K1 -70
+# the tape alone: the hiss, quiet
+spin K4 70
+peakreset
+wait 3000
+expect peak_db_min -85
+expect peak_db_max -40
+spin K4 -70
+peakreset
+wait 2000
+expect peak_db_max -70
+# +6 dB on all: under -1 dBFS still
+spin K1 100
+spin K2 100
+spin K3 100
+spin K4 100
+wait 300
+expect par11 100
+peakreset
+wait 120000
+expect peak_db_max -1
+# HOME: back to the loop page; the mix is global: a new style keeps it, and a reboot
+tap HOME
+wait 100
+expect view 0
+tap FX
+spin K2 -40
+wait 200
+expect par12 60
+turn PRESET 1
+wait 3000
+expect style 1
+expect par12 60
+tap SAVE
+wait 300
+reboot
+wait 500
+expect par12 60
+expect par11 100

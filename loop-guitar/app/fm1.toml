@@ -1,0 +1,23 @@
+# LOOP GUITAR's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "LOOPGUITAR"            # the build's files: loopguitar.fwsc, loopguitar-X.Y.fwsc
+id_prefix = "FM-1_42"          # package identity: dev FM-1_4200, releases FM-1_42XXYYZZ
+usb_manufacturer = "LOOP GUITAR"
+usb_product = "LOOP GUITAR FM-1"   # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/loop.c"]            # the engine, at -O2
+# the site
+tagline = "An electric guitar in a long tape echo loop. Slow swells gather into chords and fade."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/loop-guitar"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "LOOP GUITAR turns the M-VAVE FM-1 into an electric guitar playing through two tape machines in a long echo loop. Slow swelled notes and short phrases go round the loop for several seconds, each pass darker, softer and wobblier, so the layers gather into a chord, shift and thin out. Every piece takes a key, a mode and two or three chord fields, so the layers always agree. Knobs for sustain, loop length and tape wear; a mix page for the dry guitar, the loop, a low drone and the tape hiss. Thirteen presets, from Splicing Block to Demagnetizer."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-reels.png"

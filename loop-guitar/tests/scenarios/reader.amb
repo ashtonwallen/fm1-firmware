@@ -1,0 +1,33 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards and each new piece
+wait 300
+listen
+wait 300
+where
+wait 300
+said Loop page: Pace 45, Sustain 70, Loop 6.0 s, Wear 35
+tap ENV
+wait 400
+said Guitar page
+spin K1 -3
+wait 300
+said Swell 57
+tap FX
+wait 400
+said Mix page: Guitar 0 dB, Loop 0 dB, Drone 0 dB, Tape 0 dB
+tap EDIT
+wait 300
+said NEXT PIECE
+wait 9000
+said Piece 2
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY STYLE
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said PAUSED
+where
+wait 300
+said paused
+speakdump

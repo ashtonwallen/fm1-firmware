@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "loopguitar",
+  "name": "LOOP GUITAR",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "An electric guitar in a long tape echo loop. Slow swells gather into chords and fade.",
+  "description": "LOOP GUITAR turns the M-VAVE FM-1 into an electric guitar playing through two tape machines in a long echo loop. Slow swelled notes and short phrases go round the loop for several seconds, each pass darker, softer and wobblier, so the layers gather into a chord, shift and thin out. Every piece takes a key, a mode and two or three chord fields, so the layers always agree. Knobs for sustain, loop length and tape wear; a mix page for the dry guitar, the loop, a low drone and the tape hiss. Thirteen presets, from Splicing Block to Demagnetizer.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/loop-guitar",
+  "screenshot": "docs/img/screen-reels.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
