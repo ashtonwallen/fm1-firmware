@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "parlourduo",
+  "name": "PARLOUR DUO",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A cello and a piano in a parlour, playing endless elegies, romances and folk songs.",
+  "description": "PARLOUR DUO turns the M-VAVE FM-1 into a cello and piano duo playing endless original pieces in five idioms: elegy, romance, folk-song settings, sarabande and berceuse. The cello is a bowed-string model with bow noise, swells, vibrato that fades in and slides; the piano is FELT PIANO's. The two trade verses, the cello taking a bass line or pizzicato while the piano sings. A Mix page sets the cello, piano, bass and room. Thirteen presets, from Mourning Brooch to Turned Down Bed.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/parlour-duo",
+  "screenshot": "docs/img/screen-duo.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments). The piano voice is FELT PIANO's."
+}

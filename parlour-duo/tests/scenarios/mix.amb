@@ -1,0 +1,78 @@
+# the Mix page: FX opens it, HOME goes back; four levels from off to +6 dB, 0 dB as designed; off silences the part
+# and its sends; the mix is the player's (a style change keeps it) and is saved
+master 4096
+wait 300
+expect par11 70
+expect par12 70
+expect par13 70
+expect par14 70
+tap FX
+wait 100
+expect view 3
+shot mix-page.png
+tap HOME
+wait 100
+expect view 0
+tap FX
+wait 100
+expect view 3
+# everything off: nothing left, not even the room's tail or air
+wait 30000
+spin K1 -70
+spin K2 -70
+spin K3 -70
+spin K4 -70
+wait 200
+expect par11 0
+expect par12 0
+expect par13 0
+expect par14 0
+wait 2000
+peakreset
+wait 20000
+expect peak_db_max -70
+expect notes >1
+# each part on alone plays
+spin K2 70
+wait 200
+peakreset
+wait 30000
+expect peak_db_min -45
+spin K2 -70
+wait 2000
+spin K1 70
+spin K3 70
+wait 200
+peakreset
+wait 40000
+expect peak_db_min -45
+# +6 dB at the top
+spin K1 40
+spin K2 100
+spin K4 70
+wait 200
+expect par11 100
+expect par12 100
+expect par14 70
+shot mix-up.png
+peakreset
+wait 60000
+expect peak_db_max -1
+# the mix stays through a style change, a save and a power-off
+spin K2 -40
+wait 200
+expect par12 60
+turn PRESET 3
+wait 3000
+expect style 3
+expect par11 100
+expect par12 60
+tap SAVE
+wait 300
+reboot
+wait 500
+expect style 3
+expect par11 100
+expect par12 60
+expect par13 70
+expect par14 70
