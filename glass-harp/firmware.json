@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "glassharp",
+  "name": "GLASS HARP",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Wine glasses by a rainy window, played with wet fingers. Rain fills them and retunes them over hours.",
+  "description": "GLASS HARP turns the M-VAVE FM-1 into a table of wine glasses by a window that plays itself. Unseen wet fingers circle the rims: long glass-harmonica tones that swell and beat, in slow passages of curated chords with a melody on the higher glasses. Rain leaks in and fills the glasses, so their notes fall through the table's tuning set; dry spells raise them again, and the chords drift over hours. Drops plink the glasses, the overtones shimmer, rain on the window has its own level. A Mix page sets glass, ring, shimmer and rain. Twelve tables.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/glass-harp",
+  "screenshot": "docs/img/screen-glassharp.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

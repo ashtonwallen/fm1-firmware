@@ -1,0 +1,34 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards, the tables
+wait 300
+listen
+wait 300
+where
+wait 300
+said Glasses page: Fingers 50, Pace 50, Drops 50, Beat 45
+tap ENV
+wait 400
+said Room page
+spin K1 -3
+wait 300
+said Room 57
+tap FX
+wait 400
+said Mix page: Glass 0 dB, Ring 0 dB, Shimmer 0 dB, Rain -11 dB
+tap EDIT
+wait 300
+said THE FINGERS MOVE ON
+turn PRESET 1
+wait 300
+said GLASS HARP Armonica
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY TABLE
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said RESTING
+where
+wait 300
+said resting
+speakdump
