@@ -94,11 +94,12 @@ namespace Fm1Audio2 {
 
 $reg = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio'
 function Get-ContainerIds($ids) {
-    # InstanceId -> container ID, for many devices in one query.
+    # InstanceId -> container ID, read from each device's registry key (fast). Get-PnpDeviceProperty costs ~0.8 s per
+    # call, and given many IDs at once it sometimes labels a result with the wrong InstanceId, so it isn't used here.
     $map = @{}
-    if ($ids) {
-        Get-PnpDeviceProperty -InstanceId $ids -KeyName DEVPKEY_Device_ContainerId -ErrorAction SilentlyContinue |
-            ForEach-Object { $map[$_.InstanceId] = $_.Data }
+    foreach ($id in $ids) {
+        $map[$id] = (Get-ItemProperty -LiteralPath "HKLM:\SYSTEM\CurrentControlSet\Enum\$id" -Name ContainerID `
+            -ErrorAction SilentlyContinue).ContainerID
     }
     $map
 }
