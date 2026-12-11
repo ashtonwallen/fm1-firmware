@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "caravan",
+  "name": "CARAVAN",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "An endless desert crossing: oud, ney, frame drums and a drone in maqam modes, with a sky that follows the hour.",
+  "description": "CARAVAN turns the M-VAVE FM-1 into a caravan crossing the desert that plays itself. The caravan keeps its own clock: an oud warms up alone at first light, the camels walk through the day to frame drums at their pace, the whole band plays tunes at each oasis and at camp, and one ney plays a free taqsim under the stars. Now and then a sandstorm brings the caravan to its knees. Every note comes from the route's maqam, quarter tones included. A Mix page sets oud, ney, drums and drone; the desert (wind, sand, bells, fire, water) has its own level. Twelve routes.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/caravan",
+  "screenshot": "docs/img/screen-caravan.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

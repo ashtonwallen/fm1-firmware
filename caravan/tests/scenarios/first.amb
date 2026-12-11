@@ -1,0 +1,75 @@
+# a first look and listen: it plays from power-on, with no touch; the pages; the help cards; the day's stages
+wav first.wav
+wait 300
+expect playing 1
+expect style 0
+expect stage 1
+wait 8000
+shot first-light.png
+wait 30000
+expect notes >4
+expect vu >3
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot room.png
+tap GLO
+wait 100
+expect view 2
+shot setup.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+tap HOME
+wait 100
+expect view 0
+# a help card: hold a button
+press FX
+wait 1200
+shot help.png
+release FX
+wait 100
+# the day: walking in the morning, the heat, an oasis, camp, night, a sandstorm
+hour 0930
+wait 20000
+expect stage 2
+shot walking.png
+expect peak_db_max -1
+hour 1315
+wait 12000
+expect stage 3
+shot heat.png
+hour 1930
+wait 20000
+expect stage 5
+shot camp.png
+hour 2330
+wait 25000
+expect stage 0
+shot night.png
+hour 1000
+oasis
+wait 20000
+expect stage 4
+expect oases >0
+shot oasis.png
+hour 1100
+storm
+wait 15000
+expect stage 6
+expect storms >0
+shot storm.png
+wait 60000
+expect peak_db_max -1
+# hours later: the journey goes on, the days turn
+ff 600
+wait 2000
+expect minutes >600
+expect day >1
+shot later.png

@@ -127,3 +127,6 @@
 [submodule "loon-lake/base"]
 	path = loon-lake/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "caravan/base"]
+	path = caravan/base
+	url = https://github.com/charlesvestal/fm1-base
