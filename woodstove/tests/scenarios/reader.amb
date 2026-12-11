@@ -1,0 +1,34 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards, the evenings
+wait 300
+listen
+wait 300
+where
+wait 300
+said Music page: Tempo 50, Pause 50, Door 50, Player Piano
+tap ENV
+wait 400
+said Cabin page
+spin K1 -3
+wait 300
+said Fire 57
+tap FX
+wait 400
+said Mix page: Fire 0 dB, Music 0 dB, Storm 0 dB, Room 0 dB
+tap EDIT
+wait 300
+said ANOTHER PIECE
+turn PRESET 1
+wait 300
+said WOODSTOVE Birch Bark
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY EVENING
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said RESTING
+where
+wait 300
+said resting
+speakdump

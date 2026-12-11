@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "woodstove",
+  "name": "WOODSTOVE",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A cabin in a snowstorm: the stove crackles, snow hisses on the window, and someone plays piano or guitar in the next room.",
+  "description": "WOODSTOVE turns the M-VAVE FM-1 into a cabin on a winter evening that plays by itself. The wood stove roars softly, crackles, pops and ticks as its iron heats and cools; logs settle, and every so often someone feeds it. A kettle comes to the boil now and then. Outside, a snowstorm builds and eases over hours: snow hisses against the window and the wind moans in the chimney. In the next room someone plays short, gentle pieces on a piano or a nylon-string guitar, heard through the doorway, with pauses between. A Mix page sets fire, music, storm and room. Thirteen evenings.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/woodstove",
+  "screenshot": "docs/img/screen-woodstove.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

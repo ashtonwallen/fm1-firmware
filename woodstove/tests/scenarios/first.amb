@@ -1,0 +1,59 @@
+# a first look and listen: it plays from power-on, with no touch; the pages; the help cards
+wav first.wav
+wait 300
+expect playing 1
+expect style 0
+wait 8000
+shot intro.png
+wait 30000
+shot cabin.png
+expect notes >6
+expect vu >3
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot cabin-page.png
+tap GLO
+wait 100
+expect view 2
+shot setup.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+tap HOME
+wait 100
+expect view 0
+# a help card: hold a button
+press FX
+wait 1200
+shot help.png
+release FX
+wait 100
+# the moments: someone feeds the fire, the kettle boils, a gust, a new storm
+feed
+wait 4000
+shot feed.png
+expect feeds >0
+kettle
+wait 160000
+shot kettle.png
+expect kettles >0
+gust
+wait 3000
+shot gust.png
+storm
+wait 30000
+expect storms >0
+expect peak_db_max -1
+# hours later: the storm has come and gone, the fire fed again and again
+ff 600
+wait 2000
+expect minutes >600
+expect feeds >3
+shot later.png

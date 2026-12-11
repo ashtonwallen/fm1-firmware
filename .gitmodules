@@ -133,3 +133,6 @@
 [submodule "rainforest-canopy/base"]
 	path = rainforest-canopy/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "woodstove/base"]
+	path = woodstove/base
+	url = https://github.com/charlesvestal/fm1-base
