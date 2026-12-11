@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "celticharp",
+  "name": "CELTIC HARP",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A lever harp by a turf fire, playing slow airs, planxties and laments of its own.",
+  "description": "CELTIC HARP turns the M-VAVE FM-1 into a lever harp played by the fire, making up tunes in the Irish, Scottish and Welsh harp traditions. Every few minutes a new piece: a free slow air, a planxty in 6/8 or 3/4, a lament over an open fifth, a lullaby, a slow strathspey or a hornpipe. The tunes are modal, the left hand plays open fifths and broken chords, and the right hand ornaments with rolled chords, grace notes, triplet cuts and the odd glissando. Strings ring until the harpist damps them. Four mix levels, thirteen presets from Turf Smoke to Bog Cotton.",
+  "tags": ["generative", "chords"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/celtic-harp",
+  "screenshot": "docs/img/screen-harp.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

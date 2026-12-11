@@ -97,3 +97,6 @@
 [submodule "glass-harp/base"]
 	path = glass-harp/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "celtic-harp/base"]
+	path = celtic-harp/base
+	url = https://github.com/charlesvestal/fm1-base
