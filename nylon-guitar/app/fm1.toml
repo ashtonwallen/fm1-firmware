@@ -1,0 +1,23 @@
+# NYLON GUITAR's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "NYLONGUITAR"           # the build's files: nylonguitar.fwsc, nylonguitar-X.Y.fwsc
+id_prefix = "FM-1_49"          # package identity: dev FM-1_4900, releases FM-1_49XXYYZZ
+usb_manufacturer = "NYLON GUITAR"
+usb_product = "NYLON GUITAR FM-1" # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/guitar.c"]          # the engine, at -O2
+# the site
+tagline = "A classical guitar in a small warm room, playing preludes, waltzes, habaneras and milongas by itself."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/nylon-guitar"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "NYLON GUITAR turns the M-VAVE FM-1 into a solo classical guitarist. Every few minutes a new original piece in a Spanish or Latin American idiom: an arpeggio prelude, a tremolo study, a slow waltz with hemiola, a habanera, a milonga, a choro ballad with bass runs, or a study in sixths. It is fingered on real chord shapes with open strings, barres, drop D and a capo. A plucked nylon string with flesh and nail, a cedar or spruce body and sympathetic strings in a small room; the neck lights up on the screen. Four mix levels, fourteen presets from Fan Bracing to Footstool."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-guitar.png"

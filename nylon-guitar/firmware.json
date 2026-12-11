@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "nylonguitar",
+  "name": "NYLON GUITAR",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A classical guitar in a small warm room, playing preludes, waltzes, habaneras and milongas by itself.",
+  "description": "NYLON GUITAR turns the M-VAVE FM-1 into a solo classical guitarist. Every few minutes a new original piece in a Spanish or Latin American idiom: an arpeggio prelude, a tremolo study, a slow waltz with hemiola, a habanera, a milonga, a choro ballad with bass runs, or a study in sixths. It is fingered on real chord shapes with open strings, barres, drop D and a capo. A plucked nylon string with flesh and nail, a cedar or spruce body and sympathetic strings in a small room; the neck lights up on the screen. Four mix levels, fourteen presets from Fan Bracing to Footstool.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/nylon-guitar",
+  "screenshot": "docs/img/screen-guitar.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

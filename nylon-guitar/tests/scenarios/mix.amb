@@ -1,0 +1,58 @@
+# the mix page (FX): each part's level, off .. +6 dB; off silences that part and what it sends to the room; the
+# levels are global (every style) and saved
+master 4096
+wait 300
+tap FX
+wait 100
+expect view 3
+expect par11 30
+expect par12 30
+expect par13 30
+expect par14 30
+wait 20000
+shot mix.png
+# the melody off: its stem silent, the arpeggio and the bass play on
+spin K1 -30
+wait 300
+expect par11 0
+wait 6000
+expect part0 <1
+# back, and the arpeggio off
+spin K1 30
+spin K2 -30
+wait 6000
+expect part1 <1
+spin K2 30
+# the bass off
+spin K3 -30
+wait 6000
+expect part2 <1
+spin K3 30
+# the melody up to +6 dB
+spin K1 6
+wait 300
+expect par11 36
+# every part off and the room off: silence
+spin K1 -36
+spin K2 -30
+spin K3 -30
+spin K4 -30
+wait 4000
+peakreset
+wait 4000
+expect peak_db_max -90
+shot mix-off.png
+# global: another style keeps the levels
+turn PRESET 3
+wait 2000
+expect style 3
+expect par11 0
+expect par14 0
+spin K1 30
+spin K2 30
+spin K3 30
+spin K4 30
+wait 6000
+peakreset
+wait 6000
+expect peak_db_min -40

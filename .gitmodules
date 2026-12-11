@@ -106,3 +106,6 @@
 [submodule "clock-shop/base"]
 	path = clock-shop/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "nylon-guitar/base"]
+	path = nylon-guitar/base
+	url = https://github.com/charlesvestal/fm1-base
