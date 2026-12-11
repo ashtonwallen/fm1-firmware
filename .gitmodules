@@ -112,3 +112,6 @@
 [submodule "pop-ambient/base"]
 	path = pop-ambient/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "aqua-glass/base"]
+	path = aqua-glass/base
+	url = https://github.com/charlesvestal/fm1-base

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "aquaglass",
+  "name": "AQUA GLASS",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Endless early-2000s digital calm. Glassy bells, bubbling arpeggios, soft pads and water.",
+  "description": "AQUA GLASS turns the M-VAVE FM-1 into an endless player of early-2000s digital calm, the music of a welcome screen or a glossy screensaver. Each piece is written as it plays: a theme over a bubbling arpeggio, arpeggios turning against each other, drifting bells, or a small song. Clean FM piano, glass bells and mallets, bubble plucks and an airy flute sit over soft digital, glass or vocal pads, with bright major-seventh and sus chords and smooth lifts to new keys. Water plays on its own level. Thirteen presets.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/aqua-glass",
+  "screenshot": "docs/img/screen-aqua.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
