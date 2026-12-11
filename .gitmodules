@@ -136,3 +136,6 @@
 [submodule "woodstove/base"]
 	path = woodstove/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "singing-ice/base"]
+	path = singing-ice/base
+	url = https://github.com/charlesvestal/fm1-base

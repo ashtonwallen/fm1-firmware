@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "singingice",
+  "name": "SINGING ICE",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A frozen lake at night that sings: tuned booms, groans and laser-like pews over a soft drone and a starry pad.",
+  "description": "SINGING ICE turns the M-VAVE FM-1 into a frozen lake at night. The ice booms, groans and pews as it cracks and settles, and every sound is tuned: pews fall from high onto notes of the scale and ring on, booms land on the root, and they come in slow, sparse phrases, often answered from the far shore. The colder the night, the more the ice sings. Under it a soft drone and a high shimmering pad move very slowly from chord to chord, with wind over the ice, a skater far off and the odd aurora. A Mix page sets ice, air, drone and sky. Thirteen presets.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/singing-ice",
+  "screenshot": "docs/img/screen-singingice.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
