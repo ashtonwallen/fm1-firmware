@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "beehive",
+  "name": "BEEHIVE",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A hive and its garden through the days and the seasons: a humming chord, foragers gliding to the flowers in bloom, and waggle dances the colony takes up.",
+  "description": "BEEHIVE turns the M-VAVE FM-1 into a beehive and its garden that plays by itself. The colony hums a chord of tuned, buzzing partials that swells on warm mornings and settles in the evening. Foragers are soft gliding tones flying out to the flowers and home again, and the flowers in bloom through the year choose the harmony. A scout comes home and dances a short repeated figure, and the colony takes it up. Now and then a swarm lifts away, a young queen pipes, or a shower keeps everyone in. The keys plant flowers. A Mix page sets hum, flight, dance and garden. Twelve hives.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/beehive",
+  "screenshot": "docs/img/screen-beehive.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

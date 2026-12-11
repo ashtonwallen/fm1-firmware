@@ -100,3 +100,6 @@
 [submodule "celtic-harp/base"]
 	path = celtic-harp/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "beehive/base"]
+	path = beehive/base
+	url = https://github.com/charlesvestal/fm1-base
