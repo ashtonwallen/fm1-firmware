@@ -1,0 +1,34 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards, the presets
+wait 300
+listen
+wait 300
+where
+wait 300
+said Porch page: Wind 50, Pour 55, Pace 50 min, Thunder 50
+tap ENV
+wait 400
+said Chimes page
+spin K1 -3
+wait 300
+said Clapper 47
+tap FX
+wait 400
+said Mix page: Rain 0 dB, Chimes 0 dB, Storm 0 dB, Cabin 0 dB
+tap EDIT
+wait 300
+said A GUST OF WIND
+turn PRESET 1
+wait 300
+said TIN ROOF Lightning Rod
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY PRESET
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said RESTING
+where
+wait 300
+said resting
+speakdump

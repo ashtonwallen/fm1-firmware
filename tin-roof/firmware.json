@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "tinroof",
+  "name": "TIN ROOF",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A cabin porch in a long summer storm: rain on the tin roof, thunder far off, wind chimes in the gusts.",
+  "description": "TIN ROOF turns the M-VAVE FM-1 into a cabin porch in a long summer storm. Rain rings on the tin roof, its patter and density following the storm as it builds, peaks and passes over tens of minutes; the gutters trickle and the downspout gurgles, gusts move through the trees and thunder rolls far off. Inside, a fire crackles and a kettle sings. The music is the porch wind chimes: tuned rods struck by a clapper the wind swings, busier in the gusts and quiet in the lulls, with a soft low drone under the heaviest rain. A Mix page sets rain, chimes, storm and cabin. Thirteen presets.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/tin-roof",
+  "screenshot": "docs/img/screen-tinroof.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

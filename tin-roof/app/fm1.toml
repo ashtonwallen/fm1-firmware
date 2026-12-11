@@ -1,0 +1,23 @@
+# TIN ROOF's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "TINROOF"               # the build's files: tinroof.fwsc, tinroof-X.Y.fwsc
+id_prefix = "FM-1_34"          # package identity: dev FM-1_3400, releases FM-1_34XXYYZZ
+usb_manufacturer = "TIN ROOF"
+usb_product = "TIN ROOF FM-1"  # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/roof.c"]            # the engine, at -O2
+# the site
+tagline = "A cabin porch in a long summer storm: rain on the tin roof, thunder far off, wind chimes in the gusts."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/tin-roof"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "TIN ROOF turns the M-VAVE FM-1 into a cabin porch in a long summer storm. Rain rings on the tin roof, its patter and density following the storm as it builds, peaks and passes over tens of minutes; the gutters trickle and the downspout gurgles, gusts move through the trees and thunder rolls far off. Inside, a fire crackles and a kettle sings. The music is the porch wind chimes: tuned rods struck by a clapper the wind swings, busier in the gusts and quiet in the lulls, with a soft low drone under the heaviest rain. A Mix page sets rain, chimes, storm and cabin. Thirteen presets."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-tinroof.png"

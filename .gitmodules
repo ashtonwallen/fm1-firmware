@@ -118,3 +118,6 @@
 [submodule "pine-snow/base"]
 	path = pine-snow/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "tin-roof/base"]
+	path = tin-roof/base
+	url = https://github.com/charlesvestal/fm1-base
