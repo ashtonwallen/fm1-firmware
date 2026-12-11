@@ -130,3 +130,6 @@
 [submodule "caravan/base"]
 	path = caravan/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "rainforest-canopy/base"]
+	path = rainforest-canopy/base
+	url = https://github.com/charlesvestal/fm1-base

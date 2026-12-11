@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "rainforest",
+  "name": "RAINFOREST CANOPY",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Tropical showers on huge leaves, tree frogs calling in tuned rhythms, the canopy dripping notes after the rain.",
+  "description": "RAINFOREST CANOPY turns the M-VAVE FM-1 into a rainforest under tropical showers. Heavy rain comes in waves on huge leaves, then clears to steaming quiet. Tree frogs call on a shared pulse in tuned, interlocking rhythms, more of them the wetter it is. After the rain every leaf drips its own soft marimba note at its own slow pace, so the drips phase and thin out as the leaves dry, over a warm low pad. Birds whistle far off, cicadas swell by day, crickets chirp at night, a river runs below. A Mix page sets rain, frogs, drips and forest. Thirteen places.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/rainforest-canopy",
+  "screenshot": "docs/img/screen-rainforest.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

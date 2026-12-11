@@ -1,0 +1,23 @@
+# RAINFOREST CANOPY's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "RAINFOREST"            # the build's files: rainforest.fwsc, rainforest-X.Y.fwsc
+id_prefix = "FM-1_29"          # package identity: dev FM-1_2900, releases FM-1_29XXYYZZ
+usb_manufacturer = "RAINFOREST CANOPY"
+usb_product = "RAINFOREST FM-1"  # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/canopy.c"]          # the engine, at -O2
+# the site
+tagline = "Tropical showers on huge leaves, tree frogs calling in tuned rhythms, the canopy dripping notes after the rain."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/rainforest-canopy"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "RAINFOREST CANOPY turns the M-VAVE FM-1 into a rainforest under tropical showers. Heavy rain comes in waves on huge leaves, then clears to steaming quiet. Tree frogs call on a shared pulse in tuned, interlocking rhythms, more of them the wetter it is. After the rain every leaf drips its own soft marimba note at its own slow pace, so the drips phase and thin out as the leaves dry, over a warm low pad. Birds whistle far off, cicadas swell by day, crickets chirp at night, a river runs below. A Mix page sets rain, frogs, drips and forest. Thirteen places."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-rainforest.png"

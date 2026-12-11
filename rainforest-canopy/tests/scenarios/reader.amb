@@ -1,0 +1,34 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards, the places
+wait 300
+listen
+wait 300
+where
+wait 300
+said Canopy page: Showers 50, Chorus 50, Leaves 50, Pulse 50
+tap ENV
+wait 400
+said Air page
+spin K1 -3
+wait 300
+said Room 52
+tap FX
+wait 400
+said Mix page: Rain 0 dB, Frogs 0 dB, Drips 0 dB, Forest 0 dB
+tap EDIT
+wait 300
+said THE WEATHER MOVES ON
+turn PRESET 1
+wait 300
+said RAINFOREST Kapok Crown
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY PLACE
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said RESTING
+where
+wait 300
+said resting
+speakdump

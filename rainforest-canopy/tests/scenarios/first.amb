@@ -1,0 +1,59 @@
+# a first look and listen: it plays from power-on, with no touch; the pages; the help cards; the weather
+wav first.wav
+wait 300
+expect playing 1
+expect style 0
+wait 8000
+shot start.png
+wait 30000
+shot canopy.png
+expect notes >6
+expect calls >10
+expect drops >1000
+expect vu >3
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot air.png
+tap GLO
+wait 100
+expect view 2
+shot setup.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+tap HOME
+wait 100
+expect view 0
+# a help card: hold a button
+press FX
+wait 1200
+shot help.png
+release FX
+wait 100
+# a downpour, then it clears; a far call
+shower
+wait 60000
+shot downpour.png
+expect showers 1
+expect rain >25
+clear
+wait 120000
+shot steaming.png
+howl
+wait 6000
+expect howls 1
+wait 60000
+expect peak_db_max -1
+# hours later: the weather has come and gone
+ff 600
+wait 2000
+expect minutes >600
+expect showers >5
+shot later.png
