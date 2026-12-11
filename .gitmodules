@@ -124,3 +124,6 @@
 [submodule "bamboo-rain/base"]
 	path = bamboo-rain/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "loon-lake/base"]
+	path = loon-lake/base
+	url = https://github.com/charlesvestal/fm1-base

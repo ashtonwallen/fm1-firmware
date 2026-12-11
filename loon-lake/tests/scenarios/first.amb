@@ -1,0 +1,66 @@
+# a first look and listen: it plays from power-on, with no touch; the pages; the help cards; the night going on
+wav first.wav
+wait 300
+expect playing 1
+expect style 0
+wait 8000
+shot intro.png
+wait 30000
+shot lake.png
+expect notes >4
+expect vu >3
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot air.png
+tap GLO
+wait 100
+expect view 2
+shot setup.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+tap HOME
+wait 100
+expect view 0
+# a help card: hold a button
+press FX
+wait 1200
+shot help.png
+release FX
+wait 100
+# the moments: a loon chorus, a beaver's slap
+chorus
+wait 3000
+shot chorus.png
+expect choruses 1
+wait 60000
+beaver
+wait 700
+shot beaver.png
+expect beavers 1
+wait 60000
+expect peak_db_max -1
+# the night goes on: the stars, the moon, deep night, dawn
+ff 30
+wait 3000
+shot stars.png
+ff 35
+wait 3000
+shot moon.png
+ff 40
+wait 3000
+shot deep.png
+ff 60
+wait 3000
+shot dawn.png
+expect minutes >160
+expect chords >2
+wait 20000
+expect peak_db_max -1

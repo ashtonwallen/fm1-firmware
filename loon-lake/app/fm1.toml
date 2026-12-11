@@ -1,0 +1,23 @@
+# LOON LAKE's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "LOONLAKE"              # the build's files: loonlake.fwsc, loonlake-X.Y.fwsc
+id_prefix = "FM-1_31"          # package identity: dev FM-1_3100, releases FM-1_31XXYYZZ
+usb_manufacturer = "LOON LAKE"
+usb_product = "LOON LAKE FM-1" # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/loon.c"]            # the engine, at -O2
+# the site
+tagline = "A northern lake from dusk to dawn: loons calling across the water, peepers, a warm drone."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/loon-lake"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "LOON LAKE turns the M-VAVE FM-1 into a northern lake through the night. Water laps on the shore and a canoe's hull, a breeze comes and goes, spring peepers sing in slowly shifting chorus and bullfrogs call low. Loons call across the water, wails, tremolos and yodels on the tones of the chord, and a far loon answers with the lake's echo. Under them a soft drone moves through its chords as the light fades, the stars come out and the moon rises, until dawn. A Mix page sets water, loons, frogs and drone. Twelve lakes."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-loonlake.png"

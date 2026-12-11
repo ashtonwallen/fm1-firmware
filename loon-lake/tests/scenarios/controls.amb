@@ -1,0 +1,120 @@
+# the controls: the knobs, PLAY, EDIT (a loon calls), the keys (a loon's wail), the octave, ALGORITHM (the water),
+# the Mix page on FX, SAVE held
+master 4096
+wait 2000
+# the lake page's knobs: calls, chorus, breeze, pace
+spin K1 10
+spin K2 -10
+spin K3 4
+spin K4 30
+wait 300
+expect par0 60
+expect par1 40
+expect par2 44
+expect par3 80
+expect dirty 1
+shot knobs.png
+# the air page
+tap ENV
+spin K1 -20
+wait 200
+expect par4 35
+# PLAY: resting, what rings rings away, then silence; again: it plays on
+tap PLAY
+wait 30000
+expect playing 0
+peakreset
+wait 1500
+expect peak_db_max -70
+shot resting.png
+tap PLAY
+wait 3000
+expect playing 1
+# EDIT: a loon calls now
+wait 20000
+tap EDIT
+wait 1500
+expect calling 1
+expect calls >0
+# the keys: a loon wails while held, even resting
+tap PLAY
+wait 30000
+peakreset
+key 10 down
+wait 2500
+expect peak_db_min -50
+key 10 up
+wait 30000
+peakreset
+wait 1000
+expect peak_db_max -60
+tap OCT+
+wait 50
+expect oct 3
+tap OCT-
+tap OCT-
+tap OCT-
+tap OCT-
+wait 50
+expect oct 0
+tap OCT-
+wait 50
+expect oct 0
+tap PLAY
+wait 500
+expect playing 1
+# the Mix page (FX; HOME goes back): each part's level, global
+# (all off: the room and the echo ring away, then silence)
+tap FX
+wait 100
+expect view 3
+spin K1 -100
+spin K2 -100
+spin K3 -100
+spin K4 -100
+wait 200
+expect par11 0
+expect par12 0
+expect par13 0
+expect par14 0
+wait 12000
+peakreset
+wait 5000
+expect peak_db_max -100
+shot mix-off.png
+spin K4 80
+wait 15000
+peakreset
+wait 10000
+expect peak_db_min -50
+tap HOME
+wait 100
+expect view 0
+# ALGORITHM: the water, from any page
+spin ALGO 50
+wait 200
+expect par11 50
+turn PRESET 1
+wait 300
+expect par14 80
+expect par11 50
+turn PRESET -1
+wait 300
+# Events none: the night goes on with nothing happening
+tap GLO
+spin K2 -100
+wait 200
+expect par9 0
+ff 600
+wait 1000
+expect beavers 0
+expect choruses 0
+# SAVE held: the lake's knobs back to its recipe; the mix stays
+press SAVE
+wait 1800
+release SAVE
+wait 100
+expect par0 50
+expect par3 50
+expect par9 50
+expect par11 50
