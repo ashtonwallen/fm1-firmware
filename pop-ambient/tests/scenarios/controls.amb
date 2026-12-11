@@ -1,0 +1,122 @@
+# the controls: the knobs, the mix, PLAY, EDIT (next piece), REC (repeat), the keys, the octave, ALGORITHM, SAVE held
+master 4096
+wait 2000
+expect track 1
+# the piece page's knobs: tempo, density, tone, room
+spin K1 10
+spin K2 -10
+spin K3 4
+spin K4 30
+wait 300
+expect par0 114
+expect par1 40
+expect par2 49
+expect par3 85
+expect dirty 1
+shot knobs.png
+# the blur page: blur, wow, echo, change
+tap ENV
+spin K1 -20
+spin K4 2
+wait 200
+expect par4 30
+expect par7 42
+# the mix (FX): every part off is silence, the sends too; HOME goes back
+tap FX
+wait 100
+expect view 3
+spin K1 -40
+spin K2 -40
+spin K3 -40
+spin K4 -40
+wait 300
+expect par11 -30
+expect par14 -30
+shot mixoff.png
+wait 4000
+peakreset
+wait 3000
+expect peak_db_max -90
+spin K1 30
+spin K2 30
+spin K3 30
+spin K4 36
+wait 300
+expect par11 0
+expect par14 6
+peakreset
+wait 6000
+expect peak_db_min -50
+spin K4 -6
+expect par14 0
+tap HOME
+wait 100
+expect view 0
+# PLAY: resting, silence; again: it plays on
+tap PLAY
+wait 3500
+expect playing 0
+peakreset
+wait 1500
+expect peak_db_max -70
+shot paused.png
+tap PLAY
+wait 3000
+expect playing 1
+# EDIT: the next piece within a few seconds, at the new tempo
+tap EDIT
+wait 5000
+expect track 2
+expect trackms <3000
+expect bpm >60
+# the keys play along, even resting, on the Keys instrument
+tap PLAY
+wait 3500
+tap GLO
+spin K3 4
+wait 100
+expect par10 4
+peakreset
+key 10 down
+wait 300
+key 10 up
+expect peak_db_min -50
+tap OCT+
+wait 50
+expect oct 3
+tap OCT-
+tap OCT-
+tap OCT-
+tap OCT-
+wait 50
+expect oct 0
+tap OCT-
+wait 50
+expect oct 0
+tap PLAY
+wait 500
+# REC: repeat; the piece plays on past its end
+tap REC
+wait 100
+expect repeat 1
+spin K2 -5
+wait 200
+expect par9 0
+wait 200000
+expect track 2
+shot repeat.png
+tap REC
+wait 100
+expect repeat 0
+# ALGORITHM: tone, from any page
+tap HOME
+spin ALGO -20
+wait 200
+expect par2 29
+# SAVE held: the style back to its recipe
+press SAVE
+wait 1800
+release SAVE
+wait 100
+expect par0 104
+expect par2 45

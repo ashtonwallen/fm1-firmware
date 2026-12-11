@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "popambient",
+  "name": "POP AMBIENT",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Hazy loop ambient over a soft, far-away kick. Blurred strings, horns, guitar and choir that slowly change.",
+  "description": "POP AMBIENT turns the M-VAVE FM-1 into an endless player of hazy loop ambient in the manner of 2000s German micro-house ambient. Each piece grows from a short loop of strings, horns, guitar, choir or electric piano that gains and loses a note every few bars, smeared by grains and tape wow, over a chord bed, a slow bass and a muffled kick far away. Pieces build, break down, return and fade. Four mix levels (loops, chords, pulse, haze), and a screen of out-of-focus colour that breathes with the kick. Thirteen presets, from Paternoster to Slow Shutter.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/pop-ambient",
+  "screenshot": "docs/img/screen-haze.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

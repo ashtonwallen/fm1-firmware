@@ -1,0 +1,39 @@
+# another firmware's save (AMB-1 Drift's project, FELT PIANO's, KANKYO's of the same size), or this one's of an
+# unknown format: the defaults,
+# playing
+storeamb
+reboot
+wait 500
+expect style 0
+expect par0 104
+expect par2 45
+expect par11 0
+expect par14 0
+expect leds 1
+expect oct 2
+expect track 1
+expect playing 1
+wait 12000
+expect notes >2
+expect vu >5
+storefelt
+reboot
+wait 500
+expect style 0
+expect par0 104
+expect track 1
+expect playing 1
+storejunk
+reboot
+wait 500
+expect style 0
+expect track 1
+expect playing 1
+storekankyo
+reboot
+wait 500
+expect style 0
+expect par0 104
+expect par11 0
+expect track 1
+expect playing 1

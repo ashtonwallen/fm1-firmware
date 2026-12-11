@@ -109,3 +109,6 @@
 [submodule "nylon-guitar/base"]
 	path = nylon-guitar/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "pop-ambient/base"]
+	path = pop-ambient/base
+	url = https://github.com/charlesvestal/fm1-base

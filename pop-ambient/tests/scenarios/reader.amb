@@ -1,0 +1,36 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards and each new piece
+wait 300
+listen
+wait 300
+where
+wait 300
+said Piece page: Tempo 104, Density 50, Tone 45, Room 55
+tap ENV
+wait 400
+said Blur page
+spin K1 -3
+wait 300
+said Blur 47
+tap FX
+wait 400
+said Mix page
+spin K4 -3
+wait 300
+said Haze -3 dB
+tap EDIT
+wait 300
+said NEXT PIECE
+wait 6000
+said Piece 2
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY STYLE
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said PAUSED
+where
+wait 300
+said paused
+speakdump
