@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "clockshop",
+  "name": "CLOCK SHOP",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A clockmaker's shop at night: tuned ticks phasing, quarter chimes, the hour struck by every clock, music boxes.",
+  "description": "CLOCK SHOP turns the M-VAVE FM-1 into a clockmaker's shop at night that plays itself. Every clock ticks at its own rate, soft tuned knocks of wood and brass that slowly slide against each other. The shop keeps time from power-on: quarter chimes on rods and bells, and at the hour every clock strikes in turn, a little out of step, so the strokes ring into a chord. Music boxes play curated tunes now and then, a cuckoo calls, a carillon clock plays. Clocks run down and are wound again over the hours. A Mix page sets ticks, chimes, boxes and room. Twelve shops.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/clock-shop",
+  "screenshot": "docs/img/screen-clockshop.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

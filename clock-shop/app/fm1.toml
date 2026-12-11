@@ -1,0 +1,23 @@
+# CLOCK SHOP's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "CLOCKSHOP"             # the build's files: clockshop.fwsc, clockshop-X.Y.fwsc
+id_prefix = "FM-1_39"          # package identity: dev FM-1_3900, releases FM-1_39XXYYZZ
+usb_manufacturer = "CLOCK SHOP"
+usb_product = "CLOCK SHOP FM-1"  # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/clock.c"]           # the engine, at -O2
+# the site
+tagline = "A clockmaker's shop at night: tuned ticks phasing, quarter chimes, the hour struck by every clock, music boxes."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/clock-shop"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "CLOCK SHOP turns the M-VAVE FM-1 into a clockmaker's shop at night that plays itself. Every clock ticks at its own rate, soft tuned knocks of wood and brass that slowly slide against each other. The shop keeps time from power-on: quarter chimes on rods and bells, and at the hour every clock strikes in turn, a little out of step, so the strokes ring into a chord. Music boxes play curated tunes now and then, a cuckoo calls, a carillon clock plays. Clocks run down and are wound again over the hours. A Mix page sets ticks, chimes, boxes and room. Twelve shops."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-clockshop.png"

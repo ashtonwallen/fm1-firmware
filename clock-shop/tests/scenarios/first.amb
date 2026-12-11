@@ -1,0 +1,79 @@
+# a first look and listen: it plays from power-on, with no touch (half a minute before 9 pm: the hour comes soon);
+# the pages; the help cards
+wav first.wav
+wait 300
+expect playing 1
+expect style 0
+expect tod 1259
+wait 8000
+shot intro.png
+expect ticks >6
+wait 30000
+shot shop.png
+expect tod 1260
+expect chiming >0
+expect vu >3
+wait 30000
+shot strike.png
+expect strikes >0
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot room.png
+tap GLO
+wait 100
+expect view 2
+shot timepage.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+tap HOME
+wait 100
+expect view 0
+# a help card: hold a button
+press FX
+wait 1200
+shot help.png
+release FX
+wait 100
+# a music box; the quarters
+tap EDIT
+wait 4000
+shot box.png
+expect boxes >0
+wait 900000
+expect quarters >0
+expect peak_db_max -1
+# hours later: the clocks ran down and were wound
+ff 600
+wait 2000
+expect minutes >600
+expect windings >0
+expect going >1
+shot later.png
+# another firmware's save (AMB-1 Drift's project), or this one's of an unknown format: the defaults, playing
+storeamb
+reboot
+wait 500
+expect style 0
+expect par0 80
+expect par12 52
+expect leds 1
+expect oct 2
+expect minutes <2
+expect tod 1259
+expect playing 1
+wait 8000
+expect ticks >1
+storejunk
+reboot
+wait 500
+expect style 0
+expect minutes <2
+expect playing 1

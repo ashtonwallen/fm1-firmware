@@ -1,0 +1,34 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards, the shops
+wait 300
+listen
+wait 300
+where
+wait 300
+said Shop page: Clocks 80, Phase 45, Chimes Quarters, Boxes 50
+tap ENV
+wait 400
+said Room page
+spin K1 -3
+wait 300
+said Room 52
+tap FX
+wait 400
+said Mix page: Ticks 0 dB, Chimes 0 dB, Boxes 0 dB, Room -11 dB
+tap EDIT
+wait 300
+said A MUSIC BOX PLAYS
+turn PRESET 1
+wait 300
+said CLOCK SHOP Ting Tang
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY SHOP
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said RESTING
+where
+wait 300
+said resting
+speakdump

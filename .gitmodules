@@ -103,3 +103,6 @@
 [submodule "beehive/base"]
 	path = beehive/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "clock-shop/base"]
+	path = clock-shop/base
+	url = https://github.com/charlesvestal/fm1-base
