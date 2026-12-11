@@ -6,7 +6,7 @@ A cabin porch in a long summer storm, for the M-VAVE FM-1. It plays by itself fr
 
 ## What it plays
 
-Rain rings on the tin roof overhead. Its density and the pitch of the patter follow the storm, which builds, peaks
+Rain drums on the tin roof overhead as a steady wash with countless small drops ringing the metal. Its density and the pitch of the patter follow the storm, which builds, peaks
 and passes over tens of minutes, with quieter lulls between. The gutters trickle, the downspout gurgles once they
 fill, and drips keep falling off the eave after the rain eases. Gusts move through the trees and thunder rolls far
 off. Inside, a fire crackles and a kettle sings now and then, its whistle on a note of the chimes.

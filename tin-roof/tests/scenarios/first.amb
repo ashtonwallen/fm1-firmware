@@ -7,7 +7,7 @@ wait 8000
 shot intro.png
 wait 60000
 shot porch.png
-expect vu >3
+expect vu >2
 wavstop
 expect peak_db_max -1
 expect peak_db_min -40

@@ -34,11 +34,14 @@ Keep LF line endings. No doubles or libm in the engine (fastmath.h). No 64-bit d
     the clapper is a damped 2-D pendulum pushed by the wind; reaching the ring it strikes the rod there as hard as
     it moved. Strikes per phase are printed by the tests (lull a few a minute, height 30-70).
   - Sound: rods (two-pole modal resonators, 3-4 modes, swing wobble, clapper knock), drone (three slow sine voices
-    under heavy rain only), rain (sparse impulses per channel through two drifting sheet resonances, thud, wash),
+    under heavy rain only), rain (a swelling noise bed in a moving band, plus drops at random times: soft noise bursts of 1-2 ms attack
+    ringing four drifting sheet resonances per side, 60-760 a second, panned; big eave drops apart; check with
+    a rain-only clip, `rt wav STYLE SEC FILE 80,0,0,0 FF`, for onset rate and spectrum),
     bubbles (gutters, downspout, eave drips) and a pour, wind (two swept state-variable band-passes, leaves), thunder
     (low noise, a few rolling swells, after a flash), cabin (fire crackle and roar, kettle simmer and whistle, through
     a door low-pass), a four-line FDN room, leveller. Mix: `P_MRAIN`, `P_MCHIME`, `P_MSTORM`, `P_MCABIN`, gain
-    `(v/80)^3`; off silences the part and its room send.
+    `(v/80)^3`; off silences the part and its room send. `TRIM_DB[]` evens the presets' long-run levels (within 4 dB,
+    checked by the engine test).
 - New parameters go at the end of the `P_*` enum, before `P_NPARAMS`; that changes the saved project, so bump
   `PROJ_FORMAT` in `app/app.h` and carry the old format over in `app/project.c`.
 - UI: `app/ui.c`. Pages Porch/Chimes/Setup/Mix; the scene (sky with treeline and lightning, rain streaks, eave and

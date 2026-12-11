@@ -397,7 +397,8 @@ int main(int argc, char **argv)
         CHECK(rmax - rmin > 300, "%s: the rain hardly changes (%d..%d)", en_style_name(i), rmin, rmax);
     }
     /* every preset over an hour and a half of storm: sound, bounded, chimes busier at the height than in a lull,
-     * thunder, every strike on its rod */
+     * thunder, every strike on its rod; the presets' levels within a few dB of each other */
+    double lo_db = 0.0, hi_db = -300.0;
     for (i = 0; i < EN_NSTYLES; i++) {
         stats_t a = {0}, b = {0};
         uint32_t ph_strikes[4] = {0}, ph_min[4] = {0}, m;
@@ -423,6 +424,8 @@ int main(int argc, char **argv)
         CHECK(a.nan == 0 && b.nan == 0, "%s: NaN", en_style_name(i));
         CHECK(rms(&a) > -45.0, "%s: too quiet at first (%.1f)", en_style_name(i), rms(&a));
         CHECK(rms(&b) > -36.0 && rms(&b) < -14.0, "%s: level %.1f", en_style_name(i), rms(&b));
+        lo_db = rms(&b) < lo_db ? rms(&b) : lo_db;
+        hi_db = rms(&b) > hi_db ? rms(&b) : hi_db;
         CHECK(db(a.peak) < -1.0 && db(b.peak) < -1.0, "%s: peaks over -1 dBFS", en_style_name(i));
         CHECK(n_bad == 0, "%s: a strike off its rod", en_style_name(i));
         CHECK(n_strikes > 90, "%s: hardly any chimes (%u in 90 min)", en_style_name(i), n_strikes);
@@ -430,6 +433,8 @@ int main(int argc, char **argv)
             CHECK(ph_strikes[2] * ph_min[0] > ph_strikes[0] * ph_min[2], "%s: chimes no busier in the storm",
                   en_style_name(i));
     }
+    printf("levels over 90 min: %.1f .. %.1f dB (range %.1f)\n", lo_db, hi_db, hi_db - lo_db);
+    CHECK(hi_db - lo_db < 4.5, "the presets' levels %.1f dB apart", hi_db - lo_db);
     /* events: each sounds; everything up stays bounded; everything down still sounds */
     for (i = 0; i < EN_NSTYLES; i += 3) {
         stats_t a = {0};

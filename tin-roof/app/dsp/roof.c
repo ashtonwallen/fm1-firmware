@@ -415,6 +415,11 @@ static void gust_go(float s)
     gust_rise = BLK_DT / (1.2f + 2.8f * frand());
     gust_hold = (int32_t)((1.0f + 4.0f * frand()) / BLK_DT);
     gust_fall = BLK_DT / (4.0f + 6.0f * frand());
+    {                                            /* the gust's front catches the sail: a shove, downwind */
+        float k = fm_minf(wind_knob(), 1.6f) * s * (1.1f + 0.6f * frand());
+        cl_vx += k * sn(wdir + 0.25f);
+        cl_vy += k * sn(wdir);
+    }
     en_gusts++;
     W.gusts++;
     DBG_EVENT(EV_GUST, "gust");
@@ -454,8 +459,8 @@ static void wind_block(void)
     wdir = wrap1(wdir + noise(&rng) * 0.0012f + 1.0f);   /* (the wind veers; the ring turns on its hook) */
     /* the clapper */
     w = fm_powf(fm_maxf(wind_now, 1e-4f), 1.25f) * 27.0f;
-    fx = w * (0.3f * sn(wdir + 0.25f) + 10.0f * turb_x2);
-    fy = w * (0.3f * sn(wdir) + 10.0f * turb_y2);
+    fx = w * (0.3f * sn(wdir + 0.25f) + 10.0f * (1.0f + 0.4f * gust_e) * turb_x2);
+    fy = w * (0.3f * sn(wdir) + 10.0f * (1.0f + 0.4f * gust_e) * turb_y2);
     ax = -24.0f * cl_x - 1.0f * cl_vx + fx;
     ay = -24.0f * cl_y - 1.0f * cl_vy + fy;
     cl_vx += ax * BLK_DT;
@@ -880,18 +885,55 @@ void en_init(void)
     world_take();
 }
 
-/* ---- the rain on the roof. Each channel: drops as sparse impulses (most small, a few big), ringing two of the
- * sheet's resonances (a tink), with a thud of the roof under them and a wash of the rest. Heavier rain: more drops,
- * a lower, drummier ring. The gutters and the downspout: bubbles (a sine that rises as it rings away) and a pour;
- * drips off the eave once the rain eases. */
+/* ---- the rain on the roof. A bed of noise through a slowly moving band carries most of it; on the bed, a great
+ * many small drops, each a soft burst of noise (an attack of a ms or two) ringing one of the sheet's resonances,
+ * most of them very quiet and a few louder, each at its own place across the roof. Drops come at random times (never
+ * a regular train), tens a second in light rain and many hundreds in a downpour, so that they blur into a patter.
+ * Heavier rain: more drops, a lower and fuller ring, a brighter bed. Big slow drops off the eave come on their own.
+ * The gutters and the downspout: bubbles (a sine that rises as it rings away) and a pour; drips off the eave once
+ * the rain eases. */
+#define NRES 4
+#define NGR 10
 static struct {
-    float y1[2][2], y2[2][2], c1[2][2], c2[2], thud[2], hlp[2], hhp[2];
-    float drift[2][2];
+    float y1[2][NRES], y2[2][NRES], c1[2][NRES], c2[NRES], ig[NRES], drift[NRES];
+    float bl[2], bb[2], sw[2], swt[2], dl[2];           /* the bed: band-pass state; its swell */
+    float next, eave_next;                       /* the next drop, the next big drop off the eave (s) */
     float lvl_g;                                 /* resting: fades out */
 } rr;
+static struct {
+    float a, up, peak, dec, gl;
+    int16_t wait;
+    uint8_t k, on;
+} drp[NGR];
+static float ex[2][NRES][BLK];                    /* each resonance's drops: their envelopes, summed */
+static const float RES_F[NRES] = {700.0f, 1240.0f, 2150.0f, 3500.0f};
+static const float RES_T[NRES] = {0.048f, 0.036f, 0.026f, 0.018f};   /* ring times (s) */
+static void drop(float peak, int k, float att_s, float dec_s, float pan, int wait)
+{
+    int i, q = 0;
+    float lo = 1e9f;
+    for (i = 0; i < NGR; i++) {
+        if (!drp[i].on) {
+            q = i;
+            break;
+        }
+        if (drp[i].peak < lo)
+            lo = drp[i].peak, q = i;
+    }
+    drp[q].a = 0.0f;
+    drp[q].peak = peak;
+    drp[q].up = peak / (att_s * EN_SR);
+    drp[q].dec = tau(dec_s);
+    drp[q].gl = pan;                             /* (only the side: -1 left .. 1 right) */
+    drp[q].k = (uint8_t)k;
+    drp[q].wait = (int16_t)wait;
+    drp[q].on = 1;
+}
+static float exp_wait(float rate) { return -fm_logf(frand() * 0.9999f + 0.0001f) / rate; }
+
 #define NBUB 6
 static struct {
-    float ph, inc, chirp, a, dec, gl, gr;
+    float ph, inc, chirp, a, a0, dec, gl, gr;
     uint8_t on;
 } bub[NBUB];
 static float pour_lp, pour_bp, pour_lp2;
@@ -912,7 +954,7 @@ static void bubble(float f, float a, float dec_s, float pan)
     bub[k].ph = 0.0f;
     bub[k].inc = f / EN_SR;
     bub[k].chirp = 1.0f + (0.15f + 0.25f * frand()) * f / (EN_SR * 900.0f) * 60.0f / (dec_s * 1000.0f);
-    bub[k].a = a;
+    bub[k].a = bub[k].a0 = a;
     bub[k].dec = tau(dec_s);
     bub[k].gl = 1.0f - 0.6f * pan;
     bub[k].gr = 1.0f + 0.6f * pan;
@@ -922,56 +964,129 @@ static void bubble(float f, float a, float dec_s, float pan)
 static void render_rain(uint32_t n)
 {
     uint32_t j;
-    int c, m;
-    float r = rainf, g = g_rain * rr.lvl_g, p, amp, wash, tha = onepole(260.0f), hla = onepole(7000.0f),
-          hha = onepole(1700.0f), res_g, thud_g;
-    uint32_t thri;
+    int c, k, i;
+    float r = rainf, g = g_rain * rr.lvl_g, dt = (float)n / EN_SR, rate, bed, low;
     rr.lvl_g += ((en_playing ? 1.0f : 0.0f) - rr.lvl_g) * fm_minf((float)n / (EN_SR * 4.0f), 1.0f);
     if (g < 1e-5f)
         return;
-    /* the sheet's two resonances, each channel a little apart, drifting: lower as the rain gets heavy */
-    for (c = 0; c < 2; c++)
-        for (m = 0; m < 2; m++) {
-            float f, rad = 0.9935f - 0.002f * (float)m, w;
-            rr.drift[c][m] += (noise(&rng) - rr.drift[c][m]) * 0.002f;
-            f = (m ? 4300.0f : 2500.0f) * (1.0f - 0.32f * r) * (1.0f + (c ? 0.06f : -0.05f) + 0.4f * rr.drift[c][m]);
-            w = FM_TWO_PI * f / EN_SR;
-            rr.c1[c][m] = 2.0f * rad * fm_cosf(w);
-            rr.c2[m] = rad * rad;
+    /* the sheet's resonances, each side a little apart, drifting; lower as the rain gets heavy */
+    for (k = 0; k < NRES; k++) {
+        float rad = tau(RES_T[k]), w;
+        rr.drift[k] += (noise(&rng) - rr.drift[k]) * 0.002f;
+        rr.c2[k] = rad * rad;
+        for (c = 0; c < 2; c++) {
+            w = FM_TWO_PI * RES_F[k] * (1.0f - 0.22f * r) * (1.0f + (c ? 0.035f : -0.03f) + 0.3f * rr.drift[k]) / EN_SR;
+            rr.c1[c][k] = 2.0f * rad * fm_cosf(w);
+            if (!c)
+                rr.ig[k] = (1.0f - rad) * 2.0f * fm_sinf(w);
         }
-    p = (60.0f + 2400.0f * r * fm_sqrtf(r)) / EN_SR;   /* drops a second a channel / SR */
-    thri = (uint32_t)(p * 4294967295.0f);
-    amp = g * (0.8f + 0.1f * r);
-    res_g = amp * 0.0065f * (1.7f - 1.0f * r);  /* (sparse drops each ring clearer) */
-    thud_g = amp * 0.05f * (0.6f + r);
-    wash = g * (0.3f + 0.7f * r) * r * 0.045f;
+    }
+    /* the drops: at random (exponential gaps), most very quiet, a few louder */
+    rate = 60.0f + 700.0f * fm_powf(r, 1.1f);
+    if (en_playing) {
+        rr.next -= dt;
+        while (rr.next <= 0.0f) {
+            float u = frand(), v = frand();
+            int at = (int)((rr.next + dt) * EN_SR);
+            k = v < 0.18f ? 0 : v < 0.45f ? 1 : v < 0.75f ? 2 : 3;
+            drop(0.1f + 0.6f * u * u * u * u, k, 0.0007f + 0.0014f * frand(), 0.0012f + 0.003f * frand(),
+                 frand() * 2.0f - 1.0f, at < 0 ? 0 : at);
+            rr.next += exp_wait(rate);
+        }
+        rr.eave_next -= dt;                      /* big slow drops off the eave, at the porch's edges */
+        while (rr.eave_next <= 0.0f) {
+            int at = (int)((rr.eave_next + dt) * EN_SR);
+            if (r > 0.08f)
+                drop(0.5f + 0.5f * frand(), frand() < 0.6f ? 0 : 1, 0.002f, 0.012f + 0.012f * frand(),
+                     frand() < 0.5f ? -0.75f : 0.75f, at < 0 ? 0 : at);
+            rr.eave_next += exp_wait(0.4f + 3.0f * gutf);
+        }
+    } else
+        rr.next = rr.eave_next = 0.05f;
+    /* the drops' envelopes (a soft attack, then the ring away), each louder on the side it falls */
+    for (k = 0; k < NRES; k++)
+        for (j = 0; j < n; j++)
+            ex[0][k][j] = ex[1][k][j] = 0.0f;
+    for (i = 0; i < NGR; i++) {
+        float a, pk, up, dc, gl, gr, *e0, *e1;
+        if (!drp[i].on)
+            continue;
+        a = drp[i].a, pk = drp[i].peak, up = drp[i].up, dc = drp[i].dec;
+        gl = fm_sqrtf(0.5f - 0.5f * drp[i].gl), gr = fm_sqrtf(0.5f + 0.5f * drp[i].gl);
+        e0 = ex[0][drp[i].k], e1 = ex[1][drp[i].k];
+        j = (uint32_t)drp[i].wait;
+        for (; up > 0.0f && j < n; j++) {
+            a += up;
+            if (a >= pk)
+                a = pk, up = 0.0f;
+            e0[j] += a * gl, e1[j] += a * gr;
+        }
+        for (; j < n; j++) {
+            a *= dc;
+            e0[j] += a * gl, e1[j] += a * gr;
+        }
+        drp[i].wait = 0;
+        drp[i].a = a, drp[i].up = up;
+        if (up == 0.0f && a < pk * 0.03f)
+            drp[i].on = 0;
+    }
+    /* the bed's swell, each side on its own */
     for (c = 0; c < 2; c++) {
-        float a1 = rr.y1[c][0], a2 = rr.y2[c][0], b1 = rr.y1[c][1], b2 = rr.y2[c][1];
-        float ca = rr.c1[c][0], cb = rr.c1[c][1], ra = rr.c2[0], rb = rr.c2[1];
-        float th = rr.thud[c], hl = rr.hlp[c], hh = rr.hhp[c];
-        uint32_t *s = c ? &nr2 : &nr1;
-        float *o = c ? bufr : bufl;
+        if (frand() < dt * 0.4f)
+            rr.swt[c] = frand();
+        rr.sw[c] += (rr.swt[c] - rr.sw[c]) * dt * 0.5f;
+    }
+    bed = g * (0.4f + 0.6f * r) * fm_powf(r, 0.35f) * 0.06f;
+    low = 0.7f * r;
+    {                                            /* (both sides, every resonance, in one pass) */
+        float dg = g * 1.1f * (0.6f + 0.4f * r), dt2 = dg * 0.14f, da = onepole(2200.0f), kl, kr;
+        float lL = rr.bl[0], bL = rr.bb[0], lR = rr.bl[1], bR = rr.bb[1], dL = rr.dl[0], dR = rr.dl[1];
+        float baL = bed * (0.65f + 0.7f * rr.sw[0]), baR = bed * (0.65f + 0.7f * rr.sw[1]);
+        float a0 = rr.y1[0][0], a1 = rr.y1[0][1], a2 = rr.y1[0][2], a3 = rr.y1[0][3];
+        float p0 = rr.y2[0][0], p1 = rr.y2[0][1], p2 = rr.y2[0][2], p3 = rr.y2[0][3];
+        float b0 = rr.y1[1][0], b1 = rr.y1[1][1], b2 = rr.y1[1][2], b3 = rr.y1[1][3];
+        float q0 = rr.y2[1][0], q1 = rr.y2[1][1], q2 = rr.y2[1][2], q3 = rr.y2[1][3];
+        const float ca0 = rr.c1[0][0], ca1 = rr.c1[0][1], ca2 = rr.c1[0][2], ca3 = rr.c1[0][3];
+        const float cb0 = rr.c1[1][0], cb1 = rr.c1[1][1], cb2 = rr.c1[1][2], cb3 = rr.c1[1][3];
+        const float r0 = rr.c2[0], r1 = rr.c2[1], r2 = rr.c2[2], r3 = rr.c2[3];
+        const float g0 = rr.ig[0], g1 = rr.ig[1], g2 = rr.ig[2], g3 = rr.ig[3];
+        kl = 2.0f * fm_sinf(FM_PI * (1100.0f + 1500.0f * r) * (0.85f + 0.3f * rr.sw[1]) / EN_SR);
+        kr = 2.0f * fm_sinf(FM_PI * (1100.0f + 1500.0f * r) * (0.85f + 0.3f * rr.sw[0]) / EN_SR);
         for (j = 0; j < n; j++) {
-            uint32_t u = xs(s);
-            float x = 0.0f, ya, yb, nz, y;
-            if (u < thri) {                      /* a drop: its size from the same draw */
-                float z = (float)(u >> 8) / (float)(thri >> 8 | 1u);
-                x = z * z * z + 0.04f;
-                x = (u & 1u) ? x : -x;
-            }
-            ya = x + ca * a1 - ra * a2;
-            yb = x + cb * b1 - rb * b2;
-            a2 = a1, a1 = ya, b2 = b1, b1 = yb;
-            th += (x - th) * tha;
-            nz = (float)(int32_t)u * (1.0f / 2147483648.0f);
-            hl += (nz - hl) * hla;
-            hh += (hl - hh) * hha;
-            y = (ya + 0.7f * yb) * res_g + th * thud_g + (hl - hh) * wash;
-            o[j] += y;
-            rvin[j] += y * 0.06f;
+            float zl = noise(&nr1), zr = noise(&nr2), x0, x1, x2, x3, y, h, xs_;
+            /* the drops: bursts of noise ring the sheet's resonances */
+            x0 = ex[0][0][j] * zl, x1 = ex[0][1][j] * zl, x2 = ex[0][2][j] * zl, x3 = ex[0][3][j] * zl;
+            y = x0 * g0 + ca0 * a0 - r0 * p0, p0 = a0, a0 = y;
+            y = x1 * g1 + ca1 * a1 - r1 * p1, p1 = a1, a1 = y;
+            y = x2 * g2 + ca2 * a2 - r2 * p2, p2 = a2, a2 = y;
+            y = x3 * g3 + ca3 * a3 - r3 * p3, p3 = a3, a3 = y;
+            xs_ = x0 + x1 + x2 + x3;
+            dL += (xs_ - dL) * da;               /* (the drops' own tap, softened) */
+            lL += kl * bL;                       /* (the bed: Chamberlin state variable) */
+            h = zr - lL - 1.3f * bL;
+            bL += kl * h;
+            y = (a0 + a1 + a2 + a3) * dg + dL * dt2 + (bL + low * lL) * baL;
+            bufl[j] += y;
+            rvin[j] += y * 0.14f;
+            x0 = ex[1][0][j] * zr, x1 = ex[1][1][j] * zr, x2 = ex[1][2][j] * zr, x3 = ex[1][3][j] * zr;
+            y = x0 * g0 + cb0 * b0 - r0 * q0, q0 = b0, b0 = y;
+            y = x1 * g1 + cb1 * b1 - r1 * q1, q1 = b1, b1 = y;
+            y = x2 * g2 + cb2 * b2 - r2 * q2, q2 = b2, b2 = y;
+            y = x3 * g3 + cb3 * b3 - r3 * q3, q3 = b3, b3 = y;
+            xs_ = x0 + x1 + x2 + x3;
+            dR += (xs_ - dR) * da;
+            lR += kr * bR;
+            h = zl - lR - 1.3f * bR;
+            bR += kr * h;
+            y = (b0 + b1 + b2 + b3) * dg + dR * dt2 + (bR + low * lR) * baR;
+            bufr[j] += y;
+            rvin[j] += y * 0.14f;
         }
-        rr.y1[c][0] = a1, rr.y2[c][0] = a2, rr.y1[c][1] = b1, rr.y2[c][1] = b2;
-        rr.thud[c] = th, rr.hlp[c] = hl, rr.hhp[c] = hh;
+        rr.y1[0][0] = a0, rr.y1[0][1] = a1, rr.y1[0][2] = a2, rr.y1[0][3] = a3;
+        rr.y2[0][0] = p0, rr.y2[0][1] = p1, rr.y2[0][2] = p2, rr.y2[0][3] = p3;
+        rr.y1[1][0] = b0, rr.y1[1][1] = b1, rr.y1[1][2] = b2, rr.y1[1][3] = b3;
+        rr.y2[1][0] = q0, rr.y2[1][1] = q1, rr.y2[1][2] = q2, rr.y2[1][3] = q3;
+        rr.bl[0] = lL, rr.bb[0] = bL, rr.bl[1] = lR, rr.bb[1] = bR, rr.dl[0] = dL, rr.dl[1] = dR;
     }
     /* the gutters trickle, the downspout gurgles and pours, drips fall off the eave after */
     if (en_playing) {
@@ -1003,7 +1118,7 @@ static void render_rain(uint32_t n)
                 rvin[j] += y * 0.3f;
             }
             bub[i].ph = ph, bub[i].inc = inc, bub[i].a = a / (bg > 1e-9f ? bg : 1.0f);
-            if (bub[i].a < 1e-5f || inc > 0.2f)
+            if (bub[i].a < bub[i].a0 * 0.01f || inc > 0.2f)
                 bub[i].on = 0;
         }
         if (pl > 1e-6f)                          /* the downspout's pour, at the left corner */
@@ -1135,13 +1250,13 @@ static void render_cabin(uint32_t n)
         kinc = kt_f * (0.86f + 0.14f * fm_sqrtf(kw) + 0.002f * sn(kt_vib)) / EN_SR;
     }
     en_kettle = kw;
-    roar = gc * fire_l * 0.18f;
-    kw *= gc * 0.022f;
-    ks *= gc * 0.03f;
+    roar = gc * fire_l * 0.26f;
+    kw *= gc * 0.03f;
+    ks *= gc * 0.042f;
     for (j = 0; j < n; j++) {
         float z = noise(&nr3), y, pop;
         if ((xs(&rng) >> 8) < (uint32_t)(rate / EN_SR * 16777216.0f))
-            fr_pop = gc * fire * (0.018f + 0.22f * frand() * frand() * frand());
+            fr_pop = gc * fire * (0.025f + 0.3f * frand() * frand() * frand());
         fr_lp += (z - fr_lp) * ra;
         fr_lp2 += (fr_lp - fr_lp2) * ra2;
         pop = z * fr_pop;
@@ -1347,9 +1462,11 @@ static void clock_ms(uint32_t k)
     ms_rem %= 44100u;
 }
 
+/* each preset's level over a long run, brought within a few dB of the others (measured by tests/host/roof_test.c) */
+static const float TRIM_DB[EN_NSTYLES] = {-0.8f, -4.0f, 3.7f, 2.4f, 2.7f, 0.7f, 4.2f, -2.8f, -4.5f, 3.1f, 1.3f, 1.2f, 1.6f};
 void en_render(int32_t *out, uint32_t n, uint32_t gain_q12)
 {
-    const float gain = (float)gain_q12 * (1.0f / 4096.0f) * 2.0f;
+    const float gain = (float)gain_q12 * (1.0f / 4096.0f) * 2.0f * fm_db2lin(TRIM_DB[style_i]);
     static uint32_t pub;
     drain();
     g_rain = en_mix_gain(par[P_MRAIN]);
