@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "pinesnow",
+  "name": "PINE SNOW",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A pine forest in falling snow, with a glassy pad, sparse bells and a slow low melody growing out of the hush.",
+  "description": "PINE SNOW turns the M-VAVE FM-1 into a pine forest in falling snow that plays itself. Wind moves through the needles, snow slides off the branches in soft whumps, a creek runs muffled under the ice, an owl or a raven calls far off and now and then a deer walks by. Out of that hush comes the music: a slow glassy pad that drifts in and out, sparse high bells like falling flakes and now and then a slow low melody, every note in a curated key. Snowfall comes and goes; dusk and night darken and quieten it all. A Mix page sets pad, flakes, forest and snow. Twelve places.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/pine-snow",
+  "screenshot": "docs/img/screen-pinesnow.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

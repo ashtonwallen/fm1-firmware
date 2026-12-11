@@ -115,3 +115,6 @@
 [submodule "aqua-glass/base"]
 	path = aqua-glass/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "pine-snow/base"]
+	path = pine-snow/base
+	url = https://github.com/charlesvestal/fm1-base

@@ -1,0 +1,24 @@
+# the dark places: the owl, a clear sky with stars, the pad's glow; and a place before first light
+master 4096
+turn PRESET 7
+wait 3000
+expect style 7
+wait 40000
+owl
+wait 1500
+shot owl.png
+clear
+wait 120000
+shot stars.png
+expect peak_db_max -1
+expect peak_db_min -45
+turn PRESET 1
+wait 3000
+expect style 8
+wait 30000
+shot pitch-pine.png
+turn PRESET -3
+wait 3000
+expect style 5
+wait 30000
+shot trapline.png
