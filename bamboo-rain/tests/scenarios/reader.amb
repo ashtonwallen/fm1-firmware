@@ -1,0 +1,34 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards, the gardens
+wait 300
+listen
+wait 300
+where
+wait 300
+said Garden page: Showers 50, Spout 50, Drips 50, Melody 50
+tap ENV
+wait 400
+said Space page
+spin K1 -3
+wait 300
+said Room 47
+tap FX
+wait 400
+said Mix page: Rain -6 dB, Water 0 dB, Bells 0 dB, Garden 0 dB
+tap EDIT
+wait 300
+said THE MELODY PLAYS
+turn PRESET 1
+wait 300
+said BAMBOO RAIN Engawa
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY GARDEN
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said RESTING
+where
+wait 300
+said resting
+speakdump

@@ -1,0 +1,19 @@
+# a look at every garden's light (the screenshots for the docs and the README), and the spout tipping
+master 4096
+wait 40000
+shot g00.png
+knock
+wait 500
+shot tip.png
+turn PRESET 2
+wait 20000
+shot g02.png
+turn PRESET 4
+wait 20000
+shot g06.png
+turn PRESET 1
+wait 20000
+shot g07.png
+turn PRESET 2
+wait 20000
+shot g09.png

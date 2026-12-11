@@ -1,0 +1,81 @@
+# a first look and listen: it plays from power-on, with no touch; the pages; the help cards; the moments
+wav first.wav
+wait 300
+expect playing 1
+expect style 0
+wait 8000
+shot intro.png
+wait 30000
+shot garden.png
+expect notes >6
+expect vu >3
+expect knocks >1
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot space.png
+tap GLO
+wait 100
+expect view 2
+shot setup.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+tap HOME
+wait 100
+expect view 0
+# a help card: hold a button
+press FX
+wait 1200
+shot help.png
+release FX
+wait 100
+# the moments: a shower, the bell, the warbler and frogs in a lull
+shower
+wait 90000
+shot shower.png
+expect showers 1
+bell
+wait 3000
+shot bell.png
+expect bells >0
+wait 300000
+lull
+wait 70000
+bird
+frogs
+wait 1500
+shot lull.png
+expect lulls 1
+wait 150000
+expect peak_db_max -1
+# hours later
+ff 600
+wait 2000
+expect minutes >600
+shot later.png
+# another firmware's save (AMB-1 Drift's project), or this one's of an unknown format: the defaults, playing
+storeamb
+reboot
+wait 500
+expect style 0
+expect par0 50
+expect par11 64
+expect leds 1
+expect oct 2
+expect minutes <2
+expect playing 1
+wait 8000
+expect notes >1
+storejunk
+reboot
+wait 500
+expect style 0
+expect minutes <2
+expect playing 1

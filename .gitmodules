@@ -121,3 +121,6 @@
 [submodule "tin-roof/base"]
 	path = tin-roof/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "bamboo-rain/base"]
+	path = bamboo-rain/base
+	url = https://github.com/charlesvestal/fm1-base

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "bamboorain",
+  "name": "BAMBOO RAIN",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A Japanese garden in steady rain: a bamboo spout knocking, drips ringing in a buried jar, a far temple bell, a koto now and then.",
+  "description": "BAMBOO RAIN turns the M-VAVE FM-1 into a Japanese garden in steady rain that plays by itself. Rain falls on bamboo leaves, stones and a pond, and showers come and go. A bamboo spout fills from its pipe and knocks on its stone, tuned to the garden's key. Drips from the eaves ring as soft notes in a buried jar, a temple bell tolls far off, and a koto, a bamboo flute or small bowl bells play a quiet phrase now and then. A bush warbler sings between showers and tree frogs call in the wet. Every note is from the garden's pentatonic set. A Mix page sets rain, water, bells and garden. Twelve gardens.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/bamboo-rain",
+  "screenshot": "docs/img/screen-bamboorain.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

@@ -1,0 +1,23 @@
+# BAMBOO RAIN's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "BAMBOORAIN"            # the build's files: bamboorain.fwsc, bamboorain-X.Y.fwsc
+id_prefix = "FM-1_30"          # package identity: dev FM-1_3000, releases FM-1_30XXYYZZ
+usb_manufacturer = "BAMBOO RAIN"
+usb_product = "BAMBOO RAIN FM-1"  # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the sound recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/bamboo.c"]          # the engine, at -O2
+# the site
+tagline = "A Japanese garden in steady rain: a bamboo spout knocking, drips ringing in a buried jar, a far temple bell, a koto now and then."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/bamboo-rain"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "BAMBOO RAIN turns the M-VAVE FM-1 into a Japanese garden in steady rain that plays by itself. Rain falls on bamboo leaves, stones and a pond, and showers come and go. A bamboo spout fills from its pipe and knocks on its stone, tuned to the garden's key. Drips from the eaves ring as soft notes in a buried jar, a temple bell tolls far off, and a koto, a bamboo flute or small bowl bells play a quiet phrase now and then. A bush warbler sings between showers and tree frogs call in the wet. Every note is from the garden's pentatonic set. A Mix page sets rain, water, bells and garden. Twelve gardens."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-bamboorain.png"
