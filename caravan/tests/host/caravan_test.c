@@ -106,6 +106,13 @@ static double now(void)
     return (double)t.tv_sec + (double)t.tv_nsec * 1e-9;
 }
 
+static double cpu_now(void)
+{
+    struct timespec t;
+    clock_gettime(CLOCK_THREAD_CPUTIME_ID, &t);
+    return (double)t.tv_sec + (double)t.tv_nsec * 1e-9;
+}
+
 static void cname(int cents, char *b)            /* "F#4", "E4-50" */
 {
     int n = (cents + 50) / 100, d = cents - n * 100;
@@ -117,7 +124,7 @@ static void cname(int cents, char *b)            /* "F#4", "E4-50" */
 
 /* ---- the ear */
 static const char *const ROLE[] = {"oud", "NEY", "drum", "drone", "bell", "key"};
-static const char *const HIT[] = {"dum", "tek", "ka", "riq", "riq.", "dum."};
+
 static int cur_style, verbose;
 static uint32_t n_mel, bad_mel, n_drone, bad_drone, n_drum, n_ney, n_oud, n_bell, n_key, bad_key, n_events;
 static uint32_t ev_kind[8];
@@ -152,7 +159,7 @@ static void dbg_note(uint32_t ms, int cents, float vel, int role, int what)
         n_bell++;
     if (verbose && (verbose > 1 || role != R_DRUM)) {
         if (role == R_DRUM)
-            printf("%8.2f  %-5s %s %.2f\n", ms / 1000.0, ROLE[role], HIT[cents % 6], (double)vel);
+            printf("%8.2f  %-5s %s %.2f\n", ms / 1000.0, ROLE[role], EN_HIT_NAME[cents % 9], (double)vel);
         else {
             cname(cents, b);
             printf("%8.2f  %-5s %-7s %.2f\n", ms / 1000.0, ROLE[role], b, (double)vel);
@@ -183,15 +190,21 @@ static void at_hour(int st, int hour, int min)
     style(st);
     en_play(1);
     run(0.05, &s);
-    en_hour(hour * 60 + min);
+    if (hour >= 0)
+        en_hour(hour * 60 + min);
     run(0.05, &s);
 }
 
 static int dump(int st, int minutes, int hour)
 {
     stats_t s = {0};
-    verbose = 1;
-    at_hour(st, hour < 0 ? 5 : hour, hour < 0 ? 40 : 0);
+    if (!verbose)
+        verbose = 1;
+    at_hour(st, hour >= 100 ? 9 : hour, 0);
+    if (hour == 100)
+        en_event(EV_OASIS);
+    if (hour == 101)
+        en_event(EV_STORM);
     printf("%s: %s / %s\n", en_style_name(st), en_style_maqam(st, 0), en_style_maqam(st, 1));
     run(minutes * 60.0, &s);
     printf("notes %u (oud %u ney %u) off-mode %u, drums %u, bells %u, peak %.1f dB rms %.1f dB\n", n_mel, n_oud, n_ney,
@@ -202,7 +215,11 @@ static int dump(int st, int minutes, int hour)
 static int one_wav(int st, double sec, const char *path, int hour)
 {
     stats_t s = {0};
-    at_hour(st, hour < 0 ? 5 : hour, hour < 0 ? 40 : 0);
+    at_hour(st, hour >= 100 ? 9 : hour, 0);
+    if (hour == 100)
+        en_event(EV_OASIS);
+    if (hour == 101)
+        en_event(EV_STORM);
     wav_open(path);
     run(sec, &s);
     wav_close();
@@ -216,7 +233,7 @@ static int long_run(int st, int minutes, const char *path)
     int m;
     stats_t all = {0};
     uint32_t last = 0;
-    at_hour(st, 5, 40);
+    at_hour(st, -1, 0);
     if (path)
         wav_open(path);
     printf("min  clock  day stage        iqa       tempo  peak    rms   notes  oud ney\n");
@@ -317,6 +334,8 @@ int main(int argc, char **argv)
     en_init();
     en_dbg_note = dbg_note;
     en_dbg_event = dbg_event;
+    if (argc >= 6 && !strcmp(argv[1], "dump"))
+        verbose = 2;
     if (argc >= 4 && !strcmp(argv[1], "dump"))
         return dump(atoi(argv[2]), atoi(argv[3]), argc >= 5 ? atoi(argv[4]) : -1);
     if (argc >= 5 && !strcmp(argv[1], "wav"))
@@ -348,6 +367,64 @@ int main(int argc, char **argv)
         return 0;
     }
 #endif
+
+    if (argc >= 4 && !strcmp(argv[1], "note")) {   /* note KEY FILE: one oud note from a key, alone, 3 s */
+        stats_t s = {0};
+        style(0);
+        run(0.1, &s);
+        wav_open(argv[3]);
+        en_note(atoi(argv[2]), 110);
+        run(1.5, &s);
+        en_note(atoi(argv[2]), 0);
+        run(1.5, &s);
+        wav_close();
+        printf("note %s: peak %.1f dB rms %.1f dB\n", argv[2], db(s.peak), db(rms(&s)));
+        return 0;
+    }
+    if (argc >= 6 && !strcmp(argv[1], "solo")) {   /* solo STYLE STAGE PART FILE: one mix part alone (4: desert), 20 s */
+        stats_t s = {0};
+        int part = atoi(argv[4]);
+        to_stage(atoi(argv[2]), atoi(argv[3]));
+        for (k = P_MOUD; k <= P_MDRONE; k++)
+            en_set(k, (k - P_MOUD) == part ? EN_MIX0 : 0);
+        en_set(P_DESERT, part == 4 ? 60 : 0);
+        run(1.0, &s);
+        wav_open(argv[5]);
+        run(20.0, &s);
+        wav_close();
+        printf("solo %d: peak %.1f dB rms %.1f dB\n", part, db(s.peak), db(rms(&s)));
+        return 0;
+    }
+    if (argc >= 2 && !strcmp(argv[1], "bench")) {   /* ns a frame: every route at the oasis and camp, the worst */
+        double worst = 0.0;
+        int wi = 0, stg;
+        for (i = 0; i < EN_NSTYLES; i++)
+            for (stg = ST_WALK; stg <= ST_CAMP; stg++) {
+                stats_t s = {0};
+                double best = 1e9;
+                int r;
+                if (stg == ST_HEAT)
+                    continue;
+                to_stage(i, stg);
+                run(10.0, &s);
+                for (r = 0; r < 6; r++) {
+                    double t0 = cpu_now(), t;
+                    run(10.0, &s);
+                    t = (cpu_now() - t0) * 1e9 / (10.0 * 44100.0);
+                    if (t < best)
+                        best = t;
+                }
+                if (best > worst) {
+                    worst = best;
+                    wi = i * 10 + stg;
+                }
+            }
+        printf("CARAVAN busiest: %s at %s, %.1f ns/frame\n", en_style_name(wi / 10), EN_STAGE_NAME[wi % 10], worst);
+        return 0;
+    }
+
+    /* the written music: bars, endings, ranges */
+    CHECK(en_check_material() == 0, "the written music has faults");
 
     /* the maqamat: every degree in mode, the octave too; rest masks sensible */
     for (i = 0; i < EN_NSTYLES; i++)
@@ -460,13 +537,14 @@ int main(int argc, char **argv)
         CHECK(n_key == 24 && bad_key == 0, "keys %u, off the maqam %u", n_key, bad_key);
     }
 
-    /* the mix: each part alone sounds at the oasis; all off leaves the desert alone, soft */
+    /* the mix: each part alone sounds (at the oasis; the drone at night); all off leaves the desert alone, soft */
     {
         static const char *const PART[4] = {"oud", "ney", "drums", "drone"};
         double all_off = rms_of(0, ST_OASIS, -1);
         for (k = 0; k < 4; k++) {
-            double r = rms_of(0, ST_OASIS, k);
-            CHECK(r > all_off * 1.5, "%s alone %.1f dB vs all off %.1f dB", PART[k], db(r), db(all_off));
+            int sg = k == 3 ? ST_NIGHT : ST_OASIS;
+            double r = rms_of(0, sg, k), off = k == 3 ? rms_of(0, ST_NIGHT, -1) : all_off;
+            CHECK(r > off * 1.5, "%s alone %.1f dB vs all off %.1f dB", PART[k], db(r), db(off));
             printf("  mix: %-6s alone %.1f dB\n", PART[k], db(r));
         }
         printf("  mix: all off %.1f dB (the desert)\n", db(all_off));

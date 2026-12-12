@@ -7,16 +7,17 @@ arrives anywhere.
 
 ## What it plays
 
-The caravan keeps its own clock, and a whole day takes about an hour and a half by default. Before first light an oud
-warms up alone. Through the day the camels walk, and frame drums keep their pace in an iqa' (ayyub, wahda, maqsum,
-baladi, saidi) while the oud plays short walking figures and the ney answers now and then. At the hottest hours the
-caravan slows down. At an oasis the whole band plays tunes: oud and ney together, drums with jingles. In the evening
-they make camp and play again by the fire, and at night one ney plays a free taqsim under the stars. Now and then a
-sandstorm comes through, the camels kneel, and the drums drop to a heartbeat under the wind.
+The caravan keeps its own clock, and a whole day takes about an hour and a half by default. At first light an oud
+plays alone, slow taqasim that open on the tonic, climb the maqam and come home. Through the day the camels walk,
+a frame drum keeps their pace, and the oud plays walking figures and short songs, with the ney joining now and
+then. At the hottest hours the caravan slows down. At an oasis the whole band plays: oud and ney together on a
+written tune, darbuka and riq under them. In the evening they play a sama'i by the fire, and at night one ney plays
+under the stars with long rests between phrases. Now and then a sandstorm comes through and the camels kneel.
 
-Every note comes from the route's maqam (Hijaz, Bayati, Rast, Saba, Kurd, Nahawand and others), quarter tones
-included. Each route has a second maqam for the evening. The melodies are put together from a hand-written book of
-phrases, so the journey decides who plays and how much, but never picks a note outside the mode.
+Every note comes from the route's maqam (Hijaz, Bayati, Rast, Saba, Kurd, Nahawand and others), tuned as the maqam
+is played, with quarter tones only where it has them. Each route has a second maqam for the evening. The music is
+written out by hand: tunes with a refrain that comes back, walking figures and taqasim gestures. The journey decides
+who plays, how much and which piece, and the players add the slides, graces and tremolo.
 
 The screen shows the caravan in silhouette under a sky that follows the hour, with the sun or the moon on its arc,
 palms at an oasis, a tent and a fire at camp, and blowing sand in a storm.
@@ -47,6 +48,10 @@ Salt Road, Barchan, Tamarisk, Indigo Veil, Waterskin, Hamada, Frankincense, Five
 Saddle Blanket, Date Stone.
 
 ## Credits
+
+Version 1.1 is a rework of 1.0. I rewrote the music (written tunes, figures and taqasim in place of stitched
+phrases, practiced maqam tuning, drum patterns played with dynamics and fills) and the voices (oud, ney, drums,
+drone and the desert sounds), and gave the day a clearer shape. The routes, controls, screen and saves are the same.
 
 Built on [AMB-1](https://github.com/charlesvestal/fm1-amb) by Charles Vestal (its platform use, knob strip, help
 cards, screen reader), on [fm1-base](https://github.com/charlesvestal/fm1-base) and

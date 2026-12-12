@@ -10,15 +10,17 @@
  *   THE ROAD   walking covers ground at the camels' pace; each leg ends at an oasis, where the whole ensemble plays
  *              tunes (oud and ney together, frame drums with jingles) until the caravan moves on. Now and then a
  *              sandstorm: the caravan kneels, the drums fall to a heartbeat, the drone and the wind swell.
- *   THE MUSIC  every pitch is a degree of the maqam playing (in cents: quarter tones where the maqam has them).
- *              Melodies come from a curated book of two-bar phrases (opening, middle, high, cadence), put together
- *              as tunes in A A B A form or, at night and dawn, as a free taqsim that climbs and comes home. The
- *              rhythm is an iqa' (ayyub, wahda, maqsum, baladi, saidi) at the walking pace. The world only chooses
- *              who plays, how much, how fast and where in the mode: the notes always fit.
- *   SOUND      oud (a double-course plucked string, a tremolo on long notes at the oasis), ney (breath, a
- *              fundamental and soft harmonics, vibrato that grows), bendir and riq (membrane modes, a snare buzz,
- *              jingles), a reed drone on the tonic and fifth, the desert (wind, sand, camel bells, the fire at
- *              camp, water at an oasis) on its own level, an open room.
+ *   THE MUSIC  every pitch is a degree of the maqam playing, tuned as it is played (Bayati's second at 160 cents,
+ *              Rast's third at 355, Saba's fourth low). The music is written out: tunes in a small text notation
+ *              (a sama'i, a longa, songs in maqsum, wahda, baladi), walking figures, and taqasim gestures (an
+ *              opening on the qarar, a climb jins by jins, a rest on the ghammaz, a qafla home). The player adds
+ *              the ornaments (slides, grace turns, tremolo on long notes) and the heterophony between oud and ney.
+ *              The rhythm is an iqa' played like a drummer: doum and tek with ka ghosts, a fill at phrase ends.
+ *   SOUND      oud (a plucked double course: a quill's shaped push into a warm loop, a short wooden body),
+ *              ney (breath through a bore, a soft attack that scoops into the note, late vibrato), bendir,
+ *              darbuka and riq (struck membrane modes and noise, never a click), a quiet drone on the tonic, fifth
+ *              and octave that comes and goes, the desert (wind as slow filtered noise, sand in a storm, camel
+ *              bells, the fire at camp, water at an oasis) on its own level, an open room.
  *   KEYS       a key plays the oud on the nearest note of the maqam.
  *
  * Threads: en_render() runs in the audio interrupt, and runs the world too. Everything else posts commands, which
@@ -108,7 +110,7 @@ extern volatile uint32_t en_notes_played;      /* notes begun since the start (t
 extern volatile uint8_t en_voices;             /* voices sounding (tests) */
 extern volatile uint8_t en_section;            /* SEC_*: where the tune is */
 enum { SEC_REST, SEC_A, SEC_B, SEC_TAQSIM, SEC_WALK };
-enum { IQ_NONE, IQ_AYYUB, IQ_WAHDA, IQ_MAQSUM, IQ_BALADI, IQ_SAIDI, IQ_MALFUF, IQ_HEART, IQ_N };
+enum { IQ_NONE, IQ_AYYUB, IQ_WAHDA, IQ_MAQSUM, IQ_BALADI, IQ_SAIDI, IQ_MALFUF, IQ_HEART, IQ_SAMAI, IQ_N };
 extern const char *const EN_IQA_NAME[IQ_N];
 extern const char *const EN_STAGE_NAME[ST_NSTAGE];
 
@@ -131,4 +133,6 @@ enum { R_OUD, R_NEY, R_DRUM, R_DRONE, R_BELL, R_KEY };   /* a note's role (the t
 /* the tests' ear: every note as it begins (ms, cents above MIDI 0, level 0..1, R_*, what), and every world event */
 extern void (*en_dbg_note)(uint32_t ms, int cents, float vel, int role, int what);
 extern void (*en_dbg_event)(uint32_t ms, int kind, const char *what);
+int en_check_material(void);                   /* every written bar, phrase ending and range checked: faults (printed) */
+extern const char *const EN_HIT_NAME[];        /* the drum strokes, as the ear names them */
 #endif
