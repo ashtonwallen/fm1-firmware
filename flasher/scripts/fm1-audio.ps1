@@ -182,6 +182,10 @@ if ($Action -eq 'apply') {
             $mic = Find-First $all 'Capture' $mainMics
             if ($mic) { [Fm1Audio2.Audio]::SetDefault($mic.Id) }
         }
+        # Off, then on: after the FM-1 is power-cycled Windows can keep "Listen" set while no longer passing the
+        # sound through, and setting it to the value it already has doesn't restart the stream.
+        [Fm1Audio2.Audio]::SetListen($i.Id, $false)
+        Start-Sleep -Milliseconds 300
         [Fm1Audio2.Audio]::SetListen($i.Id, $true)
     }
 }
