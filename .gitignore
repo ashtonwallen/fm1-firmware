@@ -18,3 +18,4 @@ __pycache__/
 
 # Demo clips to judge by ear (local)
 demos/
+flasher/scripts/fm1-audio-watch.log
