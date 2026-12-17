@@ -142,3 +142,6 @@
 [submodule "wind-organ/base"]
 	path = wind-organ/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "weathervane/base"]
+	path = weathervane/base
+	url = https://github.com/charlesvestal/fm1-base

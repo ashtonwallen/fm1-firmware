@@ -1,0 +1,70 @@
+# a first look and listen: it plays from power-on, with no touch; the pages; the help cards
+wav first.wav
+wait 300
+expect playing 1
+expect style 0
+wait 8000
+shot intro.png
+wait 30000
+shot station.png
+expect onsets >3
+expect vu >3
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot sound.png
+tap GLO
+wait 100
+expect view 2
+shot setup.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+tap HOME
+wait 100
+expect view 0
+# a help card: hold a button
+press FX
+wait 1200
+shot help.png
+release FX
+wait 100
+# the moments: a gust (the wires swell), the teleprinter, a front brought on
+gust
+wait 3000
+shot gust.png
+expect gusts >0
+tele
+wait 4000
+shot teleprinter.png
+wait 120000
+expect peak_db_max -1
+# through the day: the front, the gale in the afternoon, clearing at night
+ff 22
+wait 20000
+shot front.png
+ff 20
+wait 20000
+expect phase 2
+shot gale.png
+expect peak_db_max -1
+ff 18
+wait 20000
+shot clearing.png
+ff 12
+wait 20000
+shot night.png
+# hours later: days gone by, the chord moving round with the wind
+ff 600
+wait 2000
+expect minutes >600
+expect days >5
+expect chords >6
+shot later.png
+expect peak_db_max -1

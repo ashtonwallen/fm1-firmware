@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "weathervane",
+  "name": "WEATHERVANE",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "An old weather station on a headland. The wind turns into chords: the vane picks them, the wires and cups sing them.",
+  "description": "WEATHERVANE turns the M-VAVE FM-1 into an old coastal weather station that plays the weather. The vane on the mast picks the chord from the way the wind blows, so a turn of the wind moves the harmony a step. Guy-wires hum the chord's notes in the gusts, the anemometer cups whirr at a pitch that follows the wind, and a buoy offshore pings now and then. The barometer ticks and the teleprinter chatters softly in the hut. A day of weather goes by: calm, a front, a gale, clearing. A Mix page sets the wires, the buoy, the station and the weather. Twelve stations.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/weathervane",
+  "screenshot": "docs/img/screen-weathervane.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
