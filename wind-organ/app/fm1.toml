@@ -1,0 +1,23 @@
+# WIND ORGAN's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "WINDORGAN"             # the build's files: windorgan.fwsc, windorgan-X.Y.fwsc
+id_prefix = "FM-1_25"          # package identity: dev FM-1_2500, releases FM-1_25XXYYZZ
+usb_manufacturer = "WIND ORGAN"
+usb_product = "WIND ORGAN FM-1"  # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/organ.c"]           # the engine, at -O2
+# the site
+tagline = "A sea organ in stone steps at the water's edge. Each wave breathes a chord through its tuned pipes."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/wind-organ"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "WIND ORGAN turns the M-VAVE FM-1 into a sea organ: tuned pipes set into stone steps at the water's edge. Each wave's surge runs along the steps and pushes a long, breathy exhalation through several pipes, so the swell's rhythm is the music's breath. Calm water sounds one or two pipes; a big swell sounds full chords over a deep pipe. The chord moves on once a set and the tide brings a near key at high water. In the lulls the wind sings short phrases across the small pipes. Waves wash the stone, gulls call far off. A Mix page sets pipes, waves, wind and air. Thirteen presets."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-windorgan.png"

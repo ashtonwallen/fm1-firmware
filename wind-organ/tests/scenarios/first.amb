@@ -1,0 +1,60 @@
+# a first look and listen: it plays from power-on, with no touch; the pages; the help cards
+wav first.wav
+wait 300
+expect playing 1
+expect style 0
+wait 8000
+shot intro.png
+wait 30000
+shot steps.png
+expect notes >3
+expect vu >3
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot pipes.png
+tap GLO
+wait 100
+expect view 2
+shot setup.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+tap HOME
+wait 100
+expect view 0
+# a help card: hold a button
+press FX
+wait 1200
+shot help.png
+release FX
+wait 100
+# the weather: a blow (the sea gets up, full chords), a set rolling in, gulls, a flat calm
+blow
+wait 240000
+expect blows 1
+expect sea >70
+set
+wait 3500
+shot blow.png
+gull
+wait 1500
+shot gull.png
+expect peak_db_max -1
+calm
+wait 300000
+expect calms 1
+expect sea <30
+shot calm.png
+# hours later: the tide has come and gone, the chord has moved on many times
+ff 400
+wait 2000
+expect minutes >400
+expect chords >5
+shot later.png

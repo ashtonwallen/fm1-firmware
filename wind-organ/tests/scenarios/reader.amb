@@ -1,0 +1,34 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards, the presets
+wait 300
+listen
+wait 300
+where
+wait 300
+said Sea page: Swell 50, Breeze 45, Pace 50, Weather 50
+tap ENV
+wait 400
+said Pipes page
+spin K1 -3
+wait 300
+said Breath 42
+tap FX
+wait 400
+said Mix page: Pipes 0 dB, Waves -4 dB, Wind -7 dB, Air 0 dB
+tap EDIT
+wait 300
+said A SET ROLLS IN
+turn PRESET 1
+wait 300
+said WIND ORGAN Breakwater
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY PRESET
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said RESTING
+where
+wait 300
+said resting
+speakdump

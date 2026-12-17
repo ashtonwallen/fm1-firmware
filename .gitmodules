@@ -139,3 +139,6 @@
 [submodule "singing-ice/base"]
 	path = singing-ice/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "wind-organ/base"]
+	path = wind-organ/base
+	url = https://github.com/charlesvestal/fm1-base
