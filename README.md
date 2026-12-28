@@ -2,13 +2,18 @@
 
 Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a scene, install its package, and it starts playing at power-on. Each firmware has its own presets and a display that follows what you hear.
 
-[Download firmware packages](https://github.com/ashtonwallen/fm1-firmware/releases)
+[Download firmware packages](https://github.com/ashtonwallen/fm1-firmware/releases). Newer firmwares may not have a release yet, and you can [build those from source](#build-from-source).
 
 ## Music generators
 
 | Firmware | What it plays |
 | --- | --- |
 | [Felt Piano](felt-piano) | Solo piano waltzes, chorales, stride, and blues. |
+| [Tine Room](tine-room) | Slow solo ballads on an electric piano. |
+| [Nylon Guitar](nylon-guitar) | Solo classical guitar preludes, waltzes, habaneras, and milongas. |
+| [Celtic Harp](celtic-harp) | Airs, laments, and planxties on a lever harp. |
+| [Parlour Duo](parlour-duo) | Cello and piano duets. |
+| [Pump Organ](pump-organ) | Hymns on a reed organ in an empty country church. |
 | [Juke Joint](juke-joint) | Blues trio with a harmonica taking turns on lead. |
 | [Organ Trio](organ-trio) | Soul jazz with Hammond organ, guitar, drums, and a rotating speaker. |
 | [Jazz Trio](jazz-trio) | Piano, walking bass, brushed drums, and bebop lines. |
@@ -31,8 +36,21 @@ Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a sc
 | [Cave](cave) | Drips ring tuned stone formations that grow and change pitch over hours. |
 | [Rigging](rigging) | Wind plays the ropes on a ship. Changing course changes the harmony. |
 | [Kite Hill](kite-hill) | Kite lines hum chord tones as the wind changes. |
+| [Wind Organ](wind-organ) | Waves push chords through pipes set in stone steps by the sea. |
+| [Weathervane](weathervane) | Guy-wires hum at a coastal weather station, and the wind direction picks the chord. |
+| [Tin Roof](tin-roof) | Summer storms pass over a cabin porch and ring its wind chimes. |
+| [Bamboo Rain](bamboo-rain) | Rain in a Japanese garden with a bamboo spout, a temple bell, and koto. |
+| [Rainforest Canopy](rainforest-canopy) | Tropical downpours, tree frogs in interlocking rhythms, and dripping leaves. |
+| [Loon Lake](loon-lake) | Loons call across a northern lake from dusk to dawn. |
+| [Pine Snow](pine-snow) | Snow falls in a pine forest over a slow pad and sparse bells. |
+| [Singing Ice](singing-ice) | Cracks in a frozen lake sing tuned notes at night. |
+| [Woodstove](woodstove) | A stove crackles through a snowstorm while someone plays piano or guitar next door. |
+| [Glass Harp](glass-harp) | Rain slowly retunes a table of wine glasses. |
+| [Beehive](beehive) | A hive hums a chord that follows the flowers in bloom. |
+| [Clock Shop](clock-shop) | Clocks tick in and out of step, chime the quarters, and strike the hour. |
 | [Tide Clock](tide-clock) | A coast that changes with the time of day. |
 | [Night Train](night-train) | A train journey through changing landscapes and stations. |
+| [Caravan](caravan) | Oud, ney, and frame drums follow a caravan through a desert day. |
 | [Tavern](tavern) | Folk musicians come in, trade tunes, and head home. |
 | [Monastery](monastery) | Monks sing the hours over a drone. |
 | [Pond](pond) | Fish carry notes and play a chord when they meet. |
@@ -40,6 +58,10 @@ Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a sc
 
 ## Ambient
 
+- [Kankyo](kankyo) plays quiet environmental music in the style of 1980s Japan.
+- [Aqua Glass](aqua-glass) plays glassy bells and soft pads in the style of early-2000s digital calm.
+- [Pop Ambient](pop-ambient) blurs short string and horn loops over a distant kick.
+- [Loop Guitar](loop-guitar) layers guitar phrases on tape loops.
 - [AMB-1 Drift](amb1-drift) moves between 24 AMB-1 pieces with a new set of sounds.
 - [Shortwave](shortwave) scans a dial of ambient stations.
 - [Decay Loops](decay-loops) plays tape loops that wear out as they repeat.
