@@ -2,7 +2,7 @@
 
 Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a scene, install its package, and it starts playing at power-on. Each firmware has its own presets and a display that follows what you hear.
 
-[Download firmware packages](https://github.com/ashtonwallen/fm1-firmware/releases). Newer firmwares may not have a release yet, and you can [build those from source](#build-from-source).
+[Download firmware packages](https://github.com/ashtonwallen/fm1-firmware/releases)
 
 ## Music generators
 
