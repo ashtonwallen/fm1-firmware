@@ -1,0 +1,68 @@
+# a first look and listen: it plays from power-on, with no touch; the pages; the help cards; the hours
+wav first.wav
+wait 300
+expect playing 1
+expect style 0
+expect hour 10
+wait 8000
+shot intro.png
+wait 30000
+shot field.png
+expect notes >8
+expect vu >3
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot stalks.png
+tap GLO
+wait 100
+expect view 2
+shot setup.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+tap HOME
+wait 100
+expect view 0
+# a help card: hold a button
+press REC
+wait 1200
+shot help.png
+release REC
+wait 100
+expect hold 0
+# the hours: the morning's birds, the afternoon, thunder far off, the evening, the night
+hour 7
+wait 40000
+expect bird 1
+shot morning.png
+hour 15
+wait 20000
+thunder
+wait 400
+expect storms 1
+shot thunder.png
+gust
+wait 3500
+shot gust.png
+expect wind >45
+expect peak_db_max -1
+hour 19
+wait 15000
+shot evening.png
+hour 23
+wait 30000
+expect wind <45
+shot night.png
+# hours later: nights have gone by, the key and the chord have moved
+ff 400
+wait 2000
+expect minutes >400
+expect days >3
+expect chords >3

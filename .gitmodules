@@ -145,3 +145,6 @@
 [submodule "weathervane/base"]
 	path = weathervane/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "wheat-field/base"]
+	path = wheat-field/base
+	url = https://github.com/charlesvestal/fm1-base

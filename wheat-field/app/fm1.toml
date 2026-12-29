@@ -1,0 +1,23 @@
+# WHEAT FIELD's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "WHEATFIELD"             # the build's files: wheatfield.fwsc, wheatfield-X.Y.fwsc
+id_prefix = "FM-1_23"          # package identity: dev FM-1_2300, releases FM-1_23XXYYZZ
+usb_manufacturer = "WHEAT FIELD"
+usb_product = "WHEAT FIELD FM-1"  # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/field.c"]           # the engine, at -O2
+# the site
+tagline = "Wind over a wide field of wheat. Each gust crosses it, and the stalks it bends sound a chord."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/wheat-field"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "WHEAT FIELD turns the M-VAVE FM-1 into a wide field of wheat that the wind plays. A gust enters on one side and travels over the field; as it passes, the stalks under it sound, so a chord sweeps across the stereo field, opening and closing like a breath. Light air touches a few high notes; a strong gust rolls the whole chord over a swell. Chords move by small steps under a line that calls and answers. The day runs from still morning through a breezy afternoon to gold evening and a starry night with soft crickets and far thunder. A Mix page sets field, ground, wind and night. Thirteen presets."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-wheatfield.png"

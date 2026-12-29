@@ -1,0 +1,37 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards, the presets
+wait 300
+listen
+wait 300
+where
+wait 300
+said Field page: Wind 55, Gusts 50, Sweep 50, Day 90 min
+tap ENV
+wait 400
+said Stalks page
+spin K1 -3
+wait 300
+said Breath 37
+tap FX
+wait 400
+said Mix page: Field 0 dB, Ground 0 dB, Wind -6 dB, Night -6 dB
+tap EDIT
+wait 300
+said A GUST COMES
+tap REC
+wait 300
+said HOUR HELD
+turn PRESET 1
+wait 300
+said WHEAT FIELD Winnow
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY PRESET
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said RESTING
+where
+wait 300
+said resting
+speakdump

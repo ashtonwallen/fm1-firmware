@@ -1,0 +1,126 @@
+# the controls: the knobs, PLAY, EDIT (a gust), REC (the hour held), the keys, the octave, ALGORITHM (the wind's hiss),
+# the Mix page on FX, SAVE held
+master 4096
+wait 2000
+# the field page's knobs: wind, gusts, sweep, day
+spin K1 10
+spin K2 -10
+spin K3 4
+spin K4 30
+wait 300
+expect par0 65
+expect par1 40
+expect par2 54
+expect par3 80
+expect dirty 1
+shot knobs.png
+# the stalks page
+tap ENV
+spin K1 -20
+wait 200
+expect par4 20
+# PLAY: resting, what sounds dies away, then silence; again: it plays on
+tap PLAY
+wait 40000
+expect playing 0
+peakreset
+wait 1500
+expect peak_db_max -70
+shot resting.png
+tap PLAY
+wait 3000
+expect playing 1
+# EDIT: a gust comes; resting too (it plays on)
+tap PLAY
+wait 200
+expect playing 0
+tap EDIT
+wait 3000
+expect playing 1
+expect gusts >1
+expect voices >1
+# REC: the hour stands still while the music goes on; again: it runs on
+hour 13
+tap HOME
+spin K4 -100
+tap REC
+wait 200
+expect hold 1
+wait 120000
+expect hour 13
+expect gusts >8
+shot held.png
+tap REC
+wait 200
+expect hold 0
+wait 120000
+expect hour >13
+# the keys sound stands while held, even resting
+tap PLAY
+wait 40000
+peakreset
+key 10 down
+wait 2500
+expect peak_db_min -50
+key 10 up
+wait 25000
+peakreset
+wait 1000
+expect peak_db_max -60
+tap OCT+
+wait 50
+expect oct 3
+tap OCT-
+tap OCT-
+tap OCT-
+tap OCT-
+wait 50
+expect oct 0
+tap PLAY
+wait 500
+expect playing 1
+# the Mix page (FX; HOME goes back): each part's level, global (all off: silence)
+tap FX
+wait 100
+expect view 3
+spin K1 -100
+spin K2 -100
+spin K3 -100
+spin K4 -100
+wait 200
+expect par11 0
+expect par12 0
+expect par13 0
+expect par14 0
+wait 30000
+peakreset
+wait 5000
+expect peak_db_max -90
+shot mix-off.png
+spin K1 80
+wait 25000
+peakreset
+wait 15000
+expect peak_db_min -50
+tap HOME
+wait 100
+expect view 0
+# ALGORITHM: the wind's hiss, from any page; the mix is the same for every preset
+spin ALGO 30
+wait 200
+expect par13 30
+turn PRESET 1
+wait 300
+expect par11 80
+expect par13 30
+turn PRESET -1
+wait 300
+# SAVE held: the preset's knobs back to its recipe; the mix stays
+press SAVE
+wait 1800
+release SAVE
+wait 100
+expect par0 55
+expect par3 50
+expect par9 30
+expect par13 30

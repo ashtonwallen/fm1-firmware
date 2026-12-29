@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "wheatfield",
+  "name": "WHEAT FIELD",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Wind over a wide field of wheat. Each gust crosses it, and the stalks it bends sound a chord.",
+  "description": "WHEAT FIELD turns the M-VAVE FM-1 into a wide field of wheat that the wind plays. A gust enters on one side and travels over the field; as it passes, the stalks under it sound, so a chord sweeps across the stereo field, opening and closing like a breath. Light air touches a few high notes; a strong gust rolls the whole chord over a swell. Chords move by small steps under a line that calls and answers. The day runs from still morning through a breezy afternoon to gold evening and a starry night with soft crickets and far thunder. A Mix page sets field, ground, wind and night. Thirteen presets.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/wheat-field",
+  "screenshot": "docs/img/screen-wheatfield.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
