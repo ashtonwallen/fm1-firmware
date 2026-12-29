@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "lutebook",
+  "name": "LUTE BOOK",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A Renaissance lute in a panelled room, playing pavanes, galliards, fantasias and grounds by itself.",
+  "description": "LUTE BOOK turns the M-VAVE FM-1 into a solo Renaissance lute. Every few minutes it opens on another original piece: a pavane or galliard in three strains, an almain, a fantasia with imitative entries, a ground with divisions, or a plain song setting. The strains are written in two to four real voices, with suspensions and proper cadences, and the repeats come back with divisions. Gut strings in pairs, plucked with the fingertips, sound in a small panelled room, and the screen writes out the French tablature as it is played. Four mix levels, fourteen presets from Walnut Ribs to Candle Stub.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/lute-book",
+  "screenshot": "docs/img/screen-lute.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

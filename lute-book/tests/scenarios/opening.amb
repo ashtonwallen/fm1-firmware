@@ -1,0 +1,19 @@
+# the book opens on its own leaf: a start takes its seed from the jitter of the two analogue readings (here "seed N"
+# stands in for it), and the same preset begins another piece
+seed 11
+reboot
+wait 6000
+expect track 1
+expect playing 1
+shot one.png
+seed 12
+reboot
+wait 6000
+expect playing 1
+shot two.png
+seed 13
+reboot
+wait 6000
+expect playing 1
+expect notes >4
+shot three.png

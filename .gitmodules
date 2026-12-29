@@ -160,3 +160,6 @@
 [submodule "night-flight/base"]
 	path = night-flight/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "lute-book/base"]
+	path = lute-book/base
+	url = https://github.com/charlesvestal/fm1-base
