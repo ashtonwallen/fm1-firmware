@@ -148,3 +148,6 @@
 [submodule "wheat-field/base"]
 	path = wheat-field/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "slack-key-porch/base"]
+	path = slack-key-porch/base
+	url = https://github.com/charlesvestal/fm1-base

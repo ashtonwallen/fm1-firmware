@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "slackkey",
+  "name": "SLACK KEY PORCH",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A solo Hawaiian slack-key guitar on a porch at dusk, playing songs, waltzes and airs by itself.",
+  "description": "SLACK KEY PORCH turns the M-VAVE FM-1 into a solo Hawaiian slack-key guitarist on a porch at dusk. Every few minutes a new piece begins, built from an original hand-written tune: a slow song, a waltz, a hymn-like air or an easy swinging one. Steady alternating thumb bass, melody in sixths and thirds, hammer-ons, slides, chiming harmonics and the turnaround between verses, in five open tunings. A warm steel string with ringing open strings; surf, crickets or light rain outside in some presets. Four mix levels, fourteen presets from Loose Pegs to Ironwood Needles.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/slack-key-porch",
+  "screenshot": "docs/img/screen-porch.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

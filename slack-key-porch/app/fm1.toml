@@ -1,0 +1,23 @@
+# SLACK KEY PORCH's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "SLACKKEY"              # the build's files: slackkey.fwsc, slackkey-X.Y.fwsc
+id_prefix = "FM-1_17"          # package identity: dev FM-1_1700, releases FM-1_17XXYYZZ
+usb_manufacturer = "SLACK KEY PORCH"
+usb_product = "SLACK KEY FM-1" # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/slackkey.c"]          # the engine, at -O2
+# the site
+tagline = "A solo Hawaiian slack-key guitar on a porch at dusk, playing songs, waltzes and airs by itself."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/slack-key-porch"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "SLACK KEY PORCH turns the M-VAVE FM-1 into a solo Hawaiian slack-key guitarist on a porch at dusk. Every few minutes a new piece begins, built from an original hand-written tune: a slow song, a waltz, a hymn-like air or an easy swinging one. Steady alternating thumb bass, melody in sixths and thirds, hammer-ons, slides, chiming harmonics and the turnaround between verses, in five open tunings. A warm steel string with ringing open strings; surf, crickets or light rain outside in some presets. Four mix levels, fourteen presets from Loose Pegs to Ironwood Needles."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-porch.png"
