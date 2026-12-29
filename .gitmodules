@@ -151,3 +151,6 @@
 [submodule "slack-key-porch/base"]
 	path = slack-key-porch/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "koto-garden/base"]
+	path = koto-garden/base
+	url = https://github.com/charlesvestal/fm1-base

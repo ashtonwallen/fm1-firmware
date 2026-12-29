@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "kotogarden",
+  "name": "KOTO GARDEN",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A solo koto by a garden door, playing songs, variations and free preludes by itself.",
+  "description": "KOTO GARDEN turns the M-VAVE FM-1 into a solo koto by an open garden door. Every few minutes a new original piece begins: a quiet song, variations that gather pace, a flowing piece over an arpeggio, or a free prelude with long silences. Each takes one of five tunings (hirajoshi, kumoi, in, yo or a gentle major) with the season. Ivory picks on thirteen strings, with presses, vibrato, rolls and glissandi, a small room, and a quiet brook, birds or crickets. The strings light on the screen under a garden that follows the season. Four mix levels, fourteen presets.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/koto-garden",
+  "screenshot": "docs/img/screen-koto.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
