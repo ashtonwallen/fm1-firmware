@@ -12,6 +12,9 @@ Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a sc
 | [Tine Room](tine-room) | Slow solo ballads on an electric piano. |
 | [Nylon Guitar](nylon-guitar) | Solo classical guitar preludes, waltzes, habaneras, and milongas. |
 | [Celtic Harp](celtic-harp) | Airs, laments, and planxties on a lever harp. |
+| [Koto Garden](koto-garden) | Solo koto songs and variation pieces in five tunings that follow the seasons. |
+| [Lute Book](lute-book) | Pavanes, galliards, and fantasias on a Renaissance lute. |
+| [Slack Key Porch](slack-key-porch) | Hawaiian slack-key guitar songs and waltzes in five open tunings. |
 | [Parlour Duo](parlour-duo) | Cello and piano duets. |
 | [Pump Organ](pump-organ) | Hymns on a reed organ in an empty country church. |
 | [Juke Joint](juke-joint) | Blues trio with a harmonica taking turns on lead. |
@@ -38,6 +41,8 @@ Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a sc
 | [Kite Hill](kite-hill) | Kite lines hum chord tones as the wind changes. |
 | [Wind Organ](wind-organ) | Waves push chords through pipes set in stone steps by the sea. |
 | [Weathervane](weathervane) | Guy-wires hum at a coastal weather station, and the wind direction picks the chord. |
+| [Wheat Field](wheat-field) | Gusts cross a field of wheat and sweep chords from one side to the other. |
+| [Fog Harbour](fog-harbour) | Bell buoys and foghorns play in tune as the fog thickens and clears. |
 | [Tin Roof](tin-roof) | Summer storms pass over a cabin porch and ring its wind chimes. |
 | [Bamboo Rain](bamboo-rain) | Rain in a Japanese garden with a bamboo spout, a temple bell, and koto. |
 | [Rainforest Canopy](rainforest-canopy) | Tropical downpours, tree frogs in interlocking rhythms, and dripping leaves. |
@@ -61,6 +66,7 @@ Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a sc
 - [Kankyo](kankyo) plays quiet environmental music in the style of 1980s Japan.
 - [Aqua Glass](aqua-glass) plays glassy bells and soft pads in the style of early-2000s digital calm.
 - [Pop Ambient](pop-ambient) blurs short string and horn loops over a distant kick.
+- [Night Flight](night-flight) plays small phrases for the lights that pass under a plane window.
 - [Loop Guitar](loop-guitar) layers guitar phrases on tape loops.
 - [AMB-1 Drift](amb1-drift) moves between 24 AMB-1 pieces with a new set of sounds.
 - [Shortwave](shortwave) scans a dial of ambient stations.
