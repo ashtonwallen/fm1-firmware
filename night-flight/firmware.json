@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "nightflight",
+  "name": "NIGHT FLIGHT",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A window seat after midnight. Warm pads, an electric piano, and city lights that play as they pass below.",
+  "description": "NIGHT FLIGHT turns the M-VAVE FM-1 into a window seat after midnight. Warm, slow pads hold the night, and the lights below play the music: every light that slides under the wing sounds a note on a glassy electric piano, soft glass or a distant muted lead. A hamlet is two notes, a town a short phrase, a city a whole theme with its answer. Over sea, cloud and mountains it empties and the pads open out. Each flight is written as it plays, with its own route, key and two themes, from climb to first light. A Mix page sets pad, lights, bass and cabin. Thirteen presets.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/night-flight",
+  "screenshot": "docs/img/screen-nightflight.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

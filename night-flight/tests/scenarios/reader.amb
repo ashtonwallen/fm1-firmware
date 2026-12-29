@@ -1,0 +1,36 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards and each new flight
+wait 300
+listen
+wait 300
+where
+wait 300
+said Flight page: Speed 58, Towns 50, Tone 45, Space 55
+tap ENV
+wait 400
+said Sound page
+spin K1 -3
+wait 300
+said Echo 32
+tap FX
+wait 400
+said Mix page
+spin K4 -3
+wait 300
+said Cabin -3 dB
+tap EDIT
+wait 300
+said NEXT FLIGHT
+wait 6000
+said Flight 2
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY PRESET
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said PAUSED
+where
+wait 300
+said paused
+speakdump
