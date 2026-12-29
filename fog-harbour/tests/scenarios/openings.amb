@@ -1,0 +1,17 @@
+# each power-on opens its own way: the same saved harbour, another seed, another place to begin
+seed 1
+reboot
+wait 6000
+expect notes >0
+wav open-1.wav
+wait 10000
+wavstop
+seed 2
+reboot
+wait 6000
+expect notes >0
+expect playing 1
+seed 11
+reboot
+wait 6000
+expect notes >0

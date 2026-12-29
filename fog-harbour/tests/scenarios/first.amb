@@ -1,0 +1,66 @@
+# a first look and listen: it plays from power-on, with no touch; the pages; the help cards; the fog, a boat, gulls
+wav first.wav
+wait 500
+expect playing 1
+expect style 0
+wait 8000
+shot intro.png
+wait 30000
+shot harbour.png
+expect notes >5
+expect vu >3
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot sound.png
+tap GLO
+wait 100
+expect view 2
+shot setup.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+# a help card: hold a button
+press FX
+wait 1200
+shot help.png
+release FX
+wait 100
+tap HOME
+wait 100
+expect view 0
+# the fog lifts: all the buoys, gulls, a boat; then it rolls in thick
+clear
+wait 90000
+expect fog <20
+boat
+gull
+wait 3500
+shot clear.png
+wait 32000
+shot boat.png
+expect boats >0
+thick
+wait 90000
+expect fog >75
+shot thick.png
+expect peak_db_max -1
+# slack water, and the form again
+slack
+wait 5000
+expect slack 1
+shot slack.png
+wait 50000
+expect slack 0
+expect passes >0
+# hours later: the chord has moved on many times
+ff 400
+wait 2000
+expect minutes >400
+shot later.png

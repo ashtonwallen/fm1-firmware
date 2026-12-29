@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "fogharbour",
+  "name": "FOG HARBOUR",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "A harbour mouth in fog. Tuned bell buoys drift in and out of step while foghorns answer each other.",
+  "description": "FOG HARBOUR turns the M-VAVE FM-1 into a harbour mouth in fog. Bell buoys rock on the swell, each at its own slow period, so their tuned bells drift into step and out again. Three foghorns, near and far, answer each other with long soft notes that carry the harmony, and a low pad is the fog itself. The fog thickens and clears over tens of minutes: darker and more distant, then nearer and brighter, with chime buoys playing short phrases. Water laps on the pilings, a halyard taps, a boat goes by, gulls call when it lifts. A Mix page sets bells, horns, fog and water. Thirteen presets.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/fog-harbour",
+  "screenshot": "docs/img/screen-fogharbour.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

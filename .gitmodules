@@ -154,3 +154,6 @@
 [submodule "koto-garden/base"]
 	path = koto-garden/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "fog-harbour/base"]
+	path = fog-harbour/base
+	url = https://github.com/charlesvestal/fm1-base
