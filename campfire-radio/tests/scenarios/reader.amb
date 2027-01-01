@@ -1,0 +1,39 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards and each new piece
+wait 300
+listen
+wait 300
+where
+wait 300
+said Tune page: Tempo 108, Players 6, Lope 40, Dynamics 55
+tap ENV
+wait 400
+said Guitars page: Tone 52, Edge 38, Answers 60, Bends 60
+spin K1 -3
+wait 300
+said Tone 49
+tap GLO
+wait 400
+said Camp page: Room 32, Fire Off, Length 4 min, Lights On
+tap FX
+wait 400
+said Mix page: Lead 0 dB, Rhythm 0 dB, Bass 0 dB, Drums 0 dB
+spin K4 -4
+wait 300
+said Drums -4 dB
+tap EDIT
+wait 300
+said NEXT SONG
+wait 6000
+said Song 2
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY PRESET
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said PAUSED
+where
+wait 300
+said paused
+speakdump

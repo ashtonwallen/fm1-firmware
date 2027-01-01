@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "campfire",
+  "name": "CAMPFIRE RADIO",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Plays Saharan desert blues by itself.",
+  "description": "CAMPFIRE RADIO makes the M-VAVE FM-1 play Saharan desert blues by itself. It has 18 original songs for a riff guitar, a lead guitar and a second guitar that answers it, with bass, calabash, handclaps, a hand drum and a light drum kit. Slower presets are one guitar and claps. The screen shows a fire under the stars, and its flames and sparks follow the guitars. Fourteen presets, and a level for each part.",
+  "tags": ["generative"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/campfire-radio",
+  "screenshot": "docs/img/screen-fire.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
