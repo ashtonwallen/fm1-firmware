@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "rocksteady",
+  "name": "ROCKSTEADY RADIO",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Plays late-sixties Jamaican rocksteady by itself.",
+  "description": "ROCKSTEADY RADIO makes the M-VAVE FM-1 play late-sixties Jamaican rocksteady by itself. It has 18 original songs for a small band: a melodic bass with a muted guitar doubling it, guitar and piano chops, a bubbling organ, one-drop drums, tenor sax and trombone. Each song runs about three minutes, with verses, choruses and a solo. The screen is a painted speaker stack that moves with the music. Fourteen presets, and a level for each part.",
+  "tags": ["generative"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/rocksteady-radio",
+  "screenshot": "docs/img/screen-speakers.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

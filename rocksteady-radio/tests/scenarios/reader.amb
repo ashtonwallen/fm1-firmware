@@ -1,0 +1,36 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards and each new song
+wait 300
+listen
+wait 300
+where
+wait 300
+said Song page: Tempo 82, Swing 35, Tone 50, Length 3 min
+tap ENV
+wait 400
+said Band page
+spin K1 1
+wait 300
+said Lead Organ
+tap FX
+wait 400
+said Mix page: Lead 0 dB, Chops 0 dB, Bass 0 dB, Drums 0 dB
+spin K4 -4
+wait 300
+said Drums -4 dB
+tap EDIT
+wait 300
+said NEXT SONG
+wait 6000
+said Song 2
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY PRESET
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said PAUSED
+where
+wait 300
+said paused
+speakdump

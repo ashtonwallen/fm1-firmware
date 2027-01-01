@@ -1,0 +1,45 @@
+# a first look and listen: it plays from power-on, with no touch; the pages; the help cards
+seed 11
+reboot
+wav first.wav
+wait 600
+expect playing 1
+expect track 1
+wait 8000
+shot intro.png
+wait 30000
+shot playing.png
+expect notes >60
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot band.png
+tap GLO
+wait 100
+expect view 2
+shot studio.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+tap HOME
+wait 100
+expect view 0
+# a help card: hold a button
+press REC
+wait 1200
+shot help.png
+release REC
+wait 100
+expect repeat 0
+press GLO
+wait 1200
+shot help-studio.png
+release GLO
+wait 30000
+shot later.png

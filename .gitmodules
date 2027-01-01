@@ -205,3 +205,6 @@
 [submodule "campfire-radio/base"]
 	path = campfire-radio/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "rocksteady-radio/base"]
+	path = rocksteady-radio/base
+	url = https://github.com/charlesvestal/fm1-base
