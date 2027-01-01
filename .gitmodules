@@ -199,3 +199,6 @@
 [submodule "stakeout-radio/base"]
 	path = stakeout-radio/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "double-agent-radio/base"]
+	path = double-agent-radio/base
+	url = https://github.com/charlesvestal/fm1-base

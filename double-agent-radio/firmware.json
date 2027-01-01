@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "doubleagent",
+  "name": "DOUBLE AGENT",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Original music in the style of 1960s spy films, with twangy guitar, cimbalom, vibraphone, alto flute, brass and bongos.",
+  "description": "DOUBLE AGENT RADIO makes the M-VAVE FM-1 play music in the style of 1960s spy film scores. A low twangy guitar, an alto flute, a vibraphone, a cimbalom, a harpsichord, a muted trumpet, strings and low brass take turns with sixteen written tunes: sneaking pieces, casino swing, slow cold themes, escapes, boleros and waltzes, three of them in 5/4. Upright bass, ride cymbal, brushes and bongos play behind them. Each tune starts with a player or two, builds until everyone is in, and ends with one player again. The screen is a film title sequence that cuts with the music. Thirteen presets.",
+  "tags": ["generative", "arranger", "chords"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/double-agent-radio",
+  "screenshot": "docs/img/screen-wide.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

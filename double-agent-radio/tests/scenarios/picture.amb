@@ -1,0 +1,73 @@
+# the picture: each of its shots, a cut with each phrase, the tune's name at the start, the keyhole closing at the end
+seed 5
+reboot
+wait 2000
+expect shot 0
+shot start.png
+wait 26000
+expect phrase >1
+expect shot >1
+shotis 0
+wait 700
+shot title.png
+shotis 1
+wait 700
+shot close.png
+shotis 2
+wait 700
+shot dots.png
+shotis 3
+wait 700
+shot stripes.png
+shotis 4
+wait 700
+shot beams.png
+shotis 5
+wait 700
+shot keyhole.png
+shotis 6
+wait 700
+shot blinds.png
+shotis 7
+wait 700
+shot slices.png
+shotis 8
+wait 700
+shot steps.png
+shotis 9
+wait 700
+shot tiles.png
+shotis 10
+wait 700
+shot bars.png
+expect shot 10
+# let go, it cuts to another with the next phrase
+shotis off
+wait 30000
+expect shot >1
+expect phrase >3
+# on to the last part, and the end: the keyhole closes
+tap ARP
+wait 3000
+tap ARP
+wait 3000
+tap ARP
+wait 3000
+tap ARP
+wait 3000
+tap ARP
+wait 3000
+tap ARP
+wait 3000
+expect section 6
+tap ARP
+wait 3000
+expect section 7
+expect shot 1
+shot closing.png
+wait 4000
+shot closed.png
+wait 6000
+expect track 2
+expect shot 0
+shot next.png
