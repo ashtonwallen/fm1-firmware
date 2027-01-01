@@ -1,0 +1,69 @@
+# a first look and listen: it plays from power-on, with no touch; the pages; the help cards; the hours
+wav first.wav
+wait 300
+expect playing 1
+expect style 0
+wait 8000
+shot intro.png
+wait 30000
+shot canyon.png
+expect notes >8
+expect vu >3
+wavstop
+expect peak_db_max -1
+expect peak_db_min -40
+tap ENV
+wait 100
+expect view 1
+shot stone.png
+tap GLO
+wait 100
+expect view 2
+shot setup.png
+tap FX
+wait 100
+expect view 3
+shot mix.png
+turn SELECT -5 100
+expect view 0
+tap HOME
+wait 100
+expect view 0
+# a help card: hold a button
+press REC
+wait 1200
+shot help.png
+release REC
+wait 100
+expect hold 0
+# the hours: the cool morning, the still midday, sand, a strong gust, the evening, the night and its owl
+hour 8
+wait 20000
+shot morning.png
+expect wind <45
+hour 12
+wait 20000
+shot midday.png
+sand
+wait 1500
+expect sands 1
+shot sand.png
+gust
+wait 5000
+shot gust.png
+expect peak_db_max -1
+hour 18
+wait 15000
+expect wind >45
+shot evening.png
+hour 23
+wait 75000
+expect wind <45
+expect owl 1
+shot night.png
+# hours later: nights have gone by, the key and the light have moved
+ff 400
+wait 2000
+expect minutes >400
+expect days >3
+expect chords >3

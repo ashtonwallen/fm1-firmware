@@ -1,0 +1,23 @@
+# SLOT CANYON's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "SLOTCANYON"            # the build's files: slotcanyon.fwsc, slotcanyon-X.Y.fwsc
+id_prefix = "FM-1_11"          # package identity: dev FM-1_1100, releases FM-1_11XXYYZZ
+usb_manufacturer = "SLOT CANYON"
+usb_product = "SLOT CANYON FM-1"  # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/canyon.c"]          # the engine, at -O2
+# the site
+tagline = "Wind through a desert canyon. Each bend in the walls is a hollow that sounds its own low note."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/slot-canyon"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "SLOT CANYON turns the M-VAVE FM-1 into a narrow desert canyon that the wind plays. Each bend in the walls is a hollow with its own low, flute-like note. Light air sounds only the bends near the mouth. A strong gust travels down the canyon and wakes the deeper ones in turn, so a chord fills out from the top down and empties again. A shaft of light crosses the walls, and where it falls picks the chord. The day runs from a cool morning to a windy evening, and the night is stars and one low note. A Mix page sets the canyon, the deep notes, the wind and the echo. Thirteen presets."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-slotcanyon.png"

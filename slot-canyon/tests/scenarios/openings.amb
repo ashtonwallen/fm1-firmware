@@ -1,0 +1,20 @@
+# each power-on opens its own way: another hour, another place on the walls
+seed 1
+reboot
+wait 6000
+expect notes >0
+expect playing 1
+wav open-1.wav
+wait 10000
+wavstop
+shot open-1.png
+seed 2
+reboot
+wait 9000
+expect notes >0
+expect playing 1
+shot open-2.png
+seed 0
+reboot
+wait 9000
+expect notes >0

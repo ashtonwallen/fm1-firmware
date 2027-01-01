@@ -1,0 +1,37 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards, the presets
+wait 300
+listen
+wait 300
+where
+wait 300
+said Canyon page: Wind 55, Gusts 50, Light 2 gusts, Day 90 min
+tap ENV
+wait 400
+said Stone page
+spin K1 -3
+wait 300
+said Breath 37
+tap FX
+wait 400
+said Mix page: Canyon 0 dB, Deep 0 dB, Wind -7 dB, Echo 0 dB
+tap EDIT
+wait 300
+said A GUST COMES
+tap REC
+wait 300
+said HOUR HELD
+turn PRESET 1
+wait 300
+said SLOT CANYON Cottonwood Leaf
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY PRESET
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said RESTING
+where
+wait 300
+said resting
+speakdump

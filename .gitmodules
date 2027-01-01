@@ -163,3 +163,6 @@
 [submodule "lute-book/base"]
 	path = lute-book/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "slot-canyon/base"]
+	path = slot-canyon/base
+	url = https://github.com/charlesvestal/fm1-base
