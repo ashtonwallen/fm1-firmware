@@ -1,0 +1,145 @@
+# every preset makes sound: PRESETS steps through all thirteen; each starts a new lap within seconds
+master 4096
+wait 300
+expect style 0
+peakreset
+wait 14000
+expect peak_db_min -40
+expect peak_db_max -1
+shot style00.png
+turn PRESET 1
+wait 12000
+expect style 1
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style01.png
+turn PRESET 1
+wait 12000
+expect style 2
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style02.png
+turn PRESET 1
+wait 12000
+expect style 3
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style03.png
+turn PRESET 1
+wait 12000
+expect style 4
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style04.png
+turn PRESET 1
+wait 12000
+expect style 5
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style05.png
+turn PRESET 1
+wait 12000
+expect style 6
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style06.png
+turn PRESET 1
+wait 12000
+expect style 7
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style07.png
+turn PRESET 1
+wait 12000
+expect style 8
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style08.png
+turn PRESET 1
+wait 12000
+expect style 9
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style09.png
+turn PRESET 1
+wait 12000
+expect style 10
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style10.png
+turn PRESET 1
+wait 12000
+expect style 11
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style11.png
+turn PRESET 1
+wait 12000
+expect style 12
+expect near >10
+peakreset
+wait 10000
+expect peak_db_min -40
+expect peak_db_max -1
+place 480
+wait 9000
+shot style12.png
+# and round again to the first
+turn PRESET 1
+wait 300
+expect style 0

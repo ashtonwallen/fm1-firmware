@@ -1,0 +1,23 @@
+# LONG ORBIT's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "LONGORBIT"             # the build's files: longorbit.fwsc, longorbit-X.Y.fwsc
+id_prefix = "FM-1_152"         # package identity: dev FM-1_15200, releases FM-1_152XXYYZZ (info "FM-1 152")
+usb_manufacturer = "LONG ORBIT"
+usb_product = "LONG ORBIT FM-1" # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/orbit.c"]           # the engine, at -O2
+# the site
+tagline = "Ambient music shaped by a comet's two-hour trip round its star."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/long-orbit"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "An ambient generator that follows a comet round its star. One lap takes two hours, or anything from 20 minutes to four hours. Far out there is a low hum and a single note now and then. On the way in the chords fill out and change faster, soft arpeggios grow like the comet's tail, and close to the star the lap's whole tune is heard and the key goes up. On the way out it thins again. Each lap has its own chords and tune, and the six planets it passes each have a short phrase. Thirteen presets."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-longorbit.png"

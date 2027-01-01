@@ -1,0 +1,22 @@
+# each power-on opens its own way: another seed, another lap, joined somewhere else along it, never in its emptiest part
+seed 1
+reboot
+wait 6000
+expect notes >0
+expect seedlo 1
+expect near >20
+wav open-1.wav
+wait 10000
+wavstop
+seed 2
+reboot
+wait 9000
+expect notes >0
+expect seedlo 2
+expect near >20
+expect playing 1
+seed 0
+reboot
+wait 9000
+expect notes >0
+expect near >20

@@ -1,0 +1,42 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards, each new lap and the winding
+wait 300
+listen
+wait 300
+where
+wait 300
+said Orbit page: Lap 2 h, Notes 50, Tone 45, Space 60
+tap ENV
+wait 400
+said Sound page
+spin K1 -3
+wait 300
+said Echo 37
+tap FX
+wait 400
+said Mix page
+spin K4 -3
+wait 300
+said Deep -3 dB
+tap EDIT
+wait 300
+said NEW LAP
+wait 8000
+said Lap 2
+turn ALGO 4
+wait 1500
+said min
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY PRESET
+release SAVE
+wait 300
+tap REC
+wait 300
+said HOLD
+tap PLAY
+wait 300
+said PAUSED
+where
+wait 300
+said paused
+speakdump
