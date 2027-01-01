@@ -1,0 +1,43 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards and each new note
+wait 300
+listen
+wait 300
+where
+wait 300
+said Note page: Pace 50, Tunes 50, Tone 50, Breath 50
+where
+wait 300
+said The note is
+tap ENV
+wait 400
+said Sound page
+spin K1 -3
+wait 300
+said Beats 37
+tap FX
+wait 400
+said Mix page
+spin K4 -3
+wait 300
+said Room -3 dB
+tap EDIT
+wait 300
+said NEXT NOTE
+wait 3000
+where
+wait 300
+said Moving to
+wait 50000
+said The note is
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY PRESET
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said PAUSED
+where
+wait 300
+said paused
+speakdump

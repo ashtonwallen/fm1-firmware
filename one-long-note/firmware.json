@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "onelongnote",
+  "name": "ONE LONG NOTE",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "One deep note that never stops, with slow tunes made of its own overtones.",
+  "description": "One Long Note plays a single deep note that never stops. Everything else you hear is made of that note's own overtones, so nothing clashes. They fade in and out over it, first one at a time, then in pairs, then as slow tunes like the ones overtone singers sing. About every fifteen minutes the deep note moves to a related one, while an overtone they share keeps sounding. The screen shows a string of light that moves the way the sound does. There are 13 presets, and a mix page with Ground, Overtones, Shimmer and Room.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/one-long-note",
+  "screenshot": "docs/img/screen-onelongnote.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

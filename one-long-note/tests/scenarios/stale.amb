@@ -1,0 +1,30 @@
+# another firmware's save (AMB-1 Drift's project, NIGHT FLIGHT's), or this one's of an unknown format: the defaults,
+# playing
+storeamb
+reboot
+wait 500
+expect style 0
+expect par0 50
+expect par2 50
+expect par11 0
+expect par14 0
+expect leds 1
+expect oct 1
+expect ground 1
+expect playing 1
+wait 12000
+expect notes >0
+expect vu >5
+storeflight
+reboot
+wait 500
+expect style 0
+expect par0 50
+expect ground 1
+expect playing 1
+storejunk
+reboot
+wait 500
+expect style 0
+expect ground 1
+expect playing 1
