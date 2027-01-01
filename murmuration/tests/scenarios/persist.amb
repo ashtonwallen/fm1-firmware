@@ -1,0 +1,54 @@
+# state survives a power-off: the preset and its knobs, the mix, the lights, the keys' octave
+master 4096
+wait 500
+turn PRESET 2
+wait 300
+expect style 2
+spin K1 -8
+spin K4 -20
+tap OCT+
+tap GLO
+spin K4 1
+tap FX
+spin K2 -6
+spin K4 -30
+wait 300
+expect par0 28
+expect par3 20
+expect leds 2
+expect par12 -6
+expect par14 -30
+tap SAVE
+wait 300
+expect dirty 0
+reboot
+wait 500
+expect style 2
+expect par0 28
+expect par3 20
+expect oct 3
+expect leds 2
+expect par12 -6
+expect par14 -30
+expect playing 1
+expect slot0p0 50
+expect starts 2
+# the mix is global: another preset keeps it
+turn PRESET -2
+wait 300
+expect style 0
+expect par12 -6
+expect par0 50
+# by itself: a change saves once the knobs rest, at a quiet moment (the flock going down, or down), at most every 5 minutes
+tap HOME
+spin K1 3
+tap GLO
+spin K2 -5
+wait 1000000
+expect dirty 0
+expect store_writes >1
+reboot
+wait 500
+expect style 0
+expect par0 53
+expect par9 0

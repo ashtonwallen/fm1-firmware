@@ -1,0 +1,23 @@
+# MURMURATION's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "MURMURATION"           # the build's files: murmuration.fwsc, murmuration-X.Y.fwsc
+id_prefix = "FM-1_13"          # package identity: dev FM-1_1300, releases FM-1_13XXYYZZ (info "FM-1 130")
+usb_manufacturer = "MURMURATION"
+usb_product = "MURMURATION FM-1"  # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/flock.c"]          # the engine, at -O2
+# the site
+tagline = "Ambient chords that open and close with the shape of a flock of starlings."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/murmuration"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "An ambient generator played by a flock of starlings. Ten soft voices follow the birds. When the flock pulls together the voices meet on one note, and as it stretches they spread into a wide chord. The harmony changes each time the flock turns. A soft bass plays underneath, a few glassy notes mark the birds at the edge, and the wings are a faint rush of noise. At the end of an evening the flock lands in the reeds, and it rises again in a new key. Thirteen presets."
+tags = ["generative", "ambient"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-murmuration.png"

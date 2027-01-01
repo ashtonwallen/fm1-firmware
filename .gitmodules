@@ -166,3 +166,6 @@
 [submodule "slot-canyon/base"]
 	path = slot-canyon/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "murmuration/base"]
+	path = murmuration/base
+	url = https://github.com/charlesvestal/fm1-base

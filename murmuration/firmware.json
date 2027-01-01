@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "murmuration",
+  "name": "MURMURATION",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Ambient chords that open and close with the shape of a flock of starlings.",
+  "description": "An ambient generator played by a flock of starlings. Ten soft voices follow the birds. When the flock pulls together the voices meet on one note, and as it stretches they spread into a wide chord. The harmony changes each time the flock turns. A soft bass plays underneath, a few glassy notes mark the birds at the edge, and the wings are a faint rush of noise. At the end of an evening the flock lands in the reeds, and it rises again in a new key. Thirteen presets.",
+  "tags": ["generative", "ambient"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/murmuration",
+  "screenshot": "docs/img/screen-murmuration.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

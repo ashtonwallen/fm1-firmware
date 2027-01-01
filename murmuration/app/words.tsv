@@ -1,0 +1,29 @@
+# MURMURATION's words for the screen reader (fm1-reader): the screen's text <TAB> what to say. "#" a number, "*" a
+# word left out. tools/gen_words.py makes web/words/<id>.json and the link the FM-1 sends. Change a line and a
+# new file is made: keep the old ones (devices in the wild point at them).
+# url: https://raw.githubusercontent.com/ashtonwallen/fm1-firmware/main/murmuration/app/web/words/
+# "A" is the note: not the article (the reader says a capital A before a word as "a")
+A	A
+Eb	E flat
+Ab	A flat
+Bb	B flat
+Db	D flat
+Gb	G flat
+C#	C sharp
+F#	F sharp
+D#	D sharp
+G#	G sharp
+A#	A sharp
+maj9	major 9
+maj9#11	major 9 sharp 11
+add9	add 9
+m7	minor 7
+m9	minor 9
+m11	minor 11
+6/9	6 9
+9sus	9 sus
+5 S	5 seconds
++6 DB	plus 6 decibels
+NOT SAVED FLASH ERROR	not saved: flash error
+KEYS OCTAVE LOWEST	not changed: the keys are at their lowest octave
+KEYS OCTAVE HIGHEST	not changed: the keys are at their highest octave

@@ -1,0 +1,20 @@
+# each power-on opens its own way: another seed, another evening, joined somewhere else in it
+master 4096
+seed 1
+reboot
+wait 6000
+expect vu >5
+expect seedlo 1
+wav open-1.wav
+wait 10000
+wavstop
+seed 2
+reboot
+wait 9000
+expect vu >5
+expect seedlo 2
+expect playing 1
+seed 0
+reboot
+wait 9000
+expect vu >5

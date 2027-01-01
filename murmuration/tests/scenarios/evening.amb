@@ -1,0 +1,23 @@
+# a whole evening at the shortest length: the flock flies, the light goes, it lands and rests; then the next one
+wait 500
+tap GLO
+spin K2 -5
+wait 200
+expect par9 0
+tap HOME
+tap EDIT
+wait 20000
+expect track 2
+expect tracklen <480000
+expect phase 1
+expect up >90
+shot flying.png
+wait 150000
+expect full 1
+shot later.png
+wait 120000
+shot last.png
+wait 210000
+expect track 3
+expect up >90
+shot next.png
