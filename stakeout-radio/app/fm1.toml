@@ -1,0 +1,23 @@
+# STAKEOUT RADIO's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "STAKEOUT"              # the build's files: stakeout.fwsc, stakeout-X.Y.fwsc
+id_prefix = "FM-1_156"         # package identity: dev FM-1_15600, releases FM-1_156XXYYZZ
+usb_manufacturer = "STAKEOUT"
+usb_product = "STAKEOUT FM-1"    # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/stake.c"]            # the engine, at -O2
+# the site
+tagline = "Original music in the style of 1970s cop shows, with wah-wah guitar, clavinet, electric bass, flute, strings and brass."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/stakeout-radio"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "STAKEOUT RADIO makes the M-VAVE FM-1 play funk in the style of 1970s cop shows and crime films. Wah-wah guitar, clavinet, electric bass, drums and congas hold the groove, and a flute, an electric piano, a guitar, strings and brass take turns with the tune. There are fourteen written tunes: slow grooves, struts, chases, love themes and quiet waiting music. The screen shows a city street at night through a car's windscreen, with windows, traffic lights and headlights that move with the music. Thirteen presets."
+tags = ["generative", "arranger", "chords"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-wide.png"

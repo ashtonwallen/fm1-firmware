@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "stakeout",
+  "name": "STAKEOUT",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Original music in the style of 1970s cop shows, with wah-wah guitar, clavinet, electric bass, flute, strings and brass.",
+  "description": "STAKEOUT RADIO makes the M-VAVE FM-1 play funk in the style of 1970s cop shows and crime films. Wah-wah guitar, clavinet, electric bass, drums and congas hold the groove, and a flute, an electric piano, a guitar, strings and brass take turns with the tune. There are fourteen written tunes: slow grooves, struts, chases, love themes and quiet waiting music. The screen shows a city street at night through a car's windscreen, with windows, traffic lights and headlights that move with the music. Thirteen presets.",
+  "tags": ["generative", "arranger", "chords"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/stakeout-radio",
+  "screenshot": "docs/img/screen-wide.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

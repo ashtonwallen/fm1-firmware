@@ -196,3 +196,6 @@
 [submodule "slow-jam-radio/base"]
 	path = slow-jam-radio/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "stakeout-radio/base"]
+	path = stakeout-radio/base
+	url = https://github.com/charlesvestal/fm1-base

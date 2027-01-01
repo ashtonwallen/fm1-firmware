@@ -1,0 +1,51 @@
+# the mix page: each part from off to +6 dB, the same for every preset, kept through a power-off
+master 4096
+seed 5
+reboot
+wait 60000
+expect par11 0
+expect par12 0
+expect par13 0
+expect par14 0
+tap FX
+wait 100
+expect view 3
+spin K1 -40
+spin K2 -40
+spin K3 -40
+spin K4 -40
+wait 300
+expect par11 -30
+expect par14 -30
+wait 9000
+shot off.png
+# all four off: nothing is left, not even in the echo and the room
+peakreset
+wait 2000
+expect peak_db_max -70
+spin K4 60
+wait 2000
+expect par14 6
+peakreset
+wait 2000
+expect peak_db_min -30
+spin K1 60
+spin K2 60
+spin K3 60
+wait 300
+expect par11 6
+peakreset
+wait 120000
+expect peak_db_max -1
+spin K1 -9
+turn PRESET 1
+wait 300
+expect style 1
+expect par11 -3
+expect par14 6
+tap SAVE
+wait 300
+reboot
+wait 500
+expect par11 -3
+expect par14 6
