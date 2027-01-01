@@ -21,8 +21,14 @@ Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a sc
 | [Organ Trio](organ-trio) | Soul jazz with Hammond organ, guitar, drums, and a rotating speaker. |
 | [Jazz Trio](jazz-trio) | Piano, walking bass, brushed drums, and bebop lines. |
 | [Bossa Lounge](bossa-lounge) | Bossa nova with nylon guitar, upright bass, brushes, and flute or vibes. |
+| [Space-Age Lounge](space-age-lounge) | Late 1950s exotica with vibes, theremin, strings, and bongos. |
+| [High Noon Radio](high-noon-radio) | Themes in the style of 1960s Italian westerns, with whistling, trumpet, and twangy guitar. |
+| [Highlife Veranda](highlife-veranda) | Ghanaian palm-wine and dance-band highlife with three guitars that fit together. |
 | [City Pop](city-pop) | Japanese city pop in the style of the 1980s. |
+| [Slow Fuzz](slow-fuzz) | Shoegaze and dream pop with a wall of fuzz guitar and a wordless voice. |
+| [Long Straight Road](long-straight-road) | Long pieces with a steady beat in the style of 1970s German bands. |
 | [Lofi Radio](lofi-radio) | Lo-fi hip-hop with worn keys and swung drums. |
+| [Warm Circuits](warm-circuits) | Simple tunes on slightly detuned synths, in the style of 1990s bedroom electronica. |
 | [Dub Desk](dub-desk) | Roots dub with delay and mix moves that change as it plays. |
 | [Deep House Decks](deep-house) | A two-deck deep house set with long transitions. |
 | [Night Drive](night-drive) | Synthwave with a road scrolling across the screen. |
@@ -42,6 +48,7 @@ Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a sc
 | [Wind Organ](wind-organ) | Waves push chords through pipes set in stone steps by the sea. |
 | [Weathervane](weathervane) | Guy-wires hum at a coastal weather station, and the wind direction picks the chord. |
 | [Wheat Field](wheat-field) | Gusts cross a field of wheat and sweep chords from one side to the other. |
+| [Slot Canyon](slot-canyon) | Wind sounds low notes in the bends of a desert canyon, and the sunlight picks the chord. |
 | [Fog Harbour](fog-harbour) | Bell buoys and foghorns play in tune as the fog thickens and clears. |
 | [Tin Roof](tin-roof) | Summer storms pass over a cabin porch and ring its wind chimes. |
 | [Bamboo Rain](bamboo-rain) | Rain in a Japanese garden with a bamboo spout, a temple bell, and koto. |
@@ -67,6 +74,9 @@ Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a sc
 - [Aqua Glass](aqua-glass) plays glassy bells and soft pads in the style of early-2000s digital calm.
 - [Pop Ambient](pop-ambient) blurs short string and horn loops over a distant kick.
 - [Night Flight](night-flight) plays small phrases for the lights that pass under a plane window.
+- [Murmuration](murmuration) plays chords that gather and spread with a flock of starlings.
+- [Long Orbit](long-orbit) follows a comet around its star over two hours.
+- [One Long Note](one-long-note) holds a deep note and plays slow tunes with its overtones.
 - [Loop Guitar](loop-guitar) layers guitar phrases on tape loops.
 - [AMB-1 Drift](amb1-drift) moves between 24 AMB-1 pieces with a new set of sounds.
 - [Shortwave](shortwave) scans a dial of ambient stations.
