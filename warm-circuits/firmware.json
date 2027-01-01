@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "warmcircuits",
+  "name": "WARM CIRCUITS",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "1990s bedroom electronica. Simple synth tunes, slow string pads, round bass and small drums.",
+  "description": "WARM CIRCUITS turns the M-VAVE FM-1 into a 1990s bedroom studio that plays short electronic pieces one after another. Two small synths share a simple tune and a second line, over a string machine, a round bass and a soft drum machine. Each of the 26 tunes is written out with chords, an answering part and an ending, and a piece picks its tune, key, sounds, beat and order of sections. The synths drift a few cents, as old ones do. Some pieces have no drums. On screen, the machines sit on a desk at night and light up as they play. The Mix page sets melody, pads, bass and drums. Thirteen presets.",
+  "tags": ["generative", "arranger", "chords"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/warm-circuits",
+  "screenshot": "docs/img/screen-desk.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

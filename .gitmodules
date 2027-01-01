@@ -169,3 +169,6 @@
 [submodule "murmuration/base"]
 	path = murmuration/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "warm-circuits/base"]
+	path = warm-circuits/base
+	url = https://github.com/charlesvestal/fm1-base

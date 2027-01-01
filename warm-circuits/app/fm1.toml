@@ -1,0 +1,23 @@
+# WARM CIRCUITS's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "WARMCIRCUITS"          # the build's files: warmcircuits.fwsc, warmcircuits-X.Y.fwsc
+id_prefix = "FM-1_12"          # package identity: dev FM-1_1200, releases FM-1_12XXYYZZ (info "FM-1 120")
+usb_manufacturer = "WARM CIRCUITS"
+usb_product = "WARM CIRCUITS FM-1"  # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/warm.c"]            # the engine, at -O2
+# the site
+tagline = "1990s bedroom electronica. Simple synth tunes, slow string pads, round bass and small drums."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/warm-circuits"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "WARM CIRCUITS turns the M-VAVE FM-1 into a 1990s bedroom studio that plays short electronic pieces one after another. Two small synths share a simple tune and a second line, over a string machine, a round bass and a soft drum machine. Each of the 26 tunes is written out with chords, an answering part and an ending, and a piece picks its tune, key, sounds, beat and order of sections. The synths drift a few cents, as old ones do. Some pieces have no drums. On screen, the machines sit on a desk at night and light up as they play. The Mix page sets melody, pads, bass and drums. Thirteen presets."
+tags = ["generative", "arranger", "chords"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-desk.png"
