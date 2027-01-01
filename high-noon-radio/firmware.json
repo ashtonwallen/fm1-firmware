@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "highnoon",
+  "name": "HIGH NOON",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Original music in the style of 1960s Italian westerns, with twangy guitar, whistling, trumpet, choir and bells.",
+  "description": "HIGH NOON RADIO makes the M-VAVE FM-1 play music in the style of 1960s Italian western scores. A low twangy guitar, a whistler, a trumpet, a harmonica, a choir, strings, a strummed nylon-string guitar, bells and a galloping snare drum play twenty written tunes: rides, marches, standoffs, laments, waltzes and trots. Each one starts with a player or two, builds until everyone is in, and ends with one player again. The screen shows a desert with a telegraph line, and the sun sets as the tune ends. Thirteen presets.",
+  "tags": ["generative", "arranger", "chords"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/high-noon-radio",
+  "screenshot": "docs/img/screen-wide.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

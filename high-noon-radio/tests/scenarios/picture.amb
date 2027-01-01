@@ -1,0 +1,50 @@
+# the picture: its seven framings, a cut with each phrase, the sun going down by the end
+seed 5
+reboot
+wait 20000
+expect phrase >1
+shotis 0
+wait 200
+shot wide.png
+shotis 1
+wait 200
+shot sun.png
+shotis 2
+wait 200
+shot mesa.png
+shotis 3
+wait 200
+shot road.png
+shotis 4
+wait 200
+shot canyon.png
+shotis 5
+wait 200
+shot wires.png
+shotis 6
+wait 200
+shot bell.png
+expect shot 6
+# let go, it cuts to another with the next phrase
+shotis off
+wait 30000
+expect shot <6
+expect phrase >4
+# on to the last part: the wide one again, the sun low
+tap ARP
+wait 3000
+tap ARP
+wait 3000
+tap ARP
+wait 3000
+tap ARP
+wait 3000
+tap ARP
+wait 3000
+tap ARP
+wait 3000
+tap ARP
+wait 3000
+expect section 6
+expect shot 0
+shot later.png

@@ -1,0 +1,23 @@
+# HIGH NOON RADIO's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "HIGHNOON"              # the build's files: highnoon.fwsc, highnoon-X.Y.fwsc
+id_prefix = "FM-1_155"         # package identity: dev FM-1_15500, releases FM-1_155XXYYZZ
+usb_manufacturer = "HIGH NOON"
+usb_product = "HIGH NOON FM-1"   # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/noon.c"]            # the engine, at -O2
+# the site
+tagline = "Original music in the style of 1960s Italian westerns, with twangy guitar, whistling, trumpet, choir and bells."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/high-noon-radio"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "HIGH NOON RADIO makes the M-VAVE FM-1 play music in the style of 1960s Italian western scores. A low twangy guitar, a whistler, a trumpet, a harmonica, a choir, strings, a strummed nylon-string guitar, bells and a galloping snare drum play twenty written tunes: rides, marches, standoffs, laments, waltzes and trots. Each one starts with a player or two, builds until everyone is in, and ends with one player again. The screen shows a desert with a telegraph line, and the sun sets as the tune ends. Thirteen presets."
+tags = ["generative", "arranger", "chords"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-wide.png"

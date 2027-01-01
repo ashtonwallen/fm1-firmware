@@ -190,3 +190,6 @@
 [submodule "space-age-lounge/base"]
 	path = space-age-lounge/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "high-noon-radio/base"]
+	path = high-noon-radio/base
+	url = https://github.com/charlesvestal/fm1-base

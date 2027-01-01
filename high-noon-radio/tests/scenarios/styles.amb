@@ -1,0 +1,121 @@
+# every preset makes sound: PRESETS steps through all thirteen; each starts a new tune within seconds
+master 4096
+wait 300
+wait 20000
+expect style 0
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 01-borrowed-horse.png
+turn PRESET 1
+wait 20000
+expect style 1
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 02-squint.png
+turn PRESET 1
+wait 20000
+expect style 2
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 03-widows-lace.png
+turn PRESET 1
+wait 20000
+expect style 3
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 04-nobodys-mule.png
+turn PRESET 1
+wait 20000
+expect style 4
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 05-sunday-boots.png
+turn PRESET 1
+wait 20000
+expect style 5
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 06-tin-bugle.png
+turn PRESET 1
+wait 20000
+expect style 6
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 07-telegraph-hum.png
+turn PRESET 1
+wait 20000
+expect style 7
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 08-goat-at-vespers.png
+turn PRESET 1
+wait 20000
+expect style 8
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 09-poncho-weather.png
+turn PRESET 1
+wait 20000
+expect style 9
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 10-dynamite-picnic.png
+turn PRESET 1
+wait 20000
+expect style 10
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 11-boxcar-sermon.png
+turn PRESET 1
+wait 20000
+expect style 11
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 12-buzzard-manners.png
+turn PRESET 1
+wait 20000
+expect style 12
+peakreset
+wait 25000
+expect peak_db_min -40
+expect peak_db_max -1
+shot 13-long-credits.png
+# and round again to the first; each preset keeps its own settings
+turn PRESET 1
+wait 3000
+expect style 0
+turn K1 -5
+wait 200
+expect par0 95
+turn PRESET 1
+wait 3000
+expect style 1
+expect par0 100
+turn PRESET -1
+wait 3000
+expect style 0
+expect par0 95
