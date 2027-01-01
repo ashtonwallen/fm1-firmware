@@ -1,0 +1,33 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards and each new piece
+wait 1000
+listen
+wait 300
+where
+wait 300
+said Play page: Tempo 100%, Sparkle 60, Stereo 70, Room 50
+tap ENV
+wait 400
+said Sound page
+spin K1 -3
+wait 300
+said Mallets 37
+tap FX
+wait 400
+said Mix page: Lead 0 dB, Strings 0 dB, Rhythm 0 dB, Percussion 0 dB
+tap EDIT
+wait 300
+said NEXT PIECE
+wait 6000
+said Piece 2
+press SAVE
+wait 1200
+said SAVE button. SAVES EVERY PRESET
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said PAUSED
+where
+wait 300
+said paused
+speakdump

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "spaceage",
+  "name": "SPACE-AGE LOUNGE",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Late 1950s exotica and hi-fi pop. Vibes, marimba, muted strings, a small choir, bongos and bass.",
+  "description": "SPACE-AGE LOUNGE turns the M-VAVE FM-1 into a late 1950s studio band that plays short instrumentals one after another. Vibes, marimba, celesta, xylophone or a theremin has the tune, and another instrument answers from the other side. Strings, a wordless choir and a harp fill in behind, over bass, piano or guitar, bongos and congas. Each of the 24 tunes is written out with an intro, a middle and an ending, and is arranged again in a new key each time it comes round. The screen is the front of a hi-fi test record. The Mix page sets lead, strings, rhythm and percussion. Thirteen presets.",
+  "tags": ["generative", "arranger", "chords"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/space-age-lounge",
+  "screenshot": "docs/img/screen-sleeve.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

@@ -1,0 +1,28 @@
+# each power-on opens its own way: another seed, another piece, and something to hear within a few seconds
+seed 1
+reboot
+master 4096
+peakreset
+wait 4000
+expect peak_db_min -40
+expect seedlo 1
+wav open-1.wav
+wait 20000
+wavstop
+expect notes >0
+seed 2
+reboot
+peakreset
+wait 4000
+expect peak_db_min -40
+expect seedlo 2
+expect playing 1
+wait 20000
+expect notes >0
+seed 0
+reboot
+peakreset
+wait 4000
+expect peak_db_min -40
+wait 20000
+expect notes >0

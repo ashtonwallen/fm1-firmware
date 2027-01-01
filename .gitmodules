@@ -187,3 +187,6 @@
 [submodule "long-orbit/base"]
 	path = long-orbit/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "space-age-lounge/base"]
+	path = space-age-lounge/base
+	url = https://github.com/charlesvestal/fm1-base
