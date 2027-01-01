@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "slowjam",
+  "name": "SLOW JAM RADIO",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Slow 1990s-style R&B that plays itself: electric piano, deep bass, finger snaps and a lead that sings.",
+  "description": "SLOW JAM RADIO makes the M-VAVE FM-1 play slow 1990s-style R&B, one original song after another. Electric piano, a deep bass that slides, finger snaps, a soft pad and a clean guitar play under a gliding lead that sings the tune. Each of the 15 songs is written out with a verse, a build, a chorus, a bridge and an ending, and some last choruses go up a key. It starts somewhere new each time it is switched on. On screen, a hi-fi plays in a dark room and a lamp comes up as the song fills out. The Mix page sets lead, keys, bass and drums. Thirteen presets.",
+  "tags": ["generative", "arranger", "chords"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/slow-jam-radio",
+  "screenshot": "docs/img/screen-hifi.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

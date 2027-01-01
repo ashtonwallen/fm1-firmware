@@ -1,0 +1,23 @@
+# SLOW JAM RADIO's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "SLOWJAM"               # the build's files: slowjam.fwsc, slowjam-X.Y.fwsc
+id_prefix = "FM-1_158"         # package identity: dev FM-1_15800, releases FM-1_158XXYYZZ (info "FM-1 158")
+usb_manufacturer = "SLOW JAM RADIO"
+usb_product = "SLOW JAM FM-1"  # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/jam.c"]            # the engine, at -O2
+# the site
+tagline = "Slow 1990s-style R&B that plays itself: electric piano, deep bass, finger snaps and a lead that sings."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/slow-jam-radio"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "SLOW JAM RADIO makes the M-VAVE FM-1 play slow 1990s-style R&B, one original song after another. Electric piano, a deep bass that slides, finger snaps, a soft pad and a clean guitar play under a gliding lead that sings the tune. Each of the 15 songs is written out with a verse, a build, a chorus, a bridge and an ending, and some last choruses go up a key. It starts somewhere new each time it is switched on. On screen, a hi-fi plays in a dark room and a lamp comes up as the song fills out. The Mix page sets lead, keys, bass and drums. Thirteen presets."
+tags = ["generative", "arranger", "chords"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-hifi.png"
