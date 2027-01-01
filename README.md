@@ -23,8 +23,13 @@ Custom firmware for the M-VAVE FM-1 pocket synth. Pick a music generator or a sc
 | [Bossa Lounge](bossa-lounge) | Bossa nova with nylon guitar, upright bass, brushes, and flute or vibes. |
 | [Space-Age Lounge](space-age-lounge) | Late 1950s exotica with vibes, theremin, strings, and bongos. |
 | [High Noon Radio](high-noon-radio) | Themes in the style of 1960s Italian westerns, with whistling, trumpet, and twangy guitar. |
+| [Double Agent Radio](double-agent-radio) | Tunes in the style of 1960s spy films, with low twangy guitar, cimbalom, vibraphone, and brass. |
+| [Stakeout Radio](stakeout-radio) | Funk in the style of 1970s cop shows, with wah guitar, clavinet, flute, and strings. |
 | [Highlife Veranda](highlife-veranda) | Ghanaian palm-wine and dance-band highlife with three guitars that fit together. |
+| [Campfire Radio](campfire-radio) | Saharan desert blues with three guitars, calabash, and handclaps. |
+| [Rocksteady Radio](rocksteady-radio) | Late 1960s Jamaican rocksteady with a melodic bass, organ, sax, and trombone. |
 | [City Pop](city-pop) | Japanese city pop in the style of the 1980s. |
+| [Slow Jam Radio](slow-jam-radio) | Slow R&B in the style of the 1990s, with a gliding lead, electric piano, and drum machine. |
 | [Slow Fuzz](slow-fuzz) | Shoegaze and dream pop with a wall of fuzz guitar and a wordless voice. |
 | [Long Straight Road](long-straight-road) | Long pieces with a steady beat in the style of 1970s German bands. |
 | [Lofi Radio](lofi-radio) | Lo-fi hip-hop with worn keys and swung drums. |
