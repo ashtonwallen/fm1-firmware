@@ -181,3 +181,6 @@
 [submodule "long-straight-road/base"]
 	path = long-straight-road/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "slow-fuzz/base"]
+	path = slow-fuzz/base
+	url = https://github.com/charlesvestal/fm1-base

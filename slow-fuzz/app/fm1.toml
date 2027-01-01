@@ -1,0 +1,23 @@
+# SLOW FUZZ's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "SLOWFUZZ"              # the build's files: slowfuzz.fwsc, slowfuzz-X.Y.fwsc
+id_prefix = "FM-1_154"         # package identity: dev FM-1_15400, releases FM-1_154XXYYZZ
+usb_manufacturer = "SLOW FUZZ"
+usb_product = "SLOW FUZZ FM-1"   # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/fuzz.c"]            # the engine, at -O2
+# the site
+tagline = "Shoegaze and dream pop: slow songs under a soft wall of guitars."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/slow-fuzz"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "SLOW FUZZ plays original shoegaze and dream pop. Two strummed guitars make a wide wall of soft fuzz that bends with the tremolo arm. Under it are slow drums, a picked bass with tunes of its own, a clean chorused guitar and a breathy voice without words. Songs have quiet verses, loud choruses and a long instrumental ending. A song lasts about five minutes, or 3 to 10 with the Length knob. Thirteen presets, from hushed to very loud."
+tags = ["generative", "arranger", "sequencer"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-wall.png"

@@ -1,0 +1,20 @@
+# each power-on starts on another song
+seed 1
+reboot
+wait 6000
+expect vu >2
+expect seedlo 1
+wav open-1.wav
+wait 10000
+wavstop
+seed 2
+reboot
+wait 6000
+expect vu >2
+expect seedlo 2
+expect playing 1
+seed 0
+reboot
+wait 6000
+expect vu >2
+expect playing 1

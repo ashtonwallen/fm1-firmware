@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "slowfuzz",
+  "name": "SLOW FUZZ",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Shoegaze and dream pop: slow songs under a soft wall of guitars.",
+  "description": "SLOW FUZZ plays original shoegaze and dream pop. Two strummed guitars make a wide wall of soft fuzz that bends with the tremolo arm. Under it are slow drums, a picked bass with tunes of its own, a clean chorused guitar and a breathy voice without words. Songs have quiet verses, loud choruses and a long instrumental ending. A song lasts about five minutes, or 3 to 10 with the Length knob. Thirteen presets, from hushed to very loud.",
+  "tags": ["generative", "arranger", "sequencer"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/slow-fuzz",
+  "screenshot": "docs/img/screen-wall.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
