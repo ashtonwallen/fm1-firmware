@@ -1,0 +1,23 @@
+# HIGHLIFE VERANDA's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "HIGHLIFE"              # the build's files: highlife.fwsc, highlife-X.Y.fwsc
+id_prefix = "FM-1_151"         # package identity: dev FM-1_15100, releases FM-1_151XXYYZZ
+usb_manufacturer = "HIGHLIFE VERANDA"
+usb_product = "HIGHLIFE FM-1"  # keeps "FM-1": M-Flasher finds the unit by it
+ble = false                    # never uses the radio
+usb_audio_in = true            # the music recordable over USB (at MASTER's level)
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/highlife.c"]          # the engine, at -O2
+# the site
+tagline = "Plays Ghanaian palm-wine and dance-band highlife by itself."
+repo = "https://github.com/ashtonwallen/fm1-firmware/tree/main/highlife-veranda"
+licence = "MPL-2.0"
+credits = "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+author = "ashtonwallen (built on AMB-1 by Charles Vestal)"
+description = "HIGHLIFE VERANDA makes the M-VAVE FM-1 play Ghanaian palm-wine and dance-band highlife by itself. It has 24 original tunes for picked, lead and muted guitars, bass, bell or claves, shaker and congas, with horns and organ in the dance-band presets. The guitars, bass and percussion fill each other's gaps, and the screen weaves every note into a strip of cloth. Fourteen presets, and a level for each part."
+tags = ["generative"]
+install = "https://github.com/ashtonwallen/fm1-firmware/releases"
+screenshot = "docs/img/screen-cloth.png"

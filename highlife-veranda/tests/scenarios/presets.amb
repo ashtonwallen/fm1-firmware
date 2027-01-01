@@ -1,0 +1,130 @@
+# every preset makes sound: PRESETS steps through all fourteen; each starts a new piece within seconds
+master 4096
+wait 300
+expect style 0
+wait 24000
+expect style 0
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot six-yards.png
+turn PRESET 1
+wait 24000
+expect style 1
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot bottle-and-nail.png
+turn PRESET 1
+wait 24000
+expect style 2
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot starched-collar.png
+turn PRESET 1
+wait 24000
+expect style 3
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot tuesday-no-nets.png
+turn PRESET 1
+wait 24000
+expect style 4
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot groundnut-paper.png
+turn PRESET 1
+wait 24000
+expect style 5
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot brass-weights.png
+turn PRESET 1
+wait 24000
+expect style 6
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot kola-change.png
+turn PRESET 1
+wait 24000
+expect style 7
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot double-breasted.png
+turn PRESET 1
+wait 24000
+expect style 8
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot wawa-bench.png
+turn PRESET 1
+wait 24000
+expect style 9
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot lorry-slogan.png
+turn PRESET 1
+wait 24000
+expect style 10
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot yellow-gallon.png
+turn PRESET 1
+wait 24000
+expect style 11
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot radiogram-legs.png
+turn PRESET 1
+wait 24000
+expect style 12
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot cocoa-receipt.png
+turn PRESET 1
+wait 24000
+expect style 13
+peakreset
+wait 8000
+expect peak_db_min -40
+expect peak_db_max -1
+shot white-kerchief.png
+# and round again to the first; each preset keeps its own settings
+turn PRESET 1
+wait 3000
+expect style 0
+turn K1 -5
+wait 200
+expect par0 107
+turn PRESET 1
+wait 3000
+expect style 1
+expect par0 104
+turn PRESET -1
+wait 3000
+expect style 0
+expect par0 107

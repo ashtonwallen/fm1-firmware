@@ -1,0 +1,48 @@
+# state survives a power-off: the preset and its knobs, the mix, the lights and the keys' octave; the count of starts
+# goes up, so each one opens differently
+master 4096
+wait 500
+turn PRESET 2
+wait 300
+expect style 2
+spin K1 -12
+spin K4 20
+tap OCT+
+tap GLO
+spin K4 1
+tap FX
+spin K4 -6
+spin K1 3
+wait 300
+expect par0 98
+expect par3 40
+expect leds 2
+expect par14 24
+expect par11 33
+tap SAVE
+wait 300
+expect dirty 0
+expect starts 1
+reboot
+wait 500
+expect style 2
+expect par0 98
+expect par3 40
+expect par14 24
+expect par11 33
+expect oct 3
+expect leds 2
+expect playing 1
+expect slot0p0 112
+expect starts 2
+# by itself: a change saves once the knobs rest, at a quiet moment (between pieces), at most every 5 minutes
+tap HOME
+spin K1 3
+wait 700000
+expect dirty 0
+expect store_writes >1
+reboot
+wait 500
+expect style 2
+expect par0 101
+expect starts 3

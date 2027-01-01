@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "highlife",
+  "name": "HIGHLIFE VERANDA",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Plays Ghanaian palm-wine and dance-band highlife by itself.",
+  "description": "HIGHLIFE VERANDA makes the M-VAVE FM-1 play Ghanaian palm-wine and dance-band highlife by itself. It has 24 original tunes for picked, lead and muted guitars, bass, bell or claves, shaker and congas, with horns and organ in the dance-band presets. The guitars, bass and percussion fill each other's gaps, and the screen weaves every note into a strip of cloth. Fourteen presets, and a level for each part.",
+  "tags": ["generative"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/highlife-veranda",
+  "screenshot": "docs/img/screen-cloth.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

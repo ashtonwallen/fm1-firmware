@@ -1,0 +1,19 @@
+# each power-on opens its own way: another seed, so another tune, key and groove
+seed 1
+reboot
+wait 6000
+expect notes >0
+expect seedlo 1
+wav open-1.wav
+wait 10000
+wavstop
+seed 2
+reboot
+wait 9000
+expect notes >0
+expect seedlo 2
+expect playing 1
+seed 0
+reboot
+wait 9000
+expect notes >0
