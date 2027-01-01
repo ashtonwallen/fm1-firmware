@@ -1,0 +1,44 @@
+# the screen reader (fm1-reader, announce.c): the pages, the knobs, the help cards and each new piece
+seed 5
+reboot
+wait 300
+listen
+wait 300
+where
+wait 300
+said Road page: Tempo 144, Tunes 55, Fuzz 25, Layers 60
+tap ENV
+wait 400
+said Sound page
+spin K1 -3
+wait 300
+said Tone 55
+tap FX
+wait 400
+said Mix page
+spin K1 -3
+wait 300
+said Guitar -3 dB
+tap EDIT
+wait 300
+said NEXT PIECE
+wait 6000
+said BPM
+tap ARP
+wait 300
+said NEXT PART
+tap REC
+wait 300
+said HOLD ON
+press SAVE
+wait 1200
+said SAVE button
+release SAVE
+wait 300
+tap PLAY
+wait 300
+said PAUSED
+where
+wait 300
+said paused
+speakdump

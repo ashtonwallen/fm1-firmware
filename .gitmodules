@@ -178,3 +178,6 @@
 [submodule "one-long-note/base"]
 	path = one-long-note/base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "long-straight-road/base"]
+	path = long-straight-road/base
+	url = https://github.com/charlesvestal/fm1-base

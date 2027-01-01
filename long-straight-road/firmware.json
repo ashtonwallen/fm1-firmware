@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "longroad",
+  "name": "LONG STRAIGHT ROAD",
+  "author": "ashtonwallen (built on AMB-1 by Charles Vestal)",
+  "license": "MPL-2.0",
+  "tagline": "Long motorik pieces with one steady beat, guitars, organ and sequencer.",
+  "description": "LONG STRAIGHT ROAD plays long instrumental pieces in the style of 1970s German motorik. The drums keep one steady beat and the bass stays on one or two chords. Guitar figures, slide guitar, electric organ, a sequencer and short tunes come in one at a time, and two or three times in a piece everything lifts to new chords. Some presets run at half speed or without drums. A piece lasts about sixteen minutes, or 8 to 30 with the Length knob. Thirteen presets.",
+  "tags": ["generative", "arranger", "sequencer"],
+  "install": "https://github.com/ashtonwallen/fm1-firmware/releases",
+  "source": "https://github.com/ashtonwallen/fm1-firmware/tree/main/long-straight-road",
+  "screenshot": "docs/img/screen-road.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "screen-reader"]
+  },
+  "credits": "Built on AMB-1 by Charles Vestal, on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
